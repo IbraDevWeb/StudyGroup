@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hilyat al-Awliya — Abu Nu'aym al-Isfahani</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Cormorant:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@300;400;500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════
+   HILYAT AL-AWLIYA — Jardin persan des saints
+   Émeraude · Or rose · Ivoire · Prune · Argent
+   ═══════════════════════════════════════════════════ */
+:root{
+  --ivory:    #f5f0e6;
+  --ivory2:   #ede7d8;
+  --ivory3:   #e2d9c8;
+  --ink:      #140c08;
+  --ink2:     #1e1208;
+  --emerald:  #0c3d28;
+  --emerald2: #082a1c;
+  --emerald3: #051510;
+  --leaf:     #2a6642;
+  --leaf2:    #1a5030;
+  --leaf-pale:#d0e8d8;
+  --rose:     #c4906a;
+  --rose2:    #a0704a;
+  --rose-pale:#f5e8d8;
+  --mauve:    #7a5868;
+  --plum:     #2d1a28;
+  --plum2:    #1e0e18;
+  --silver:   #d0cec8;
+  --mist:     #7a7060;
+  --rule:     #c8bfa8;
+  --sidebar:  280px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;
+  line-height:1.82;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ─── CURSOR — pétale de fleur ─── */
+#cur{
+  width:14px;height:14px;
+  background:var(--rose);
+  border-radius:70% 30% 70% 30% / 30% 70% 30% 70%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%) rotate(45deg);
+  transition:width .25s,height .25s,background .25s,border-radius .25s;
+}
+#cur.expand{
+  width:44px;height:44px;
+  background:rgba(196,144,106,.12);
+  border:1px solid var(--rose);
+  border-radius:50%;
+  transform:translate(-50%,-50%) rotate(0deg);
+}
+
+/* ─── PROGRESS ─── */
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--emerald),var(--rose),var(--leaf),var(--rose));transform-origin:left;transform:scaleX(0);z-index:1002;transition:transform .08s linear;}
+
+/* ═══ MOTIF FLORAL CSS ═══ */
+@keyframes bloom{0%{transform:scale(.9) rotate(0deg);opacity:.7}50%{opacity:1}100%{transform:scale(.9) rotate(360deg);opacity:.7}}
+
+/* ═══ SIDEBAR ═══ */
+.snav{
+  position:fixed;left:0;top:0;bottom:0;
+  width:var(--sidebar);
+  background:var(--emerald3);
+  z-index:100;
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--rose2) transparent;
+}
+
+/* Motif floral en fond sidebar */
+.snav::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(ellipse 40px 40px at 20% 15%, rgba(196,144,106,.06) 0%, transparent 70%),
+    radial-gradient(ellipse 60px 60px at 80% 35%, rgba(42,102,66,.08) 0%, transparent 70%),
+    radial-gradient(ellipse 30px 30px at 40% 65%, rgba(196,144,106,.05) 0%, transparent 70%),
+    radial-gradient(ellipse 50px 50px at 90% 80%, rgba(42,102,66,.06) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+.snav-brand{
+  padding:2rem 1.8rem 1.8rem;
+  border-bottom:1px solid rgba(196,144,106,.18);
+  position:relative;z-index:1;
+}
+
+.snav-ornament{
+  display:flex;gap:.5rem;align-items:center;margin-bottom:1.2rem;
+}
+.snav-ornament-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(196,144,106,.4),transparent);}
+.snav-flower{font-size:.7rem;color:rgba(196,144,106,.5);}
+
+.snav-arabic{
+  font-family:'Amiri',serif;font-size:1.3rem;
+  color:var(--rose);text-align:center;direction:rtl;line-height:1.6;
+  margin-bottom:.5rem;
+}
+.snav-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-weight:600;font-style:italic;
+  color:#fff;text-align:center;letter-spacing:.04em;line-height:1.3;
+}
+.snav-sub{
+  font-family:'Fira Code',monospace;
+  font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);text-align:center;margin-top:.4rem;
+}
+.snav-year{
+  font-family:'Fira Code',monospace;font-size:.48rem;
+  color:var(--rose);letter-spacing:.12em;text-align:center;margin-top:.4rem;
+}
+
+.snav-lbl{
+  font-family:'Fira Code',monospace;font-size:.44rem;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.18);padding:.9rem 1.8rem .3rem;
+  position:relative;z-index:1;
+}
+
+.snav-a{
+  display:flex;align-items:center;gap:.7rem;padding:.42rem 1.8rem;
+  font-family:'Cormorant Garamond',serif;font-size:.78rem;font-style:italic;font-weight:400;
+  color:rgba(255,255,255,.38);text-decoration:none;
+  border-left:2px solid transparent;transition:all .22s;
+  position:relative;z-index:1;
+}
+.snav-a:hover{color:var(--rose);border-left-color:var(--rose);padding-left:2.2rem;}
+.snav-a.on{color:#fff;border-left-color:var(--leaf);background:rgba(42,102,66,.1);}
+.snav-bullet{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5;flex-shrink:0;}
+
+.snav-div{height:1px;background:linear-gradient(90deg,transparent,rgba(196,144,106,.18),transparent);margin:.6rem 1.8rem;}
+
+.snav-score{
+  margin-top:auto;padding:1.5rem 1.8rem;
+  border-top:1px solid rgba(196,144,106,.12);
+  position:relative;z-index:1;
+}
+.snav-score-title{font-family:'Fira Code',monospace;font-size:.46rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:.8rem;}
+.score-bar{height:3px;background:rgba(255,255,255,.06);margin:.5rem 0;overflow:hidden;border-radius:2px;}
+.score-fill{height:100%;border-radius:2px;transition:width 1.5s cubic-bezier(.16,1,.3,1);}
+.score-label{display:flex;justify-content:space-between;font-family:'Fira Code',monospace;font-size:.44rem;letter-spacing:.1em;color:rgba(255,255,255,.22);margin-bottom:.2rem;}
+
+/* ═══ MAIN ═══ */
+.main{margin-left:var(--sidebar);}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;
+  background:var(--emerald3);
+  color:#fff;
+  padding:5rem 6rem 5rem;
+  position:relative;overflow:hidden;
+  display:grid;grid-template-rows:1fr auto;
+}
+
+/* Motif de jardin en fond hero */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 75% 60%, rgba(42,102,66,.25) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 30%, rgba(196,144,106,.08) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 40% at 90% 15%, rgba(42,102,66,.15) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+/* Vigne décorative SVG en fond */
+.hero-vine{
+  position:absolute;right:0;top:0;bottom:0;
+  width:40%;opacity:.05;pointer-events:none;
+}
+
+/* Cadre de miniature persane */
+.hero::after{
+  content:'';position:absolute;inset:18px;
+  border:1px solid rgba(196,144,106,.15);pointer-events:none;
+}
+
+.hero-tag{
+  font-family:'Fira Code',monospace;font-size:.52rem;
+  letter-spacing:.26em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:2.2rem;
+  opacity:0;animation:fadeUp .7s ease forwards .1s;
+  position:relative;z-index:1;
+  display:flex;align-items:center;gap:1rem;
+}
+.hero-tag::before{content:'✦';font-size:.5rem;opacity:.7;}
+.hero-tag::after{content:'✦';font-size:.5rem;opacity:.7;}
+
+.hero-arabic{
+  font-family:'Amiri',serif;
+  font-size:clamp(2.5rem,5vw,5.5rem);
+  color:rgba(196,144,106,.9);
+  line-height:1.25;direction:rtl;
+  opacity:0;animation:fadeUp .9s ease forwards .2s;
+  position:relative;z-index:1;margin-bottom:.4rem;
+}
+
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,5rem);
+  font-weight:300;line-height:1.1;
+  letter-spacing:.01em;
+  opacity:0;animation:fadeUp .9s ease forwards .3s;
+  position:relative;z-index:1;
+}
+.hero-h1 .ln-pre{display:block;font-size:.38em;font-style:italic;font-weight:300;color:rgba(255,255,255,.4);letter-spacing:.08em;margin-bottom:.6rem;}
+.hero-h1 .ln1{display:block;color:#fff;font-style:italic;}
+.hero-h1 .ln2{display:block;color:var(--rose);font-style:normal;font-weight:600;}
+.hero-h1 .ln3{display:block;color:rgba(255,255,255,.6);font-style:italic;font-size:.7em;font-weight:300;margin-top:.2rem;}
+
+.hero-rule{
+  display:flex;align-items:center;gap:1.8rem;margin:2rem 0;
+  opacity:0;animation:fadeUp .7s ease forwards .5s;
+  position:relative;z-index:1;
+}
+.hero-rule-line{flex:1;height:1px;background:linear-gradient(90deg,var(--rose2),transparent);}
+.hero-rule-mid{font-size:1.1rem;color:rgba(196,144,106,.5);}
+
+.hero-sub{
+  max-width:680px;font-size:1.05rem;font-style:italic;font-weight:300;
+  color:rgba(255,255,255,.52);line-height:1.92;
+  opacity:0;animation:fadeUp .8s ease forwards .45s;
+  position:relative;z-index:1;
+}
+.hero-sub strong{color:#fff;font-style:normal;font-weight:600;}
+
+.hero-chips{
+  display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem;
+  opacity:0;animation:fadeUp .7s ease forwards .65s;
+  position:relative;z-index:1;
+}
+.chip{font-family:'Fira Code',monospace;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .85rem;border:1px solid;}
+.chip-rose {color:var(--rose);border-color:rgba(196,144,106,.5);background:rgba(196,144,106,.07);}
+.chip-leaf {color:#80c090;border-color:rgba(42,102,66,.4);background:rgba(42,102,66,.07);}
+.chip-mist {color:rgba(255,255,255,.4);border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.03);}
+
+.hero-bottom{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding-top:2.5rem;border-top:1px solid rgba(196,144,106,.12);
+  opacity:0;animation:fadeUp .7s ease forwards .85s;
+  position:relative;z-index:1;
+}
+.hb-label{font-family:'Fira Code',monospace;font-size:.44rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:.3rem;}
+.hb-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;font-weight:300;color:#fff;line-height:1.2;}
+.hb-name span{color:var(--rose);font-style:normal;font-weight:600;}
+.hb-detail{font-family:'Fira Code',monospace;font-size:.44rem;letter-spacing:.08em;color:rgba(255,255,255,.2);margin-top:.3rem;}
+
+.hero-quote{
+  text-align:right;max-width:380px;
+  font-family:'Amiri',serif;font-size:1.1rem;
+  direction:rtl;color:rgba(196,144,106,.5);line-height:1.9;
+}
+.hero-quote cite{direction:ltr;display:block;margin-top:.5rem;font-family:'Fira Code',monospace;font-size:.44rem;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:rgba(196,144,106,.4);text-align:right;}
+
+/* ═══ SECTIONS ═══ */
+.sec{padding:5.5rem 6rem;border-bottom:1px solid var(--rule);}
+.sec.alt{background:var(--ivory2);}
+.sec.emerald{background:var(--emerald2);color:#fff;}
+.sec.plum{background:var(--plum2);color:#fff;}
+.sec.garden{background:#081e10;color:#fff;}
+
+.sec-eyebrow{display:flex;align-items:center;gap:1.5rem;margin-bottom:3rem;flex-wrap:wrap;}
+.sec-num{
+  font-family:'Fira Code',monospace;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--rose2);background:var(--rose-pale);padding:.28rem .8rem;border:1px solid rgba(196,144,106,.25);
+}
+.emerald .sec-num,.plum .sec-num,.garden .sec-num{background:rgba(196,144,106,.15);color:var(--rose);border-color:rgba(196,144,106,.18);}
+
+.sec-h2{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:600;font-style:italic;line-height:1.15;}
+.sec-h2 em{color:var(--leaf);font-style:normal;}
+.emerald .sec-h2,.plum .sec-h2,.garden .sec-h2{color:#fff;}
+.emerald .sec-h2 em,.garden .sec-h2 em{color:var(--rose);}
+.plum .sec-h2 em{color:#d0a0b8;}
+
+.sec-ar{font-family:'Amiri',serif;font-size:1.2rem;direction:rtl;color:var(--rose2);margin-left:auto;}
+.emerald .sec-ar,.plum .sec-ar,.garden .sec-ar{color:var(--rose);}
+
+/* ═══ TIMELINE ═══ */
+.tl-wrap{position:relative;padding-left:3rem;margin-top:2rem;}
+.tl-wrap::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--rose),var(--leaf),var(--mauve));}
+.tl-item{position:relative;margin-bottom:2.5rem;opacity:0;transform:translateX(-16px);transition:opacity .6s,transform .6s;}
+.tl-item.tl-visible{opacity:1;transform:none;}
+.tl-dot{position:absolute;left:-2.6rem;top:.45rem;width:14px;height:14px;border-radius:70% 30% 70% 30% / 30% 70% 30% 70%;background:var(--rose);transition:transform .3s;}
+.tl-item:hover .tl-dot{transform:scale(1.5) rotate(45deg);}
+.tl-dot.leaf{background:var(--leaf);}
+.tl-dot.mauve{background:var(--mauve);}
+.tl-year{font-family:'Fira Code',monospace;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin-bottom:.2rem;}
+.tl-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;letter-spacing:.02em;margin-bottom:.3rem;}
+.tl-body{font-size:.92rem;color:var(--mist);line-height:1.75;}
+.tl-body strong{color:var(--ink);font-weight:600;}
+
+/* ═══ ACCORDÉON ═══ */
+.accordion{margin-top:1.5rem;}
+.acc-item{border-bottom:1px solid var(--rule);overflow:hidden;}
+.emerald .acc-item,.plum .acc-item,.garden .acc-item{border-color:rgba(196,144,106,.12);}
+.acc-head{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 0;cursor:pointer;user-select:none;}
+.acc-head:hover .acc-title{color:var(--rose2);}
+.emerald .acc-head:hover .acc-title,.plum .acc-head:hover .acc-title,.garden .acc-head:hover .acc-title{color:var(--rose);}
+.acc-twrap{display:flex;align-items:center;gap:1rem;}
+.acc-gen{font-family:'Fira Code',monospace;font-size:.5rem;letter-spacing:.1em;color:var(--rose2);min-width:3rem;}
+.emerald .acc-gen,.plum .acc-gen,.garden .acc-gen{color:var(--rose);}
+.acc-arabic{font-family:'Amiri',serif;font-size:.95rem;color:rgba(196,144,106,.7);direction:rtl;}
+.acc-title{font-family:'Cormorant Garamond',serif;font-size:.98rem;font-weight:600;font-style:italic;transition:color .2s;}
+.emerald .acc-title,.plum .acc-title,.garden .acc-title{color:#fff;}
+.acc-ico{width:24px;height:24px;border:1px solid var(--rule);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--rose2);font-size:1.1rem;transition:all .3s;}
+.emerald .acc-ico,.plum .acc-ico,.garden .acc-ico{border-color:rgba(196,144,106,.2);color:var(--rose);}
+.acc-item.open .acc-ico{transform:rotate(45deg);background:var(--rose2);color:#fff;border-color:var(--rose2);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1);}
+.acc-item.open .acc-body{max-height:1400px;}
+.acc-inner{padding:0 0 2rem;font-size:.92rem;color:#3a2c1a;line-height:1.88;}
+.emerald .acc-inner,.plum .acc-inner,.garden .acc-inner{color:rgba(255,255,255,.58);}
+.acc-inner p{margin-bottom:.85rem;}
+.acc-inner p:last-child{margin-bottom:0;}
+.acc-inner strong{color:var(--ink);font-weight:600;}
+.emerald .acc-inner strong,.plum .acc-inner strong,.garden .acc-inner strong{color:#fff;}
+.acc-inner em{font-style:italic;color:var(--rose2);}
+.emerald .acc-inner em,.plum .acc-inner em,.garden .acc-inner em{color:var(--rose);}
+
+/* Citation hagiographique */
+.acc-saying{
+  margin:1rem 0;padding:1rem 1.5rem;
+  border-right:3px solid var(--rose2);
+  background:rgba(196,144,106,.07);
+  font-family:'Amiri',serif;font-size:1.1rem;
+  direction:rtl;text-align:right;line-height:2;
+  color:var(--rose2);
+}
+.emerald .acc-saying,.plum .acc-saying,.garden .acc-saying{color:var(--rose);background:rgba(196,144,106,.08);}
+
+/* ═══ CONCEPT CARDS ═══ */
+.concept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:1rem;}
+.concept-card{background:var(--ivory);padding:2.2rem;position:relative;overflow:hidden;cursor:pointer;transition:background .3s;}
+.alt .concept-card{background:var(--ivory2);}
+.concept-card::after{content:attr(data-n);position:absolute;right:.8rem;bottom:-1rem;font-family:'Cormorant Garamond',serif;font-size:7rem;font-weight:700;font-style:italic;color:rgba(42,102,66,.05);line-height:1;pointer-events:none;}
+.concept-card:hover{background:var(--rose-pale);}
+.cc-tag{font-family:'Fira Code',monospace;font-size:.46rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose2);display:block;margin-bottom:.4rem;}
+.cc-arabic{font-family:'Amiri',serif;font-size:1.5rem;direction:rtl;color:var(--rose2);display:block;margin-bottom:.3rem;}
+.cc-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;font-style:italic;line-height:1.2;margin-bottom:.6rem;}
+.cc-short{font-size:.9rem;color:var(--mist);line-height:1.72;font-style:italic;}
+.cc-expand{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1),opacity .4s ease,padding .4s ease;opacity:0;}
+.cc-expand.open { max-height: 2000px; opacity: 1; padding-top: 1rem; }
+.cc-expand-body{font-size:.88rem;color:var(--ink);line-height:1.84;border-top:1px solid var(--rule);padding-top:1rem;}
+.cc-expand-body p{margin-bottom:.7rem;}
+.cc-expand-body strong{color:var(--rose2);font-weight:600;}
+.cc-quote{margin-top:.9rem;padding:.9rem 1.3rem;background:rgba(196,144,106,.09);border-right:3px solid var(--rose2);font-family:'Amiri',serif;direction:rtl;text-align:right;font-size:1rem;color:var(--ink2);line-height:1.9;font-style:italic;}
+.cc-quote::before{content:'حكمة ← ';direction:ltr;font-family:'Fira Code',monospace;font-size:.44rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose2);display:block;text-align:left;margin-bottom:.3rem;font-style:normal;}
+.cc-resonance{margin-top:.8rem;padding:.7rem 1rem;background:var(--leaf-pale);border-left:2px solid var(--leaf);font-size:.82rem;color:var(--emerald);line-height:1.6;font-style:italic;}
+.cc-resonance::before{content:'Résonances → ';font-style:normal;font-family:'Fira Code',monospace;font-size:.44rem;letter-spacing:.1em;text-transform:uppercase;color:var(--leaf);display:block;margin-bottom:.2rem;}
+.cc-toggle{display:flex;align-items:center;gap:.5rem;margin-top:1rem;font-family:'Fira Code',monospace;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose2);cursor:pointer;}
+.cc-arrow{width:15px;height:15px;border:1px solid var(--rose2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;transition:transform .3s;}
+.open-arrow .cc-arrow{transform:rotate(180deg);}
+
+/* ═══ GALERIE DES SAINTS ═══ */
+.saint-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(196,144,106,.2);border:1px solid rgba(196,144,106,.2);margin-top:1.5rem;}
+.saint-card{
+  background:rgba(255,255,255,.02);padding:1.8rem 1.5rem;
+  border-bottom:2px solid transparent;transition:all .3s;
+  position:relative;
+}
+.saint-card:hover{background:rgba(196,144,106,.07);border-bottom-color:var(--rose);}
+.sc-gen{font-family:'Fira Code',monospace;font-size:.44rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(196,144,106,.5);display:block;margin-bottom:.4rem;}
+.sc-arabic{font-family:'Amiri',serif;font-size:1.3rem;direction:rtl;color:var(--rose);display:block;margin-bottom:.2rem;line-height:1.4;}
+.sc-name{font-family:'Cormorant Garamond',serif;font-size:.88rem;font-weight:600;font-style:italic;margin-bottom:.3rem;color:#fff;}
+.sc-dates{font-family:'Fira Code',monospace;font-size:.42rem;letter-spacing:.08em;color:rgba(255,255,255,.2);margin-bottom:.6rem;}
+.sc-trait{font-family:'IM Fell English',serif;font-size:.78rem;font-style:italic;color:rgba(196,144,106,.65);line-height:1.55;}
+
+/* ═══ PULL QUOTES ═══ */
+.pq{padding:3rem 4rem;margin:3rem 0;position:relative;overflow:hidden;}
+.pq.emerald-q{background:var(--emerald2);color:#fff;}
+.pq.rose-q{background:var(--rose2);color:#fff;}
+.pq.plum-q{background:var(--plum);color:#fff;border:1px solid rgba(196,144,106,.15);}
+.pq::before{content:'\201C';position:absolute;top:-3rem;left:2rem;font-family:'Amiri',serif;font-size:16rem;line-height:1;opacity:.06;pointer-events:none;color:#fff;}
+.pq p{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;font-weight:300;line-height:1.75;position:relative;z-index:1;}
+.pq p.ar{font-family:'Amiri',serif;direction:rtl;text-align:right;font-size:1.55rem;font-style:normal;}
+.pq cite{display:block;margin-top:1rem;font-family:'Fira Code',monospace;font-size:.48rem;letter-spacing:.15em;text-transform:uppercase;font-style:normal;color:rgba(255,255,255,.35);}
+
+/* ═══ TABAQAT VISUEL ═══ */
+.tabaqat{display:flex;flex-direction:column;gap:0;margin-top:2rem;}
+.tq-layer{
+  display:grid;grid-template-columns:80px 1fr 80px;gap:0;
+  border-bottom:1px solid rgba(196,144,106,.12);
+  transition:background .3s;
+}
+.tq-layer:hover{background:rgba(196,144,106,.05);}
+.tq-num{
+  display:flex;align-items:center;justify-content:center;
+  padding:1.5rem;
+  font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;font-style:italic;
+  color:rgba(196,144,106,.25);
+  border-right:1px solid rgba(196,144,106,.1);
+}
+.tq-content{padding:1.5rem 2rem;}
+.tq-arabic{font-family:'Amiri',serif;font-size:1rem;direction:rtl;color:var(--rose);display:block;margin-bottom:.3rem;}
+.tq-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;font-style:italic;color:#fff;margin-bottom:.3rem;}
+.tq-body{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.65;}
+.tq-names{font-size:.8rem;color:rgba(196,144,106,.6);font-style:italic;margin-top:.3rem;}
+.tq-period{
+  display:flex;align-items:center;justify-content:center;padding:1.5rem;
+  font-family:'Fira Code',monospace;font-size:.44rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(196,144,106,.35);text-align:center;
+  border-left:1px solid rgba(196,144,106,.1);
+}
+
+/* ═══ GLOSSAIRE ═══ */
+.glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.gi{background:var(--ivory);padding:2rem 2.5rem;position:relative;overflow:hidden;transition:background .3s;}
+.alt .gi{background:var(--ivory2);}
+.gi:hover{background:var(--rose-pale);}
+.gi::after{content:attr(data-g);position:absolute;right:1rem;bottom:-1.5rem;font-family:'Amiri',serif;font-size:8rem;font-weight:700;color:rgba(42,102,66,.05);line-height:1;pointer-events:none;direction:rtl;}
+.gi-src{font-family:'Fira Code',monospace;font-size:.44rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose2);display:block;margin-bottom:.3rem;}
+.gi-arabic{font-family:'Amiri',serif;font-size:2rem;direction:rtl;color:var(--rose2);display:block;margin-bottom:.2rem;line-height:1.3;}
+.gi-term{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;font-style:italic;margin-bottom:.5rem;}
+.gi-def{font-size:.9rem;color:#3a2c1a;line-height:1.78;margin-bottom:.6rem;}
+.gi-enjeu{padding:.65rem 1rem;background:var(--leaf-pale);border-left:2px solid var(--leaf);font-style:italic;font-size:.82rem;color:var(--emerald);line-height:1.6;}
+.gi-enjeu::before{content:'Portée → ';font-style:normal;font-family:'Fira Code',monospace;font-size:.44rem;letter-spacing:.1em;text-transform:uppercase;color:var(--leaf);display:block;margin-bottom:.2rem;}
+
+/* ═══ QUIZ ═══ */
+.quiz-wrap{background:var(--plum2);color:#fff;padding:4rem 5rem;margin-top:2rem;position:relative;overflow:hidden;}
+.quiz-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--rose2),var(--rose),var(--leaf),var(--rose),var(--rose2));}
+.quiz-wrap::after{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 300px 200px at 80% 30%, rgba(42,102,66,.12) 0%, transparent 70%),
+    radial-gradient(ellipse 200px 300px at 20% 70%, rgba(196,144,106,.07) 0%, transparent 70%);
+  pointer-events:none;
+}
+.quiz-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;font-style:italic;color:var(--rose);margin-bottom:.3rem;position:relative;z-index:1;}
+.quiz-meta{font-family:'Fira Code',monospace;font-size:.45rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:2rem;position:relative;z-index:1;}
+.quiz-progress-bar{height:2px;background:rgba(255,255,255,.08);margin-bottom:2.5rem;overflow:hidden;position:relative;z-index:1;}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--rose2),var(--rose));transition:width .5s ease;}
+.quiz-question{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;font-weight:300;color:#fff;line-height:1.68;margin-bottom:2rem;position:relative;z-index:1;}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;position:relative;z-index:1;}
+.qopt{padding:1.1rem 1.4rem;border:1px solid rgba(196,144,106,.2);background:rgba(196,144,106,.04);cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:.95rem;font-style:italic;font-weight:300;color:rgba(255,255,255,.65);transition:all .2s;text-align:left;position:relative;overflow:hidden;}
+.qopt::before{content:'';position:absolute;inset:0;background:var(--rose2);transform:scaleX(0);transform-origin:left;transition:transform .3s;z-index:0;}
+.qopt:hover{color:#fff;border-color:var(--rose);}
+.qopt:hover::before{transform:scaleX(1);}
+.qopt span{position:relative;z-index:1;}
+.qopt.correct{background:rgba(12,61,40,.5);border-color:var(--leaf);color:#80d0a0;}
+.qopt.wrong  {background:rgba(45,26,40,.4);border-color:var(--mauve);color:#e0b0c8;}
+.qopt.reveal {background:rgba(12,61,40,.25);border-color:var(--leaf);color:#80d0a0;}
+.quiz-feedback{margin-top:1.2rem;padding:1.1rem 1.4rem;background:rgba(255,255,255,.03);border-right:3px solid var(--rose);font-size:.92rem;font-style:italic;color:rgba(255,255,255,.62);line-height:1.75;display:none;position:relative;z-index:1;}
+.quiz-feedback.show{display:block;}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.8rem;position:relative;z-index:1;}
+.quiz-btn{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-style:italic;font-weight:600;padding:.7rem 2rem;border:1px solid var(--rose2);background:transparent;color:var(--rose);cursor:pointer;transition:all .2s;}
+.quiz-btn:hover{background:var(--rose2);color:#fff;}
+.quiz-btn:disabled{opacity:.3;cursor:not-allowed;}
+.quiz-counter{font-family:'Fira Code',monospace;font-size:.52rem;letter-spacing:.12em;color:rgba(255,255,255,.28);}
+.quiz-status{font-family:'Fira Code',monospace;font-size:.52rem;letter-spacing:.1em;color:rgba(255,255,255,.32);}
+
+/* ═══ RÉFLEXION ═══ */
+.qstack{display:flex;flex-direction:column;gap:1px;background:rgba(196,144,106,.1);border:1px solid rgba(196,144,106,.12);margin-top:1.5rem;}
+.qi{background:rgba(5,21,16,.97);padding:2rem 2.5rem;display:grid;grid-template-columns:60px 1fr;gap:1.5rem;align-items:start;transition:background .3s;border-left:3px solid transparent;}
+.qi:hover{background:rgba(196,144,106,.06);border-left-color:var(--rose);}
+.qi-n{font-family:'Cormorant Garamond',serif;font-size:.85rem;font-style:italic;font-weight:600;color:var(--rose);padding-top:.2rem;}
+.qi-t{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-style:italic;font-weight:300;color:#fff;line-height:1.75;margin-bottom:.5rem;}
+.qi-hint{font-family:'Fira Code',monospace;font-size:.52rem;color:rgba(255,255,255,.25);line-height:1.65;}
+.qi-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem;}
+.qi-tag{font-family:'Fira Code',monospace;font-size:.44rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(196,144,106,.25);color:var(--rose);padding:.16rem .5rem;}
+
+/* ═══ MODAL ═══ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.show{opacity:1;pointer-events:all;}
+.modal{background:var(--plum2);color:#fff;padding:4rem;max-width:540px;width:90%;position:relative;border:1px solid rgba(196,144,106,.18);}
+.modal::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--rose2),var(--rose),var(--rose2));}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-style:italic;font-weight:600;margin-bottom:.5rem;}
+.modal-score{font-family:'Cormorant Garamond',serif;font-size:5.5rem;font-weight:300;font-style:italic;color:var(--rose);line-height:1;margin:1.5rem 0;}
+.modal-msg{font-style:italic;color:rgba(255,255,255,.55);line-height:1.75;margin-bottom:2rem;}
+.modal-close{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-style:italic;font-weight:600;padding:.7rem 2rem;border:1px solid var(--rose2);background:transparent;color:var(--rose);cursor:pointer;transition:all .2s;}
+.modal-close:hover{background:var(--rose2);color:#fff;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  :root{--sidebar:0px}.snav{display:none}.main{margin-left:0}
+  .hero{padding:3rem 2rem}.sec{padding:3.5rem 2rem}
+  .concept-grid,.glos-grid,.saint-grid{grid-template-columns:1fr}
+  .quiz-options{grid-template-columns:1fr}.pq{padding:2rem}
+  .saint-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="prog"></div>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<nav class="snav">
+  <div class="snav-brand">
+    <div class="snav-ornament">
+      <div class="snav-ornament-line"></div>
+      <span class="snav-flower">✿</span>
+      <div class="snav-ornament-line"></div>
+      <span class="snav-flower">✿</span>
+      <div class="snav-ornament-line"></div>
+    </div>
+    <div class="snav-arabic">حلية الأولياء</div>
+    <div class="snav-title">Hilyat al-Awliyâ<br>wa Tabaqât al-Asfiyâ</div>
+    <div class="snav-sub">Abu Nu'aym al-Isfahani</div>
+    <div class="snav-year">336 – 430 H · 948 – 1038 G</div>
+    <div class="snav-ornament" style="margin-top:1rem">
+      <div class="snav-ornament-line"></div>
+      <span class="snav-flower" style="opacity:.35">✾</span>
+      <div class="snav-ornament-line"></div>
+    </div>
+  </div>
+  <div class="snav-lbl">Navigation</div>
+  <a href="#contexte" class="snav-a"><span class="snav-bullet"></span>Contexte &amp; Auteur</a>
+  <a href="#these" class="snav-a"><span class="snav-bullet"></span>Qu'est-ce que la Hilyah ?</a>
+  <a href="#structure" class="snav-a"><span class="snav-bullet"></span>Structure — les Tabaqât</a>
+  <a href="#saints" class="snav-a"><span class="snav-bullet"></span>Galerie des saints</a>
+  <a href="#concepts" class="snav-a"><span class="snav-bullet"></span>Concepts clés</a>
+  <a href="#debats" class="snav-a"><span class="snav-bullet"></span>Grands débats mystiques</a>
+  <a href="#glossaire" class="snav-a"><span class="snav-bullet"></span>Glossaire du soufisme</a>
+  <a href="#schema" class="snav-a"><span class="snav-bullet"></span>Schéma conceptuel</a>
+  <a href="#quiz" class="snav-a"><span class="snav-bullet"></span>Quiz interactif</a>
+  <a href="#reflexion" class="snav-a"><span class="snav-bullet"></span>Questions de réflexion</a>
+  <div class="snav-div"></div>
+  <div class="snav-lbl">Progression</div>
+  <div class="snav-score">
+    <div class="snav-score-title">Quiz — score actuel</div>
+    <div class="score-label"><span>Score</span><span id="sidebarScore">0/6</span></div>
+    <div class="score-bar"><div class="score-fill" id="sidebarFill" style="background:var(--rose);width:0%"></div></div>
+    <div class="score-label"><span>Concepts explorés</span><span id="conceptCount">0/7</span></div>
+    <div class="score-bar"><div class="score-fill" id="conceptFill" style="background:var(--leaf);width:0%"></div></div>
+  </div>
+</nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<div class="main">
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="top">
+  <!-- Vigne SVG de fond -->
+  <svg class="hero-vine" viewBox="0 0 400 900" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="white" stroke-width="1">
+      <path d="M200,0 C200,100 150,150 200,250 C250,350 150,400 200,500 C250,600 150,650 200,750 C250,850 200,900 200,900"/>
+      <circle cx="160" cy="120" r="25" opacity=".3"/><circle cx="240" cy="200" r="18" opacity=".2"/>
+      <circle cx="155" cy="320" r="22" opacity=".25"/><circle cx="245" cy="420" r="20" opacity=".2"/>
+      <circle cx="160" cy="520" r="24" opacity=".22"/><circle cx="240" cy="620" r="19" opacity=".18"/>
+      <path d="M200,120 L160,95 M200,120 L160,145 M200,200 L240,175 M200,200 L240,225" opacity=".3"/>
+    </g>
+  </svg>
+
+  <div>
+    <div class="hero-tag">Fiche pédagogique · Hagiographie mystique · Soufisme classique · Série « Grandes œuvres »</div>
+
+    <div class="hero-arabic">حِلْيَةُ الأَوْلِيَاءِ وَطَبَقَاتُ الأَصْفِيَاءِ</div>
+
+    <h1 class="hero-h1">
+      <span class="ln-pre">Abu Nu'aym al-Isfahani · 430 H / 1038 G</span>
+      <span class="ln1">La Parure des Saints</span>
+      <span class="ln2">& les Rangs des Purs</span>
+      <span class="ln3">Dix volumes · Six cents âmes · Un jardin d'éternité</span>
+    </h1>
+
+    <div class="hero-rule">
+      <div class="hero-rule-line"></div>
+      <span class="hero-rule-mid">✿ ✦ ✿</span>
+      <div class="hero-rule-line"></div>
+    </div>
+
+    <p class="hero-sub">
+      Abu Nu'aym al-Isfahani consacre dix volumes et trente ans de sa vie à dresser le portrait des <em>amis de Dieu</em> (awliyâ' Allâh) — des Compagnons du Prophète jusqu'aux maîtres soufis de son époque. <strong>La Hilyah n'est pas une simple encyclopédie hagiographique</strong> : c'est un projet théologique ambitieux, visant à prouver que le soufisme s'enracine dans la pratique même des Compagnons, et que la voie mystique est une transmission ininterrompue depuis le Prophète Muhammad ﷺ. Chaque saint est présenté dans sa <em>hilyah</em> — son « parure », ses vertus intérieures, ses maximes, ses prodiges —  comme un reflet de la lumière prophétique.
+    </p>
+
+    <div class="hero-chips">
+      <span class="chip chip-rose">Wilâya — Sainthood</span>
+      <span class="chip chip-leaf">Zuhd — Ascétisme</span>
+      <span class="chip chip-mist">Ma'rifa — Gnose</span>
+      <span class="chip chip-rose">Tabaqât — Rangs</span>
+      <span class="chip chip-leaf">Silsila — Chaîne spirituelle</span>
+      <span class="chip chip-mist">Mahabbah — Amour divin</span>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div>
+      <div class="hb-label">Auteur</div>
+      <div class="hb-name">Abu Nu'aym <span>al-Isfahani</span></div>
+      <div style="font-family:'Amiri',serif;font-size:.9rem;direction:rtl;color:rgba(255,255,255,.28);margin-top:.2rem">أحمد بن عبد الله الأصبهاني · رحمه الله</div>
+      <div class="hb-detail">Isfahan 336H — Isfahan 430H · Dix volumes · Dâr al-Kitâb al-'Arabî, Beyrouth</div>
+    </div>
+    <div class="hero-quote">
+      أَوْلِيَاءُ اللهِ هُمُ الَّذِينَ آمَنُوا وَكَانُوا يَتَّقُونَ
+      <cite>— Coran 10:62, verset inaugural de la Hilyah</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTEXTE ─── -->
+<section class="sec" id="contexte">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 01</span>
+    <h2 class="sec-h2">Contexte <em>&amp;</em> Auteur</h2>
+    <span class="sec-ar">المؤلف والسياق</span>
+  </div>
+  <div style="max-width:820px">
+    <p style="margin-bottom:1.5rem">Ahmad ibn 'Abd Allah ibn Ahmad al-Isfahani — dit <strong>Abu Nu'aym</strong> — naît en 336 H (948 G) à Ispahan (Perse, actuel Iran), dans une famille d'érudits. La ville d'Ispahan est alors l'un des grands carrefours intellectuels du monde islamique, sous la domination des Bouyides — une dynastie chiite qui paradoxalement favorise un florissant pluralisme intellectuel sunnite, chiite et mu'tazilite. C'est dans cet environnement stimulant qu'Abu Nu'aym forge sa méthode encyclopédique.</p>
+    <p style="margin-bottom:2.5rem">Muhaddith (spécialiste du hadith) de formation, formé auprès des plus grands maîtres de son temps (al-Dâraqutni, Ibn Mandah), Abu Nu'aym voyage à travers le monde islamique — Bagdad, La Mecque, Médine, Nishapour — pour collecter des traditions et rencontrer les maîtres spirituels. La <em>Hilyat al-Awliyâ</em>, commencée autour de 395 H et achevée vers 430 H, est le fruit de cette double formation : philologique et mystique.</p>
+    <div class="tl-wrap">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">336 H / 948 G — Ispahan</div>
+        <div class="tl-title">Naissance à Ispahan sous les Bouyides</div>
+        <div class="tl-body">Ispahan, capitale culturelle de la Perse orientale. <strong>Abu Nu'aym grandit dans une ville où se croisent Arabes, Persans, philosophes, juristes, soufis et hadithistes.</strong> La bibliothèque impériale des Bouyides est l'une des plus riches du monde. Son père est lui-même érudit — Abu Nu'aym hérite d'une culture encyclopédique et d'une sensibilité spirituelle aiguisée.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot leaf"></div>
+        <div class="tl-year">circa 360–395 H</div>
+        <div class="tl-title">Formation et voyages encyclopédiques</div>
+        <div class="tl-body">Abu Nu'aym étudie le hadith auprès de <strong>al-Dâraqutni</strong> à Bagdad (le plus grand spécialiste du hadith de l'époque), puis voyage à La Mecque, Médine, Nishapour, Rayy et d'autres centres. Il écoute des centaines de maîtres, accumule des isnad (chaînes de transmission) et fréquente les cercles soufis. Il rencontre les continuateurs de l'école de Junayd al-Baghdâdi.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">circa 395–430 H</div>
+        <div class="tl-title">Rédaction de la Hilyah — projet de vie</div>
+        <div class="tl-body">Projet monumental de trente ans, la <em>Hilyah</em> couvre dix volumes et présente environ 650 saints. Abu Nu'aym travaille simultanément à d'autres œuvres majeures : <strong>Dalâ'il al-Nubuwwa</strong> (Preuves de la Prophétie), <strong>Ma'rifat al-Sahâba</strong> (Connaissance des Compagnons), <strong>Tib al-Nufûs</strong> (Médecine des âmes). La <em>Hilyah</em> est le chef-d'œuvre et la synthèse de toute cette pensée.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot leaf"></div>
+        <div class="tl-year">circa 400–420 H</div>
+        <div class="tl-title">Contexte : la grande synthèse du soufisme classique</div>
+        <div class="tl-body">Abu Nu'aym est contemporain de <strong>al-Sulami</strong> (Tabaqât al-Sufiyya, 412H), d'<strong>al-Qushayri</strong> (Risâla, 437H) et d'<strong>Ibn Sina</strong> (Avicenne, 428H). Tous trois, à leur manière, cherchent à <strong>légitimer le soufisme face aux critiques des juristes traditionalistes</strong>. La méthode de la Hilyah est unique : ancrer le soufisme dans le hadith pour montrer qu'il dérive directement de la pratique prophétique.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot mauve"></div>
+        <div class="tl-year">430 H / 1038 G — Ispahan</div>
+        <div class="tl-title">Mort à Ispahan à l'âge de 94 ans</div>
+        <div class="tl-body">Abu Nu'aym meurt dans sa ville natale, vénéré de tous, à 94 ans. Ses funérailles rassemblent les foules. Son œuvre continue de circuler dans tout le monde islamique — la Hilyah sera copiée, commentée, citée par tous les grands auteurs mystiques ultérieurs, d'al-Ghazali (m. 505H) à Ibn 'Arabi (m. 638H) et au-delà.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── THÈSE ─── -->
+<section class="sec alt" id="these">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 02</span>
+    <h2 class="sec-h2">Qu'est-ce que la <em>Hilyah</em> ?</h2>
+    <span class="sec-ar">ما معنى الحلية ؟</span>
+  </div>
+  <div style="max-width:820px;margin-bottom:2.5rem">
+    <p style="margin-bottom:1.5rem">Le mot <em>hilyah</em> (حلية) désigne en arabe la <strong>parure, l'ornement, la bijouterie</strong> — ce qui embellit et orne. Appliqué aux saints, le titre est une métaphore spirituelle profonde : les vertus intérieures (<em>akhlâq</em>), les états mystiques (<em>ahwâl</em>), les stations spirituelles (<em>maqâmât</em>) et les dits de sagesse (<em>aqwâl</em>) sont la véritable parure de l'âme — plus précieuse que tout bijou matériel.</p>
+    <p style="margin-bottom:1.5rem">Le titre complet est <strong>Hilyat al-Awliyâ' wa Tabaqât al-Asfiyâ'</strong> — « La Parure des Saints et les Rangs des Purs ». Les deux termes du sous-titre sont également significatifs : <em>awliyâ'</em> (les proches de Dieu, ses « amis ») et <em>asfiyâ'</em> (les élus, les purifiés). La combinaison suggère que les saints sont à la fois <em>aimés de Dieu</em> et <em>purifiés par Lui</em>.</p>
+    <p>Le projet intellectuel d'Abu Nu'aym est triple et révolutionnaire pour son époque :</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:3rem">
+    <div style="background:var(--ivory);padding:1.8rem;border-top:3px solid var(--emerald)">
+      <div style="font-family:'Fira Code',monospace;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald);margin-bottom:.5rem">Projet 1 — Légitimation</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;font-style:italic;margin-bottom:.5rem">Enraciner le soufisme dans le hadith</div>
+      <div style="font-size:.88rem;color:var(--mist);line-height:1.65">Chaque saint est présenté via des hadiths qu'il a transmis ou qui le concernent. La Hilyah démontre que la spiritualité mystique dérive directement de la pratique des Sahâba — elle n'est pas une innovation (bid'a).</div>
+    </div>
+    <div style="background:var(--ivory);padding:1.8rem;border-top:3px solid var(--rose2)">
+      <div style="font-family:'Fira Code',monospace;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose2);margin-bottom:.5rem">Projet 2 — Transmission</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;font-style:italic;margin-bottom:.5rem">Établir une silsila spirituelle continue</div>
+      <div style="font-size:.88rem;color:var(--mist);line-height:1.65">La structure en tabaqât (rangs/générations) crée une chaîne spirituelle ininterrompue du Prophète jusqu'aux maîtres contemporains — légitimant ainsi le principe même de la filiation spirituelle soufi.</div>
+    </div>
+    <div style="background:var(--ivory);padding:1.8rem;border-top:3px solid var(--mauve)">
+      <div style="font-family:'Fira Code',monospace;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mauve);margin-bottom:.5rem">Projet 3 — Mémoire</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;font-style:italic;margin-bottom:.5rem">Préserver le patrimoine de la sagesse</div>
+      <div style="font-size:.88rem;color:var(--mist);line-height:1.65">Sauver de l'oubli les dits, anecdotes, pratiques et états spirituels des saints des premiers siècles — créant ainsi la première encyclopédie de la spiritualité islamique classique.</div>
+    </div>
+  </div>
+
+  <div class="pq plum-q">
+    <p class="ar">اعلَمُوا أنَّ أوليَاءَ اللهِ لا خوفٌ عليهم ولا هم يحزنون</p>
+    <p style="font-size:1.05rem;font-style:normal;margin-top:1rem;font-family:'IM Fell English',serif">"Sachez que les amis de Dieu (awliyâ' Allâh) ne craignent rien et ne s'attristent de rien" — verset inaugural choisi par Abu Nu'aym pour ouvrir son œuvre, posant d'emblée la thèse centrale : la proximité avec Dieu libère de toute angoisse existentielle.</p>
+    <cite>— Coran 10:62, cité dans la Muqaddima de la Hilyah</cite>
+  </div>
+</section>
+
+<!-- ─── STRUCTURE : LES TABAQÂT ─── -->
+<section class="sec garden" id="structure">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 03</span>
+    <h2 class="sec-h2">Structure — les <em>Tabaqât</em></h2>
+    <span class="sec-ar">الطبقات العشر</span>
+  </div>
+  <p style="color:rgba(255,255,255,.45);max-width:640px;margin-bottom:2rem;font-size:.92rem;line-height:1.8">Les dix volumes de la Hilyah sont organisés en générations (tabaqât) successives de saints — du plus proche du Prophète au plus contemporain d'Abu Nu'aym.</p>
+
+  <div class="tabaqat">
+    <div class="tq-layer">
+      <div class="tq-num">Ⅰ</div>
+      <div class="tq-content">
+        <span class="tq-arabic">الصحابة الكرام — طبقة الأنبياء والخلفاء</span>
+        <div class="tq-title">Vol. 1 — Les Compagnons du Prophète (Sahâba)</div>
+        <div class="tq-body">Abu Bakr al-Siddiq, 'Umar ibn al-Khattab, 'Uthman ibn 'Affan, 'Ali ibn Abi Talib, les dix promis au Paradis (al-'ashara al-mubashshara).</div>
+        <div class="tq-names">✦ Fondateurs de la transmission islamique · Paradigmes du soufisme pratique</div>
+      </div>
+      <div class="tq-period">1er siècle H</div>
+    </div>
+    <div class="tq-layer">
+      <div class="tq-num">Ⅱ</div>
+      <div class="tq-content">
+        <span class="tq-arabic">كبار التابعين — الزهاد الأوائل</span>
+        <div class="tq-title">Vol. 2 — Les grands Tâbi'în et premiers ascètes</div>
+        <div class="tq-body">Hasan al-Basri (père de la spiritualité islamique), Uwais al-Qarani (premier soufi de la silsila), Sa'id ibn al-Musayyab, 'Umar ibn 'Abd al-'Aziz.</div>
+        <div class="tq-names">✦ Hasan al-Basri (m. 110H) : archétype du zâhid et du khâ'if (celui qui craint Dieu)</div>
+      </div>
+      <div class="tq-period">1er–2e siècle H</div>
+    </div>
+    <div class="tq-layer">
+      <div class="tq-num">Ⅲ–Ⅳ</div>
+      <div class="tq-content">
+        <span class="tq-arabic">أهل الزهد — إبراهيم بن أدهم ورابعة</span>
+        <div class="tq-title">Vol. 3–4 — Les grands ascètes (Zuhhâd)</div>
+        <div class="tq-body">Ibrahim ibn Adham, Rabi'a al-'Adawiyya (première mystique de l'amour), Fudayl ibn 'Iyad, Abu Hashim al-Sufi (qui forgea peut-être le terme <em>sufi</em>), Sufyan al-Thawri.</div>
+        <div class="tq-names">✦ Rabi'a al-'Adawiyya (m. 185H) : révolution de l'amour pur ('ishq) · Ibrahim ibn Adham (m. 161H) : le prince devenu mendiant</div>
+      </div>
+      <div class="tq-period">2e siècle H</div>
+    </div>
+    <div class="tq-layer">
+      <div class="tq-num">Ⅴ–Ⅵ</div>
+      <div class="tq-content">
+        <span class="tq-arabic">الزهاد والعباد — بشر الحافي وسري السقطي</span>
+        <div class="tq-title">Vol. 5–6 — Les ascètes et dévots du 3e siècle</div>
+        <div class="tq-body">Bishr al-Hafi (le « pieds-nus »), Ma'ruf al-Karkhi (maître de Sari al-Saqati), Sari al-Saqati (oncle et maître de Junayd), Dhu'l-Nun al-Misri (alchimiste mystique d'Égypte).</div>
+        <div class="tq-names">✦ Dhu'l-Nun (m. 245H) : premier à formuler la ma'rifa comme connaissance mystique · Ma'ruf al-Karkhi (m. 200H) : de la chrétienté à la sainteté islamique</div>
+      </div>
+      <div class="tq-period">2e–3e siècle H</div>
+    </div>
+    <div class="tq-layer">
+      <div class="tq-num">Ⅶ–Ⅷ</div>
+      <div class="tq-content">
+        <span class="tq-arabic">الجنيد وأهل التحقيق — سيد الطائفة</span>
+        <div class="tq-title">Vol. 7–8 — Junayd et l'école de Bagdad</div>
+        <div class="tq-body">Junayd al-Baghdadi (le « Maître de l'École »), al-Hallaj (al-Husayn ibn Mansur, mystique exécuté), Sahl al-Tustari, Abu Sa'id al-Kharraz, al-Hakim al-Tirmidhi.</div>
+        <div class="tq-names">✦ Junayd (m. 298H) : « sobriété » mystique et doctrine du fana' · Hallaj (m. 309H) : martyr de l'extase · Sahl (m. 283H) : théologie de la lumière muhammadienne</div>
+      </div>
+      <div class="tq-period">3e siècle H</div>
+    </div>
+    <div class="tq-layer">
+      <div class="tq-num">Ⅸ–Ⅹ</div>
+      <div class="tq-content">
+        <span class="tq-arabic">المعاصرون — مشايخ القرن الرابع</span>
+        <div class="tq-title">Vol. 9–10 — Contemporains d'Abu Nu'aym (4e siècle H)</div>
+        <div class="tq-body">Abu 'Abd Allah ibn Khafif al-Shirazi, Ibrahim ibn Shaybân, Abu Bakr al-Shibli (disciple de Junayd, connu pour ses états d'extase), Abu 'Uthman al-Maghribi, Ibn 'Ata' al-Adami.</div>
+        <div class="tq-names">✦ Abu 'Amr al-Zujjaji · Abu 'Ali al-Rudhbari · les maîtres du 4e siècle que le compilateur a lui-même rencontrés</div>
+      </div>
+      <div class="tq-period">4e siècle H</div>
+    </div>
+  </div>
+
+  <div class="accordion" style="margin-top:2rem">
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-twrap">
+          <span class="acc-gen">MÉTH.</span>
+          <span class="acc-arabic">منهج التأليف</span>
+          <span class="acc-title">La méthode compositionnelle de la Hilyah</span>
+        </div><div class="acc-ico">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p>Pour chaque saint, Abu Nu'aym suit une structure rigoureuse héritée de la science du hadith : (1) <strong>Présentation biographique</strong> : nom, origine, époque, maîtres et disciples. (2) <strong>Hadiths transmis</strong> : traditions que le saint a rapportées ou qui lui ont été rapportées — avec leurs chaînes de transmission complètes. (3) <strong>Aqwâl</strong> : ses maximes, ses dits de sagesse. (4) <strong>Ahwâl</strong> : ses états spirituels, ses pratiques dévotionnelles. (5) <strong>Karamât</strong> : ses prodiges. (6) <strong>Muqaddima spirituelle</strong> : une introduction décrivant son rang dans la hiérarchie des saints.</p>
+        <p>Cette structure rigoureuse est fondamentale : elle <em>islamise</em> le soufisme en le soumettant aux critères de la critique hadithique. Un saint sans hadith vérifiable serait sujet à caution — Abu Nu'aym ancre chaque figure dans la tradition textuelle islamique authentifiée. C'est précisément cette rigueur qui donnera à la Hilyah son autorité incomparable dans toute la tradition soufie ultérieure.</p>
+      </div></div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-twrap">
+          <span class="acc-gen">SOURCE</span>
+          <span class="acc-arabic">المصادر</span>
+          <span class="acc-title">Sources et œuvres antérieures utilisées</span>
+        </div><div class="acc-ico">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p>Abu Nu'aym s'appuie sur des œuvres pré-existantes mais les dépasse toutes par l'ampleur et la rigueur : <strong>Tabaqât al-Sufiyya</strong> d'Abu 'Abd al-Rahman al-Sulami (m. 412H) — biographies des maîtres soufis, sans l'ancrage hadithique. <strong>Sifat al-Safwa</strong> d'Ibn al-Jawzi (ultérieur, 597H) reprendra partiellement la Hilyah. <strong>Hilyat al-Abniya'</strong> — œuvres antérieures sur les prophètes.</p>
+        <p>L'innovation d'Abu Nu'aym est d'inclure les Compagnons du Prophète dans le corpus des « saints » — démarche absente des tabaqât soufis antérieurs, qui ne commençaient leur liste qu'avec Hasan al-Basri ou Uwais al-Qarani. En partant d'Abu Bakr al-Siddiq, Abu Nu'aym trace une continuité directe entre le Prophète et les soufis.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALERIE DES SAINTS ─── -->
+<section class="sec emerald" id="saints">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 04</span>
+    <h2 class="sec-h2">Galerie des <em>Saints</em></h2>
+    <span class="sec-ar">أعلام الحلية</span>
+  </div>
+  <p style="color:rgba(255,255,255,.45);max-width:640px;margin-bottom:2rem;font-size:.92rem;line-height:1.8">Portraits de quelques figures emblématiques de la Hilyah — un échantillon de ses six cents âmes.</p>
+  <div class="saint-grid">
+    <div class="saint-card">
+      <span class="sc-gen">Vol. 1 · Génération I</span>
+      <span class="sc-arabic">الحسن البصري</span>
+      <div class="sc-name">Hasan al-Basri</div>
+      <div class="sc-dates">m. 110 H / 728 G · Basra</div>
+      <div class="sc-trait">Le père de la spiritualité islamique. Ses larmes légendaires, sa prédication sur la mort et l'au-delà, sa doctrine de la Khawf (crainte révérencielle) fondent le premier langage mystique de l'Islam.</div>
+    </div>
+    <div class="saint-card">
+      <span class="sc-gen">Vol. 3–4 · Génération III</span>
+      <span class="sc-arabic">رابعة العدوية</span>
+      <div class="sc-name">Rabi'a al-'Adawiyya</div>
+      <div class="sc-dates">m. 185 H / 801 G · Basra</div>
+      <div class="sc-trait">Première théologienne de l'amour pur (<em>'ishq</em>). Sa révolution : aimer Dieu non par peur de l'Enfer ni espoir du Paradis, mais pour Lui seul. Son flambeau dans une main, son eau dans l'autre — pour brûler le Paradis et éteindre l'Enfer.</div>
+    </div>
+    <div class="saint-card">
+      <span class="sc-gen">Vol. 3–4 · Génération III</span>
+      <span class="sc-arabic">إبراهيم بن أدهم</span>
+      <div class="sc-name">Ibrahim ibn Adham</div>
+      <div class="sc-dates">m. 161 H / 777 G · Balkh → Syrie</div>
+      <div class="sc-trait">Le prince de Balkh devenu mendiant. Sa conversion légendaire — abandonnant trône et famille pour la voie de Dieu — devient le paradigme du renoncement radical. Précurseur du <em>tawakkul</em> absolu.</div>
+    </div>
+    <div class="saint-card">
+      <span class="sc-gen">Vol. 5–6 · Génération IV</span>
+      <span class="sc-arabic">ذو النون المصري</span>
+      <div class="sc-name">Dhu'l-Nun al-Misri</div>
+      <div class="sc-dates">m. 245 H / 859 G · Égypte</div>
+      <div class="sc-trait">Premier théoricien de la <em>ma'rifa</em> (connaissance mystique). Ex-alchimiste, il développe un langage symbolique de la lumière et de l'extase. Sa définition : « La ma'rifa est un éclair de lumière qui déchire le voile de l'âme. »</div>
+    </div>
+    <div class="saint-card">
+      <span class="sc-gen">Vol. 5–6 · Génération IV</span>
+      <span class="sc-arabic">بشر الحافي</span>
+      <div class="sc-name">Bishr al-Hafi</div>
+      <div class="sc-dates">m. 227 H / 841 G · Bagdad</div>
+      <div class="sc-trait">Le « pieds-nus » : ayant entendu un nom divin devant sa porte, il ôta ses sandales et ne les rechaussa plus jamais, refusant que ses pieds — déjà foulés par la présence divine — touchent quoi que ce soit de profane.</div>
+    </div>
+    <div class="saint-card">
+      <span class="sc-gen">Vol. 7–8 · Génération V</span>
+      <span class="sc-arabic">الجنيد البغدادي</span>
+      <div class="sc-name">Junayd al-Baghdadi</div>
+      <div class="sc-dates">m. 298 H / 910 G · Bagdad</div>
+      <div class="sc-trait">« Le Maître de l'École » — Sayyid al-Tâ'ifa. Sa doctrine du tawhid mystique : l'ego s'efface dans la Présence divine sans disparaître (contre le fanâ' radical de Hallaj). Fondateur du soufisme de la « sobriété » (<em>sahw</em>).</div>
+    </div>
+    <div class="saint-card">
+      <span class="sc-gen">Vol. 7–8 · Génération V</span>
+      <span class="sc-arabic">الحسين بن منصور الحلاج</span>
+      <div class="sc-name">al-Hallaj</div>
+      <div class="sc-dates">m. 309 H / 922 G · Bagdad, crucifié</div>
+      <div class="sc-trait">Martyr de l'amour mystique. Son cri <em>Ana'l-Haqq</em> (« Je suis la Vérité ») — interprété comme identification à Dieu — entraîne son exécution. Abu Nu'aym inclut Hallaj avec retenue mais l'intègre au corpus des saints.</div>
+    </div>
+    <div class="saint-card">
+      <span class="sc-gen">Vol. 7–8 · Génération V</span>
+      <span class="sc-arabic">سهل التستري</span>
+      <div class="sc-name">Sahl al-Tustari</div>
+      <div class="sc-dates">m. 283 H / 896 G · Tustar (Perse)</div>
+      <div class="sc-trait">Théologien de la lumière muhammadienne. Sa doctrine : la réalité de Muhammad ﷺ est une lumière primordiale créée avant toutes choses. Précurseur de la doctrine d'Ibn 'Arabi sur la réalité muhammadienne (<em>haqiqa muhammadiyya</em>).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONCEPTS CLÉS ─── -->
+<section class="sec alt" id="concepts">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 05</span>
+    <h2 class="sec-h2">Concepts <em>Clés</em></h2>
+    <span class="sec-ar">المفاهيم الجوهرية</span>
+  </div>
+  <p style="max-width:680px;margin-bottom:2rem;color:var(--mist);font-size:.9rem;line-height:1.8;font-style:italic">Cliquez sur chaque carte pour l'analyse complète, les dits des saints et les résonances contemporaines.</p>
+  <div class="concept-grid">
+
+    <div class="concept-card" data-n="I" onclick="toggleCard(this)">
+      <span class="cc-tag">Concept central · I</span>
+      <span class="cc-arabic">وَلَايَة</span>
+      <div class="cc-title">Wilâya — la Sainthood</div>
+      <div class="cc-short">La « proximité » avec Dieu — être Son ami, Son proche, Son protégé. La wilâya est à la fois don divin et fruit d'un cheminement.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p>Le terme <em>walî</em> (pluriel : awliyâ') vient de la racine w-l-y qui signifie être proche, voisin, ami, protecteur. <strong>Le walî Allâh est celui dont Dieu est proche et qui est proche de Dieu</strong> — double relation qui implique à la fois l'élection divine et la disposition personnelle du saint.</p>
+        <p>Abu Nu'aym fonde toute son œuvre sur le verset coranique 10:62 : <em>« Les amis de Dieu ne craignent rien et ne s'attristent de rien. »</em> Ce verset définit le saint non par ses prodiges mais par son état intérieur : <strong>la libération de l'angoisse existentielle par la certitude de la Présence divine.</strong></p>
+        <p>La wilâya s'oppose au rang prophétique (nubuwwa) : le Prophète reçoit une Révélation normative (shari'a) ; le saint reçoit une inspiration (ilhâm) et des karamât (prodiges). Le saint est toujours subordonné au Prophète.</p>
+        <div class="cc-quote">الأولياء ليسوا أصحاب بلاغة بل أصحاب بلاء</div>
+        <div class="cc-resonance">William James (Varieties of Religious Experience, 1902) distingue la sainteté comme « état mental » caractérisé par expansion du moi, élasticité vers le divin, force intérieure. La wilâya islamique est analogue mais fonde cette expansion sur une relation réelle avec un Dieu personnel, non une expérience psychologique subjective.</div>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+    <div class="concept-card" data-n="II" onclick="toggleCard(this)">
+      <span class="cc-tag">Concept central · II</span>
+      <span class="cc-arabic">زُهْد</span>
+      <div class="cc-title">Zuhd — l'Ascétisme</div>
+      <div class="cc-short">Le détachement volontaire du monde — non par haine de la création mais par amour du Créateur. Premier fondement de toute vie spirituelle dans la Hilyah.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p>Le <em>zuhd</em> est historiquement le premier langage spirituel de l'Islam, avant même l'émergence du soufisme comme terme. Il désigne <strong>le renoncement aux plaisirs mondains</strong> — non par mépris du monde (comme dans l'ascétisme chrétien ou bouddhiste) mais par priorité donnée à ce qui dure sur ce qui passe.</p>
+        <p>Hasan al-Basri, figure paradigmatique du Vol. 1, définit le zuhd non comme indigence matérielle mais comme <em>état intérieur</em> : on peut posséder des richesses et être zâhid (ascète) si le cœur n'y est pas attaché. Abraham possédait or et troupeaux — il était le plus grand des zâhids.</p>
+        <p>Ibrahim ibn Adham raffine la doctrine : <strong>trois degrés du zuhd</strong> — (1) Zuhd dans l'illicite (obligatoire pour tout croyant). (2) Zuhd dans le licite au-delà du nécessaire (recommandé). (3) Zuhd dans ce qui divertit de Dieu, même de façon licite (réservé aux élites spirituelles).</p>
+        <div class="cc-quote">الزهد في الدنيا هو قصر الأمل، لا أكل الغليظ ولا لبس العباء</div>
+        <div class="cc-resonance">Max Weber (L'Éthique protestante) analyse un « ascétisme intra-mondain » protestant analogue : transformer le monde par une discipline spirituelle rigoureuse, non le fuir. Le zuhd islamique est davantage extra-mondain dans ses formes extrêmes, mais la doctrine d'Ibrahim ibn Adham ouvre vers un zuhd intra-mondain tout aussi rigoureux.</div>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+    <div class="concept-card" data-n="III" onclick="toggleCard(this)">
+      <span class="cc-tag">Concept central · III</span>
+      <span class="cc-arabic">مَعْرِفَة</span>
+      <div class="cc-title">Ma'rifa — la Gnose mystique</div>
+      <div class="cc-short">La connaissance directe et expérientielle de Dieu — au-delà de la connaissance rationnelle ('ilm), un savoir du cœur qui transforme celui qui la reçoit.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p>Dhu'l-Nun al-Misri (Vol. 5) est le premier grand théoricien de la ma'rifa dans la Hilyah. Il distingue trois types de connaissance : <em>'ilm al-'âmma</em> (connaissance des masses par imitation), <em>'ilm al-'ulamâ'</em> (connaissance des savants par démonstration), et <em>'ilm al-awliyâ'</em> (connaissance des saints par contemplation directe).</p>
+        <p><strong>La ma'rifa n'est pas de l'ordre du discours</strong> : elle est un état de présence à la Réalité divine qui transforme l'être entier. Dhu'l-Nun : <em>« Celui qui connaît Dieu (al-'ârif) boit sans cesse à la mer de la connaissance et ne s'en rassasie jamais. »</em></p>
+        <p>Sahl al-Tustari (Vol. 8) la relie à la lumière : la ma'rifa est une illumination — l'homme retourne à sa lumière originelle ('alam al-dharr) qui existait avant la création. La ma'rifa est une <em>re-connaissance</em> : on retrouve ce qu'on était au Jour du Pacte primordial.</p>
+        <div class="cc-quote">ما عرف الله من لم يشرب من بحر المعرفة كل يوم كأسًا</div>
+        <div class="cc-resonance">La gnose (gnosis en grec) dans la tradition néoplatonicienne (Plotin, Porphyre) est analogue : connaissance intuitive, directe, transformante du Premier Principe. Henry Corbin a montré les parallèles profonds entre la ma'rifa islamique et la gnose islamique-iranienne, que la Hilyah représente dans sa forme proto-classique.</div>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+    <div class="concept-card" data-n="IV" onclick="toggleCard(this)">
+      <span class="cc-tag">Concept central · IV</span>
+      <span class="cc-arabic">مَحَبَّة</span>
+      <div class="cc-title">Mahabbah — l'Amour divin</div>
+      <div class="cc-short">L'amour réciproque entre Dieu et le saint — à la fois don divin (Dieu aime le saint) et aspiration humaine (le saint aime Dieu), fondement de toute relation mystique.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p>Rabi'a al-'Adawiyya (Vol. 4) révolutionne la spiritualité islamique en faisant de l'amour (<em>hubb</em> / <em>mahabbah</em>) — et non de la crainte — le moteur premier de la vie spirituelle. Sa prière la plus célèbre : <em>« Mon Dieu, si je T'adore par crainte de l'Enfer, brûle-moi en son feu. Si je T'adore par espoir du Paradis, exclus-moi. Mais si je T'adore pour Toi-même, ne me refuse pas Ta beauté éternelle. »</em></p>
+        <p>Abu Nu'aym consacre de longs passages à la doctrine de l'amour divin. <strong>L'amour est réciproque (mubâdal)</strong> : Dieu dit dans le Coran 5:54 <em>yuhib-buhum wa yuhibbûnah</em> — « Il les aime et ils L'aiment ». Les saints sont ceux chez qui cet amour a atteint la plénitude.</p>
+        <p>Junayd al-Baghdadi (Vol. 8) nuance : l'amour authentique est non pas l'état d'extase (<em>wajd</em>) mais l'état de service calme et constant (<em>baqâ'</em>) — après la dissolution du moi (fanâ'), la permanence dans l'amour sous une forme purifiée.</p>
+        <div class="cc-quote">إلهي ما عبدتك خوفًا من نارك ولا طمعًا في جنتك — رابعة العدوية</div>
+        <div class="cc-resonance">Simone Weil (L'Amour de Dieu et le Malheur, 1942) formule une spiritualité analogue à Rabi'a : l'amour de Dieu qui ne demande rien en retour, qui accepte même l'abandon apparent. Les études comparatives de Massignon et Schimmel ont largement documenté ces convergences.</div>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+    <div class="concept-card" data-n="V" onclick="toggleCard(this)">
+      <span class="cc-tag">Concept central · V</span>
+      <span class="cc-arabic">فَنَاء وَبَقَاء</span>
+      <div class="cc-title">Fanâ' &amp; Baqâ' — Dissolution &amp; Permanence</div>
+      <div class="cc-short">L'annihilation de l'ego dans la Présence divine (fanâ') et la subsistance purifiée qui s'ensuit (baqâ') — le cœur de la sotériologie mystique islamique.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p>Le couple <em>fanâ' / baqâ'</em> est la contribution la plus originale du soufisme baghdadien à la mystique universelle. <strong>Fanâ'</strong> (de la racine f-n-y : disparaître, périr) : l'ego cesse d'exister en tant que réalité autonome — il se dissout dans la Présence divine. <strong>Baqâ'</strong> (subsister) : après la dissolution, le saint subsiste <em>en Dieu</em>, animé non plus par sa volonté propre mais par la Volonté divine.</p>
+        <p>Junayd al-Baghdadi (Vol. 8) est le théoricien de cette doctrine. Il distingue son enseignement de celui d'al-Hallaj : pour Junayd, le fanâ' n'est pas une fusion ou identification avec Dieu — c'est la disparition des attributs humains négatifs. Pour Hallaj, le fanâ' va jusqu'à l'union (<em>ittihâd</em>) — d'où son <em>Ana'l-Haqq</em> (« Je suis la Vérité »), mal compris par les juristes qui le firent exécuter.</p>
+        <p>Abu Nu'aym présente les deux positions sans trancher explicitement — incluant Hallaj dans la Hilyah malgré sa réputation controversée, ce qui est en soi un acte courageux et une prise de position implicite.</p>
+        <div class="cc-quote">الفناء فناء الأوصاف المذمومة لا فناء الذات — الجنيد</div>
+        <div class="cc-resonance">Meister Eckhart (Sermons, XIVe siècle) développe une doctrine du « détachement » (Abgeschiedenheit) et de la naissance de Dieu dans l'âme structurellement analogue au fanâ'/baqâ'. Louis Massignon consacra sa thèse monumentale à Hallaj (1922), montrant sa place unique dans l'histoire de la mystique mondiale.</div>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+    <div class="concept-card" data-n="VI" onclick="toggleCard(this)">
+      <span class="cc-tag">Concept central · VI</span>
+      <span class="cc-arabic">تَوَكُّل</span>
+      <div class="cc-title">Tawakkul — la Confiance absolue</div>
+      <div class="cc-short">La remise totale à Dieu — renoncer à tout effort personnel au profit de la Providence divine. Station mystique controversée entre abandon et responsabilité.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p>Ibrahim ibn Adham (Vol. 3) et Bishr al-Hafi (Vol. 6) incarnent le tawakkul dans sa forme la plus radicale : <strong>ne rien stocker, ne rien planifier, vivre de ce que Dieu envoie au jour le jour</strong>. Bishr al-Hafi ne se déplaçait jamais sans mendier sa nourriture — convaincu qu'un croyant ne devrait pas anticiper sur la Providence.</p>
+        <p>La station du tawakkul est théologiquement débattue dans la Hilyah : Abu Nu'aym rapporte les critiques des juristes, qui rappellent que le Prophète lui-même attachait son chameau avant de s'en remettre à Dieu (<em>i'qil wa tawakkal</em> — « Attache, puis fais confiance »). Le tawakkul authentique ne supprime pas l'action humaine — il transforme son <em>intention</em> en la détachant de l'espoir dans les causes secondes.</p>
+        <div class="cc-quote">التوكل على الله هو إسقاط رؤية الأسباب مع القيام بها</div>
+        <div class="cc-resonance">Kierkegaard (La Crainte et le Tremblement, 1843) décrit le « saut de la foi » d'Abraham comme abandon absolu à l'Absolu, au-delà de toute rationalité éthique. Ce « mouvement infini de la résignation » puis du retour est structurellement analogue au tawakkul d'Ibrahim ibn Adham.</div>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+    <div class="concept-card" data-n="VII" onclick="toggleCard(this)" style="grid-column:1/4">
+      <span class="cc-tag">Concept central · VII</span>
+      <span class="cc-arabic">سِلْسِلَة وَطَبَقَات</span>
+      <div class="cc-title">Silsila &amp; Tabaqât — Chaîne et Strates</div>
+      <div class="cc-short" style="max-width:680px">La chaîne de transmission spirituelle (silsila) et les rangs générationnels (tabaqât) — les deux instruments intellectuels qui permettent à Abu Nu'aym de légitimer le soufisme comme tradition authentique issue du Prophète.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p><strong>Silsila</strong> (سلسلة : chaîne, collier) désigne la chaîne de transmission spirituelle d'un maître à son disciple. Comme le <em>sanad</em> en sciences du hadith, la silsila garantit l'authenticité : la connaissance mystique transmise par un maître ayant lui-même reçu d'un autre, remontant jusqu'au Prophète. La Hilyah construit cette silsila visuellement en ordonnant les saints par générations successives.</p>
+        <p><strong>Tabaqât</strong> (طبقات : couches, strates, rangs) est la méthode biographique islamique par excellence, empruntée aux sciences du hadith. En utilisant les tabaqât, Abu Nu'aym soumet le soufisme aux mêmes critères scientifiques que la critique hadithique — acte de légitimation fondamental.</p>
+        <p>L'originalité intellectuelle de la Hilyah est précisément de <em>combiner</em> les deux : la silsila soufie et le tabaqât scientifique. Les saints ne sont pas des figures isolées et inspirées — ils sont les <strong>maillons d'une chaîne vivante</strong> qui transmet quelque chose d'une génération à l'autre, quelque chose qui remonte au cœur du Prophète ﷺ lui-même.</p>
+        <div class="cc-resonance">La notion de tradition vivante (Tradition) chez Alasdair MacIntyre (After Virtue, 1981) est analogue : une tradition est une conversation à travers le temps, où les pratiques et vertus sont transmises et réinterprétées. La silsila soufi est précisément cette conversation — non de propositions théoriques mais de pratiques spirituelles incarnées.</div>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── GRANDS DÉBATS ─── -->
+<section class="sec plum" id="debats">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 06</span>
+    <h2 class="sec-h2">Grands Débats <em>Mystiques</em></h2>
+    <span class="sec-ar">المسائل الكبرى</span>
+  </div>
+  <p style="color:rgba(255,255,255,.45);max-width:640px;margin-bottom:2.5rem;font-size:.9rem;line-height:1.8;font-style:italic">La Hilyah met en scène les grandes controverses du soufisme classique à travers les positions de ses saints.</p>
+  <div class="accordion">
+
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-twrap">
+          <span class="acc-gen">D.1</span>
+          <span class="acc-arabic">الصحو والسكر</span>
+          <span class="acc-title">Sobriété (Sahw) vs Ivresse (Sukr) mystiques</span>
+        </div><div class="acc-ico">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p>La première grande fracture du soufisme classique : faut-il exprimer les états mystiques (extase, wajd, sukr) ou les contenir dans la sobriété (sahw) ? Abu Sa'id al-Kharraz et al-Hallaj incarnent l'ivresse mystique — leurs shathiyyât (paroles extatiques paradoxales) transgressent le langage ordinaire. Junayd et la majorité de l'école de Bagdad défendent la sobriété : l'état le plus élevé est non l'extase mais la <em>baqâ'</em>, la permanence sobre dans la Présence divine.</p>
+        <p>Abu Nu'aym présente les deux positions avec une équanimité remarquable, sans condamner l'ivresse mystique tout en faisant de Junayd le centre de sa galerie — position implicite pour la sobriété comme idéal normatif. Les shathiyyât de Hallaj sont rapportées, mais dans un cadre qui les préserve du littéralisme : Abu Nu'aym invite à les lire comme métaphores d'états extrêmes, non comme affirmations théologiques littérales.</p>
+        <div class="acc-saying">الصحو أتم من السكر، لأن في السكر حجابًا بين العبد وربه — الجنيد</div>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-twrap">
+          <span class="acc-gen">D.2</span>
+          <span class="acc-arabic">الخوف والرجاء والحب</span>
+          <span class="acc-title">Crainte (Khawf), Espoir (Rajâ') et Amour (Mahabbah)</span>
+        </div><div class="acc-ico">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p>Hasan al-Basri et l'école de Basra font de la <strong>crainte de Dieu</strong> (khawf) le moteur premier : la méditation sur la mort, l'Enfer et le Jugement est le chemin le plus sûr vers la sobriété et la piété. Hasan pleurait constamment, craignant d'être parmi les hypocrites.</p>
+        <p>Rabi'a al-'Adawiyya bouleverse cette tradition en proposant l'<strong>amour pur</strong> (mahabbah khâlisa) comme moteur supérieur : si la crainte de l'Enfer motive la piété, c'est encore une forme d'intérêt personnel. L'amour authentique aime Dieu pour Lui-même, sans calcul — c'est cet amour qui élève vraiment.</p>
+        <p>La synthèse de la plupart des maîtres de la Hilyah : les trois doivent coexister. Fudayl ibn 'Iyad propose l'<em>équilibre des trois ailes</em> : « Le croyant vole vers Dieu avec l'aile de la crainte et l'aile de l'espoir. Si ces deux s'équilibrent sous l'amour comme corps, il vole droit. »</p>
+        <div class="acc-saying">أحبوا الله لما يغذوكم به من نعمه، وأحبوني لحب الله — النبي ﷺ، رواية أبي نعيم</div>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-twrap">
+          <span class="acc-gen">D.3</span>
+          <span class="acc-arabic">الكرامات والاستدراج</span>
+          <span class="acc-title">Les Karamât (prodiges) : bénédiction ou tentation ?</span>
+        </div><div class="acc-ico">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p>La Hilyah fourmille de karamât — saints qui marchent sur l'eau, nourris miraculeusement, entendant des voix, guérissant des malades. Abu Nu'aym les rapporte abondamment, mais les maîtres eux-mêmes sont souvent les premiers à les relativiser.</p>
+        <p>Junayd : <em>« Le plus grand prodige du saint est qu'il quitte ses mauvaises mœurs pour les bonnes. »</em> Ibrahim ibn Adham : <em>« Méfie-toi des karamât — c'est peut-être un istidraj (leurre divin pour pousser l'orgueilleux plus loin dans sa perte). »</em></p>
+        <p>Abu Nu'aym est conscient de la tension : les karamât servent la Hilyah en prouvant la réalité du rang spirituel des saints — mais les maîtres authentiques les minimisent toujours. La résolution implicite : les karamât sont <em>signe</em> de la wilâya, non sa <em>preuve</em> — ils accompagnent le saint sans le définir.</p>
+        <div class="acc-saying">مِن أوثق الكرامات ثبات القلب على التقوى في السراء والضراء</div>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-twrap">
+          <span class="acc-gen">D.4</span>
+          <span class="acc-arabic">المرأة والقداسة</span>
+          <span class="acc-title">Rabi'a et la question du genre dans la sainteté</span>
+        </div><div class="acc-ico">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p>L'inclusion de Rabi'a al-'Adawiyya comme figure centrale (Vol. 3–4) est un acte théologique fort : une femme est reconnue comme wâliya (sainte de premier rang) et <em>théologienne de l'amour</em> dans une tradition à prédominance masculine. Abu Nu'aym lui consacre des pages remarquables, rapportant ses dialogues philosophiques avec des maîtres masculins qui la reconnaissent comme leur égale spirituelle.</p>
+        <p>La tradition rapporte des échanges de Rabi'a avec Hasan al-Basri — elle le surpassant souvent en profondeur mystique. Elle refuse plusieurs propositions de mariage : <em>« Mon cœur est entier en Dieu. Qui voudrais-je partager avec Lui ? »</em> Son célibat spirituel rompt avec la norme sociale sans être justifié par le droit mais par l'expérience mystique directe.</p>
+        <p>La Hilyah inaugure ainsi une tradition hagiographique qui valorise les femmes mystiques — al-Sulami lui consacrera un traité entier (<em>Dhikr al-Niswa al-Muta'abbidât al-Sufiyyât</em>), et Ibn 'Arabi proclamera ses maîtresses spirituelles féminines supérieures à de nombreux hommes.</p>
+        <div class="acc-saying">ما تزوجت من الدنيا ولا أحببت سوى ربي — رابعة العدوية</div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── GLOSSAIRE ─── -->
+<section class="sec" id="glossaire">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 07</span>
+    <h2 class="sec-h2">Glossaire <em>du Soufisme</em></h2>
+    <span class="sec-ar">معجم التصوف</span>
+  </div>
+  <div class="glos-grid">
+    <div class="gi" data-g="ح">
+      <span class="gi-src">Titre · Concept fondateur</span>
+      <span class="gi-arabic">حِلْيَة</span>
+      <div class="gi-term">Hilyah</div>
+      <div class="gi-def">Parure, ornement, bijou. Au sens spirituel : les vertus intérieures, les qualités du cœur, les états mystiques qui constituent la beauté réelle de l'âme du saint — plus précieuse que tout ornement extérieur.</div>
+      <div class="gi-enjeu">Le titre est une métaphore esthétique profonde : la beauté spirituelle est une parure. Dans la tradition soufie ultérieure, ce thème de la beauté divine (jamâl) et de la majesté divine (jalâl) deviendra central chez Ibn 'Arabi et Rumi.</div>
+    </div>
+    <div class="gi" data-g="م">
+      <span class="gi-src">Vol. 5–8 · Station spirituelle</span>
+      <span class="gi-arabic">مَقَامَات وَأَحْوَال</span>
+      <div class="gi-term">Maqâmât &amp; Ahwâl</div>
+      <div class="gi-def">Stations (maqâmât) : étapes stables du cheminement spirituel, acquises par l'effort — tawba (repentir), sabr (patience), shukr (gratitude), tawakkul (confiance), mahabbah, ridâ (contentement). États (ahwâl) : dons divins fugaces, non acquis — wajd (extase), qabdh (contraction), bast (expansion), hayba (terreur sacrée).</div>
+      <div class="gi-enjeu">La distinction maqâm/hâl est fondamentale dans toute la mystique islamique. Al-Ghazali la systématisera dans l'Ihyâ' 'Ulûm al-Din. Elle est analogue à la distinction chrétienne entre vertus acquises (effort humain) et grâces infuses (don divin).</div>
+    </div>
+    <div class="gi" data-g="و">
+      <span class="gi-src">Vol. 5–9 · Extase</span>
+      <span class="gi-arabic">وَجْد</span>
+      <div class="gi-term">Wajd</div>
+      <div class="gi-def">L'extase mystique — littéralement « trouver » (de la racine w-j-d : trouver). Le wajd est l'état de celui qui « trouve » Dieu dans l'expérience directe, d'où le transport émotionnel intense. Souvent accompagné de larmes, de cris, de perte de conscience ou de sama' (audition musicale spirituelle).</div>
+      <div class="gi-enjeu">Le wajd est le concept qui a le plus choqué les juristes traditionalistes. Les grands maîtres (Junayd) l'admettent mais le hiérarchisent : l'état spontané et non cultivé est supérieur à celui produit artificiellement par la musique.</div>
+    </div>
+    <div class="gi" data-g="س">
+      <span class="gi-src">Vol. 2–4 · Pratique</span>
+      <span class="gi-arabic">سَمَاع</span>
+      <div class="gi-term">Samâ'</div>
+      <div class="gi-def">L'écoute spirituelle — musique, poésie ou récitation vocale utilisées pour provoquer ou approfondir les états mystiques. Pratique qui divise profondément les juristes : licite selon les soufis (provoque le wajd), illicite selon les hanbalites (distraction de la pure dévotion).</div>
+      <div class="gi-enjeu">La controverse sur le samâ' est l'une des plus longues de l'Islam classique. Abu Nu'aym rapporte des pratiques de sama' chez plusieurs saints sans condamner explicitement — mais souligne que seuls les âmes purifiées peuvent en bénéficier spirituellement.</div>
+    </div>
+    <div class="gi" data-g="ب">
+      <span class="gi-src">Vol. 7–8 · Eschatologie du moi</span>
+      <span class="gi-arabic">بَقَاء</span>
+      <div class="gi-term">Baqâ' bi'llâh</div>
+      <div class="gi-def">La subsistance en Dieu — état qui suit le fanâ' (annihilation de l'ego). Le saint, après la dissolution de ses attributs négatifs, subsiste avec des attributs divins : il voit par la Vue de Dieu, entend par Son Ouïe, agit par Sa Volonté. Non une fusion (qui serait hérétique) mais une transparence totale.</div>
+      <div class="gi-enjeu">Le baqâ' est ce qui distingue la mystique islamique classique du mysticisme d'union total (Eckhart, Ruusbroec) : l'ego ne disparaît pas dans l'Absolu — il subsiste, purifié. Cette distinction protège de l'hérésie du ittihâd (union totale) tout en permettant l'expérience de l'intimité avec Dieu.</div>
+    </div>
+    <div class="gi" data-g="ط">
+      <span class="gi-src">Méthode · Structure</span>
+      <span class="gi-arabic">طَبَقَات</span>
+      <div class="gi-term">Tabaqât</div>
+      <div class="gi-def">Rangs, strates, générations. Méthode biographique islamique qui classe les savants (ou saints) par couches temporelles successives. Empruntée à la science du hadith, elle confère à la Hilyah sa légitimité scientifique : les saints sont documentés comme les transmetteurs de hadith.</div>
+      <div class="gi-enjeu">La méthode des tabaqât crée une histoire intellectuelle cumulative de la spiritualité islamique. Abu Nu'aym fut le premier à l'appliquer systématiquement au soufisme — faisant ainsi de la mystique une discipline scientifique au même titre que le droit ou le hadith.</div>
+    </div>
+    <div class="gi" data-g="خ">
+      <span class="gi-src">Station centrale · Vol. 1–4</span>
+      <span class="gi-arabic">خَوْف وَرَجَاء</span>
+      <div class="gi-term">Khawf &amp; Rajâ'</div>
+      <div class="gi-def">Crainte (khawf) et Espoir (rajâ') — les deux « ailes » de la vie spirituelle selon Hasan al-Basri. La crainte préserve de la complaisance ; l'espoir préserve du désespoir. Ensemble, ils maintiennent l'équilibre spirituel. Seul l'amour (mahabbah) les transcende, selon Rabi'a.</div>
+      <div class="gi-enjeu">Le couple khawf/rajâ' est au cœur de la théologie affective islamique. Il sera systématisé par al-Ghazali (Ihyâ', Livre de la Crainte et de l'Espoir) et commenté dans toute la tradition soufie. Il correspond à la dialectique augustinienne timor/spes.</div>
+    </div>
+    <div class="gi" data-g="ق">
+      <span class="gi-src">Vol. 4–8 · Connaissance</span>
+      <span class="gi-arabic">قَلْب</span>
+      <div class="gi-term">Qalb — le Cœur</div>
+      <div class="gi-def">Le cœur (qalb) est dans la Hilyah l'organe de la connaissance spirituelle, de l'amour et de la réception de la Lumière divine — non le cœur physique mais l'organe subtil ('aql / sirrr) qui reçoit les inspirations divines. Sa « polissure » (saqlu'l-qalb) par le dhikr (rappel de Dieu) est la voie royale vers la ma'rifa.</div>
+      <div class="gi-enjeu">Blaise Pascal : « Le cœur a ses raisons que la raison ne connaît point. » Cette formule anticipe la distinction soufie entre 'aql (raison discursive) et qalb (cœur — intelligence mystique). La philosophie du cœur dans la Hilyah est un parallèle fascinant à la notion pascalienne et à l'intellect agent d'Avicenne.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SCHÉMA ─── -->
+<section class="sec garden" id="schema">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 08</span>
+    <h2 class="sec-h2">Schéma <em>du Jardin Spirituel</em></h2>
+    <span class="sec-ar">الخريطة الروحية</span>
+  </div>
+  <p style="color:rgba(255,255,255,.4);max-width:640px;margin-bottom:2rem;font-size:.9rem;line-height:1.8;font-style:italic">Architecture de la spiritualité dans la Hilyah — de la Source prophétique jusqu'aux fruits de la sainteté.</p>
+  <div style="background:#03100a;border:1px solid rgba(196,144,106,.1);padding:2.5rem 2rem;">
+    <svg viewBox="0 0 900 580" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+      <defs>
+        <radialGradient id="gr1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(42,102,66,0.2)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <radialGradient id="gr2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(196,144,106,0.15)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <marker id="aRose" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="rgba(196,144,106,.55)"/>
+        </marker>
+        <marker id="aLeaf" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="rgba(42,102,66,.5)"/>
+        </marker>
+      </defs>
+
+      <!-- Glows -->
+      <ellipse cx="450" cy="80" rx="180" ry="55" fill="url(#gr2)"/>
+      <ellipse cx="220" cy="340" rx="180" ry="150" fill="url(#gr1)"/>
+      <ellipse cx="680" cy="340" rx="180" ry="150" fill="url(#gr1)"/>
+
+      <!-- Source : Nûr Muhammadî -->
+      <ellipse cx="450" cy="62" rx="190" ry="42" fill="rgba(196,144,106,.1)" stroke="rgba(196,144,106,.5)" stroke-width="1.5"/>
+      <text x="450" y="52" font-family="'Amiri',serif" font-size="16" fill="#f0c860" text-anchor="middle">النور المحمدي</text>
+      <text x="450" y="76" font-family="'Cormorant Garamond',serif" font-size="10" font-style="italic" fill="rgba(196,144,106,.7)" text-anchor="middle" letter-spacing="2">LA LUMIÈRE PROPHÉTIQUE — Source de toute wilâya</text>
+
+      <!-- Ligne vers Sahaba -->
+      <line x1="450" y1="106" x2="450" y2="148" stroke="rgba(196,144,106,.4)" stroke-width="1.5" marker-end="url(#aRose)"/>
+
+      <!-- Tabaqât — représentation des 5 couches -->
+      <!-- Sahaba -->
+      <rect x="200" y="150" width="500" height="52" rx="2" fill="rgba(42,102,66,.15)" stroke="rgba(42,102,66,.4)" stroke-width="1.2"/>
+      <text x="450" y="170" font-family="'Amiri',serif" font-size="13" fill="#80c090" text-anchor="middle">الصحابة الكرام</text>
+      <text x="450" y="188" font-family="'Fira Code',monospace" font-size="8" fill="rgba(128,192,144,.5)" text-anchor="middle" letter-spacing="1.5">GÉNÉRATION I — Les Compagnons · Racines de la silsila</text>
+
+      <line x1="450" y1="204" x2="450" y2="243" stroke="rgba(42,102,66,.35)" stroke-width="1.2" marker-end="url(#aLeaf)"/>
+
+      <!-- Tabi'in -->
+      <rect x="220" y="245" width="460" height="50" rx="2" fill="rgba(42,102,66,.12)" stroke="rgba(42,102,66,.3)" stroke-width="1"/>
+      <text x="450" y="264" font-family="'Amiri',serif" font-size="12" fill="rgba(128,192,144,.75)" text-anchor="middle">التابعون · هسن البصري</text>
+      <text x="450" y="282" font-family="'Fira Code',monospace" font-size="7.5" fill="rgba(128,192,144,.4)" text-anchor="middle" letter-spacing="1.5">GÉN. II — Tâbi'în · Hasan al-Basri · Khawf &amp; Zuhd</text>
+
+      <line x1="450" y1="297" x2="450" y2="336" stroke="rgba(42,102,66,.3)" stroke-width="1.2" marker-end="url(#aLeaf)"/>
+
+      <!-- Zuhhâd -->
+      <rect x="240" y="338" width="420" height="50" rx="2" fill="rgba(42,102,66,.1)" stroke="rgba(42,102,66,.25)" stroke-width="1"/>
+      <text x="450" y="358" font-family="'Amiri',serif" font-size="12" fill="rgba(128,192,144,.65)" text-anchor="middle">الزهاد · رابعة · إبراهيم بن أدهم</text>
+      <text x="450" y="376" font-family="'Fira Code',monospace" font-size="7.5" fill="rgba(128,192,144,.35)" text-anchor="middle" letter-spacing="1.5">GÉN. III–IV · Mahabbah · Zuhd · Tawakkul radical</text>
+
+      <!-- Branches latérales : débats -->
+      <line x1="300" y1="362" x2="130" y2="400" stroke="rgba(196,144,106,.22)" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="600" y1="362" x2="770" y2="400" stroke="rgba(196,144,106,.22)" stroke-width="1" stroke-dasharray="4,3"/>
+
+      <rect x="40" y="400" width="170" height="55" rx="2" fill="rgba(45,26,40,.6)" stroke="rgba(196,144,106,.2)" stroke-width="1"/>
+      <text x="125" y="422" font-family="'Amiri',serif" font-size="11" fill="rgba(196,144,106,.6)" text-anchor="middle">ذو النون المصري</text>
+      <text x="125" y="440" font-family="'Fira Code',monospace" font-size="7" fill="rgba(196,144,106,.35)" text-anchor="middle" letter-spacing="1">MA'RIFA · LUMIÈRE</text>
+
+      <rect x="690" y="400" width="170" height="55" rx="2" fill="rgba(45,26,40,.6)" stroke="rgba(196,144,106,.2)" stroke-width="1"/>
+      <text x="775" y="422" font-family="'Amiri',serif" font-size="11" fill="rgba(196,144,106,.6)" text-anchor="middle">بشر الحافي</text>
+      <text x="775" y="440" font-family="'Fira Code',monospace" font-size="7" fill="rgba(196,144,106,.35)" text-anchor="middle" letter-spacing="1">TAWAKKUL · PIEDS NUS</text>
+
+      <line x1="450" y1="390" x2="450" y2="428" stroke="rgba(42,102,66,.25)" stroke-width="1.2" marker-end="url(#aLeaf)"/>
+
+      <!-- Junayd & Baghdad -->
+      <rect x="260" y="430" width="380" height="52" rx="2" fill="rgba(196,144,106,.1)" stroke="rgba(196,144,106,.3)" stroke-width="1.5"/>
+      <text x="450" y="453" font-family="'Amiri',serif" font-size="14" fill="#f0c860" text-anchor="middle">الجنيد البغدادي · سيد الطائفة</text>
+      <text x="450" y="472" font-family="'Fira Code',monospace" font-size="7.5" fill="rgba(196,144,106,.5)" text-anchor="middle" letter-spacing="1.5">GÉN. V · Fanâ' &amp; Baqâ' · Sahw · Synthèse classique</text>
+
+      <!-- Note Hallaj -->
+      <line x1="580" y1="454" x2="660" y2="482" stroke="rgba(122,88,104,.4)" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="700" y="478" font-family="'Amiri',serif" font-size="11" fill="rgba(196,144,106,.35)" text-anchor="middle">الحلاج · الشطح</text>
+      <text x="700" y="494" font-family="'Fira Code',monospace" font-size="6.5" fill="rgba(196,144,106,.25)" text-anchor="middle" letter-spacing="1">MARTYR · ANA'L-HAQQ</text>
+
+      <!-- Transmission future -->
+      <line x1="450" y1="484" x2="450" y2="525" stroke="rgba(255,255,255,.1)" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <rect x="200" y="527" width="500" height="45" rx="2" fill="rgba(255,255,255,.03)" stroke="rgba(196,144,106,.15)" stroke-width="1"/>
+      <text x="450" y="547" font-family="'Amiri',serif" font-size="11" fill="rgba(255,255,255,.35)" text-anchor="middle">الغزالي · ابن عربي · جلال الدين الرومي</text>
+      <text x="450" y="565" font-family="'Fira Code',monospace" font-size="7.5" fill="rgba(196,144,106,.25)" text-anchor="middle" letter-spacing="1.5">HÉRITAGE · IHYÂ' · FUTÛHÂT · MATHNAWÎ · Portée de la silsila</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ─── QUIZ ─── -->
+<section class="sec alt" id="quiz">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 09</span>
+    <h2 class="sec-h2">Quiz <em>Interactif</em></h2>
+    <span class="sec-ar">اختبر فهمك</span>
+  </div>
+  <div class="quiz-wrap">
+    <div class="quiz-title">Testez votre compréhension de la Hilyat al-Awliya</div>
+    <div class="quiz-meta">6 questions · niveaux progressifs · feedback détaillé</div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;position:relative;z-index:1">
+      <div class="quiz-counter">Question <span id="qNum">1</span>/6</div>
+      <div style="font-family:'Fira Code',monospace;font-size:.52rem;color:rgba(255,255,255,.25)">Score : <span id="scoreDisplay">0</span>/6</div>
+    </div>
+    <div class="quiz-question" id="qText"></div>
+    <div class="quiz-options" id="qOptions"></div>
+    <div class="quiz-feedback" id="qFeedback"></div>
+    <div class="quiz-nav">
+      <div class="quiz-status" id="qStatus">Sélectionnez une réponse</div>
+      <button class="quiz-btn" id="qNext" disabled onclick="nextQuestion()">Question suivante →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RÉFLEXION ─── -->
+<section class="sec garden" id="reflexion">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 10</span>
+    <h2 class="sec-h2">Questions <em>de Réflexion</em></h2>
+    <span class="sec-ar">تأمل وتعمق</span>
+  </div>
+  <p style="color:rgba(255,255,255,.4);max-width:620px;margin-bottom:2rem;font-size:.9rem;line-height:1.8;font-style:italic">Pour approfondir la Hilyah, l'articuler avec d'autres traditions mystiques et évaluer sa pertinence contemporaine.</p>
+  <div class="qstack">
+    <div class="qi">
+      <div class="qi-n">Q · I</div>
+      <div>
+        <div class="qi-t">Rabi'a al-'Adawiyya dit : « Je T'aime de deux amours : l'amour du désir et l'amour qui T'est dû. » Comment cette distinction entre amour du désir (de Dieu pour soi) et amour pur (de Dieu pour Lui-même) se compare-t-elle à la distinction de Simone Weil entre amour conditionnel et amour inconditionnel, ou à l'agapê paulinien vs l'éros platonicien ?</div>
+        <div class="qi-hint">Piste : Paul (1 Corinthiens 13) décrit l'agapê comme un amour qui « ne cherche pas son propre intérêt ». Platon (Le Banquet) présente l'éros comme désir ascendant vers le Beau en soi. Rabi'a opère une distinction analogue mais dans un cadre théiste strict : l'amour du désir est encore un amour de Dieu mais motivé par Son don de la vision divine ; l'amour pur est entièrement gratuit. Les deux restes des amours de Dieu — l'opposition n'est pas eros/agape mais degrés d'amour.</div>
+        <div class="qi-tags"><span class="qi-tag">Rabi'a</span><span class="qi-tag">Amour mystique</span><span class="qi-tag">Simone Weil</span></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-n">Q · II</div>
+      <div>
+        <div class="qi-t">La doctrine du fanâ'/baqâ' chez Junayd (annihilation puis permanence en Dieu) est souvent comparée à la dialectique hégélienne (Aufhebung : destruction et conservation). En quoi cette comparaison est-elle éclairante, et où atteint-elle ses limites ?</div>
+        <div class="qi-hint">Piste : L'Aufhebung hegelienne suppose que la thèse est niée pour être réintégrée à un niveau supérieur dans la synthèse. Le fanâ' nie l'ego, le baqâ' récupère une forme d'ego purifiée. Mais Hegel est panlogiste — le mouvement est nécessaire et dialectique. Pour Junayd, c'est un don divin gratuit, non une nécessité logique. La comparaison éclaire la structure formelle tout en occultant la différence de nature (nécessité logique vs grâce divine).</div>
+        <div class="qi-tags"><span class="qi-tag">Fanâ'/Baqâ'</span><span class="qi-tag">Hegel</span><span class="qi-tag">Dialectique</span></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-n">Q · III</div>
+      <div>
+        <div class="qi-t">La Hilyah présente la silsila (chaîne de transmission spirituelle) comme gage d'authenticité — analogue au sanad hadithique. En quoi cette épistémologie de la tradition vivante rejoint-elle la conception de la « tradition » chez Alasdair MacIntyre, et en quoi s'en distingue-t-elle ?</div>
+        <div class="qi-hint">Piste : MacIntyre (After Virtue, 1981) définit une tradition comme une conversation à travers le temps, portant des pratiques et des vertus qui ne peuvent être comprises qu'à l'intérieur de cette conversation. La silsila est exactement cette structure : une pratique spirituelle (zuhd, dhikr, mahabbah) transmise de cœur à cœur, non de texte à texte. Mais MacIntyre reste laïque et aristotélicien — la silsila ajoute une dimension théologique : c'est Dieu qui garantit la transmission, non seulement la communauté humaine.</div>
+        <div class="qi-tags"><span class="qi-tag">Silsila</span><span class="qi-tag">MacIntyre</span><span class="qi-tag">Tradition vivante</span></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-n">Q · IV</div>
+      <div>
+        <div class="qi-t">Abu Nu'aym inclut al-Hallaj dans la Hilyah malgré son exécution pour hérésie. Comment interpréter ce choix éditorial ? Constitue-t-il une réhabilitation implicite de Hallaj, une neutralité documentaire, ou un acte de courage intellectuel dans un contexte hostile ?</div>
+        <div class="qi-hint">Piste : Louis Massignon (La Passion de Hallaj, 1922) est le premier à réhabiliter Hallaj en Occident comme martyr mystique. Mais Abu Nu'aym, 700 ans avant Massignon, l'inclut dans sa Hilyah sans commentaire explicitement condamnateur. Cette inclusion est déjà une prise de position : les critères de la wilâya (proximité de Dieu) ne sont pas ceux du droit pénal. La Hilyah suggère que le droit et la spiritualité peuvent diverger dans leur évaluation d'une même figure.</div>
+        <div class="qi-tags"><span class="qi-tag">al-Hallaj</span><span class="qi-tag">Massignon</span><span class="qi-tag">Hérésie et sainteté</span></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-n">Q · V</div>
+      <div>
+        <div class="qi-t">William James (Varieties of Religious Experience, 1902) identifie quatre critères de l'expérience mystique authentique : ineffabilité, qualité noétique, transience, passivité. Dans quelle mesure les saints de la Hilyah satisfont-ils ces critères ? Y a-t-il des éléments de la wilâya islamique que James ne capture pas ?</div>
+        <div class="qi-hint">Piste : L'ineffabilité (les saints soufis utilisent pourtant un riche langage symbolique), la qualité noétique (la ma'rifa est précisément un savoir), la transience (mais le baqâ' est un état permanent), la passivité (le tawakkul et la réception de karamât). Ce que James ne capture pas : la dimension communautaire et transmissible (silsila), la référence à une Révélation normative (Coran), l'inscription dans une pratique juridico-rituelle (shari'a). James psychologise le mystique ; Abu Nu'aym le théologise.</div>
+        <div class="qi-tags"><span class="qi-tag">William James</span><span class="qi-tag">Expérience mystique</span><span class="qi-tag">Phénoménologie</span></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-n">Q · VI</div>
+      <div>
+        <div class="qi-t">La Hilyah est souvent comparée aux Vies des Saints du christianisme médiéval (Légendaire dorée de Jacques de Voragine, XIIIe s., ou la Lauda Spirituale). Quelles sont les similitudes structurelles et les différences fondamentales dans la conception de la sainteté dans ces deux traditions ?</div>
+        <div class="qi-hint">Piste : Similitudes : biographie + prodiges + vertus + transmission d'une tradition spirituelle. Différences fondamentales : (1) la sainteté islamique n'est pas officiellement canonisée — il n'y a pas de Vatican pour reconnaître les awliyâ'. (2) Le critère du martyre n'est pas central en islam mystique (sauf al-Hallaj). (3) La chaîne du hadith est intégrée à la biographie — aspect absent du christianisme médiéval. (4) La walîya féminine est plus facilement admise en islam soufi classique qu'en hagiographie catholique médiévale.</div>
+        <div class="qi-tags"><span class="qi-tag">Hagiographie comparée</span><span class="qi-tag">Jacques de Voragine</span><span class="qi-tag">Saints</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer style="background:var(--emerald3);color:rgba(255,255,255,.22);padding:3rem 6rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(196,144,106,.1)">
+  <div>
+    <div style="font-family:'Amiri',serif;font-size:1.1rem;direction:rtl;color:rgba(196,144,106,.4);margin-bottom:.4rem">حلية الأولياء وطبقات الأصفياء · أبو نعيم الأصبهاني · رحمه الله</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:.9rem;font-style:italic;color:rgba(255,255,255,.3)">Hilyat al-Awliyâ' · Abu Nu'aym al-Isfahani · Série « Grandes œuvres »</div>
+  </div>
+  <div style="text-align:right">
+    <div style="font-family:'Fira Code',monospace;font-size:.42rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.1)">À lire aussi dans la série</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.82rem;color:rgba(255,255,255,.18);margin-top:.3rem">Al-Fiqh Al-Akbar · Ibn Khaldoun — Les Prolégomènes · Foucault · Weber · Bauman</div>
+  </div>
+</footer>
+
+</div><!-- end .main -->
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title">Résultats</div>
+    <div class="modal-score" id="modalScore">0/6</div>
+    <div class="modal-msg" id="modalMsg"></div>
+    <button class="modal-close" onclick="closeModal()">Recommencer →</button>
+  </div>
+</div>
+
+<script>
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+document.addEventListener('mouseover',e=>{
+  if(e.target.closest('a,button,.concept-card,.qopt,.acc-head,.gi,.qi,.saint-card,.creed-item'))cur.classList.add('expand');
+  else cur.classList.remove('expand');
+});
+window.addEventListener('scroll',()=>{
+  const max=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('prog').style.transform=`scaleX(${window.scrollY/max})`;
+});
+const tlObs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('tl-visible'),i*120);});
+},{threshold:0.1});
+document.querySelectorAll('.tl-item').forEach(el=>tlObs.observe(el));
+const navo=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.snav-a').forEach(l=>l.classList.remove('on'));
+      const a=document.querySelector(`.snav-a[href="#${e.target.id}"]`);
+      if(a)a.classList.add('on');
+    }
+  });
+},{threshold:0.25});
+document.querySelectorAll('section[id]').forEach(s=>navo.observe(s));
+function toggleAcc(head){
+  const item=head.parentElement,wasOpen=item.classList.contains('open');
+  item.parentElement.querySelectorAll('.acc-item.open').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+let openedConcepts=new Set();
+function toggleCard(card){
+  const expand=card.querySelector('.cc-expand'),toggle=card.querySelector('.cc-toggle');
+  const n=card.dataset.n,isOpen=expand.classList.contains('open');
+  expand.classList.toggle('open',!isOpen);
+  toggle.classList.toggle('open-arrow',!isOpen);
+  toggle.querySelector('span:last-child').textContent=isOpen?'Lire l\'analyse':'Réduire';
+  if(!isOpen){openedConcepts.add(n);document.getElementById('conceptCount').textContent=`${openedConcepts.size}/7`;document.getElementById('conceptFill').style.width=`${(openedConcepts.size/7)*100}%`;}
+}
+const quizData=[
+  {
+    q:"Que signifie le titre « Hilyat al-Awliyâ' wa Tabaqât al-Asfiyâ' » et pourquoi ce titre est-il en lui-même un acte théologique ?",
+    opts:[
+      "C'est le titre du plus grand dictionnaire biographique de l'Islam, recensant tous les savants ayant jamais vécu, classés par ordre alphabétique",
+      "« La Parure des Saints et les Rangs des Purs » — le mot hilyah (parure, bijou) suggère que les vertus spirituelles sont la véritable beauté de l'âme, et la structure en tabaqât (rangs) crée une chaîne de transmission de la sainteté depuis le Prophète",
+      "C'est une biographie du Prophète Muhammad ﷺ insistant sur sa beauté physique et sa noblesse d'origine",
+      "Le titre désigne la collection complète des hadiths d'Abu Nu'aym, classés par rangs de fiabilité des transmetteurs"
+    ],
+    correct:1,
+    feedback:"Exactement. Le titre est double : Hilyah (parure, bijou) — métaphore spirituelle selon laquelle les vertus intérieures des saints (zuhd, mahabbah, ma'rifa) sont leur véritable ornement, plus précieux que tout bijou matériel. Tabaqât al-Asfiyâ' (rangs des purs) — méthode empruntée à la science du hadith, donnant une légitimité scientifique à l'hagiographie soufie. L'acte théologique est d'inclure les Compagnons du Prophète (Sahâba) comme premiers saints — démontrant que le soufisme descend directement de la pratique prophétique, non d'une innovation tardive."
+  },
+  {
+    q:"Quelle est la révolution spirituelle de Rabi'a al-'Adawiyya dans la Hilyah, et en quoi renverse-t-elle la tradition de Hasan al-Basri ?",
+    opts:[
+      "Rabi'a introduit la pratique du sama' (audition musicale) que Hasan al-Basri avait condamnée, légitimant ainsi la dimension esthétique de la spiritualité",
+      "Rabi'a substitue l'amour pur (mahabbah khâlisa) à la crainte (khawf) comme moteur spirituel premier — aimer Dieu pour Lui-même, sans calcul de paradis ou d'enfer, là où Hasan al-Basri faisait de la méditation sur la mort et l'enfer le fondement de la vie spirituelle",
+      "Rabi'a est la première à enseigner la doctrine du fanâ' (annihilation de l'ego) que Hasan al-Basri avait refusé d'enseigner aux femmes",
+      "Rabi'a introduit dans la tradition islamique le tawakkul radical — refus de toute planification matérielle — en s'inspirant des moines chrétiens qu'elle aurait rencontrés à Basra"
+    ],
+    correct:1,
+    feedback:"Précisément. Hasan al-Basri (m. 110H) est le fondateur du premier langage spirituel islamique — centré sur la khawf (crainte de Dieu, de la mort, du Jugement), les larmes, la méditation sur la fragilité de la vie. C'est une spiritualité de la contrition. Rabi'a (m. 185H) ne nie pas la crainte mais la transcende : sa prière célèbre — « Mon Dieu, si je T'adore par crainte de l'Enfer, brûle-moi. Si par espoir du Paradis, exclus-moi. Mais si je T'adore pour Toi-même, ne me refuse pas Ta beauté » — fonde la mystique de l'amour pur, une révolution théologique qui influencera toute la spiritualité islamique jusqu'à Rumi."
+  },
+  {
+    q:"Abu Nu'aym ordonne sa Hilyah en tabaqât (rangs générationels) en commençant par les Compagnons du Prophète. Quel projet intellectuel ce choix sert-il ?",
+    opts:[
+      "Ce choix est purement pratique : il suit l'ordre chronologique naturel pour faciliter la recherche des biographies par les lecteurs",
+      "En commençant par les Sahâba, Abu Nu'aym établit que le soufisme s'enracine dans la pratique prophétique originelle — créant une silsila (chaîne) ininterrompue qui légitime la voie mystique comme authentiquement islamique, non comme une innovation tardive",
+      "Abu Nu'aym commence par les Sahâba pour montrer que les Compagnons du Prophète étaient eux-mêmes des soufis au sens technique du terme, avec robes de laine et cercles de dhikr",
+      "Ce choix vise à concurrencer les tabaqât des juristes (comme les Tabaqât al-Fuqahâ') en prouvant que les maîtres spirituels sont plus nombreux et plus éminents que les juristes"
+    ],
+    correct:1,
+    feedback:"Parfaitement saisi. C'est le cœur du projet intellectuel de la Hilyah. En débutant avec Abu Bakr al-Siddiq, 'Umar, 'Ali et les autres Compagnons — et non avec Hasan al-Basri ou un maître soufi du 2e siècle — Abu Nu'aym affirme : les Sahâba étaient déjà les premiers 'saints' au sens de la proximité avec Dieu. La silsila spirituelle remonte donc directement au Prophète ﷺ. Cette continuité intergénérationnelle est la légitimation suprême : le soufisme n'est pas une innovation blâmable (bid'a) mais une transmission de la lumière prophétique de génération en génération."
+  },
+  {
+    q:"Quelle est la doctrine de Junayd al-Baghdadi sur le fanâ' et baqâ', et en quoi se distingue-t-elle de la position de Hallaj (al-Husayn ibn Mansur) ?",
+    opts:[
+      "Pour Junayd comme pour Hallaj, le fanâ' mène à l'union totale (ittihâd) avec Dieu — les deux défendent la même doctrine mais Hallaj l'a exprimée trop publiquement, ce qui causa son exécution",
+      "Junayd enseigne que le fanâ' (annihilation) efface les attributs négatifs de l'ego, laissant subsister (baqâ') une personalité purifiée qui vit en Dieu sans être Dieu. Hallaj va plus loin jusqu'à l'identification (Ana'l-Haqq) que Junayd refuse comme confusion entre le Créateur et la créature",
+      "Hallaj et Junayd s'opposent principalement sur le samâ' : Junayd l'interdit, Hallaj le pratique comme chemin vers l'extase mystique",
+      "La doctrine du fanâ' est une invention de Hallaj que Junayd critique ; Junayd préfère les concepts de tawba (repentir) et tawakkul (confiance) comme étapes centrales du chemin"
+    ],
+    correct:1,
+    feedback:"Exactement. La distinction est fondamentale pour comprendre les deux pôles du soufisme classique. Junayd (m. 298H) : le fanâ' est l'annihilation des attributs humains négatifs — ego, orgueil, désirs mondains. Après ce fanâ', le baqâ' est une subsistance purifiée, le saint vit en Dieu sans confusion ontologique. C'est la voie de la 'sobriété' (sahw). Hallaj (m. 309H) : son Ana'l-Haqq (« Je suis la Vérité/Dieu ») — compris littéralement par ses accusateurs — semble aller jusqu'à l'identification avec Dieu (ittihâd). Ses défenseurs l'interprètent comme une formule extatique, non une affirmation ontologique. Cette nuance n'a pas convaincu les juristes qui l'ont fait exécuter."
+  },
+  {
+    q:"Qu'est-ce que la ma'rifa selon Dhu'l-Nun al-Misri dans la Hilyah, et en quoi diffère-t-elle du 'ilm (la science islamique ordinaire) ?",
+    opts:[
+      "La ma'rifa est simplement le terme arabe pour 'connaissance' — Dhu'l-Nun l'utilise comme synonyme de 'ilm, sans distinction significative",
+      "La ma'rifa est la connaissance directe et transformante de Dieu par le cœur, inaccessible à la seule raison discursive — différente du 'ilm (connaissance propositionnelle transmise par textes et raisonnement), elle transforme l'être entier de celui qui la reçoit",
+      "La ma'rifa est la connaissance des sciences occultes (alchimie, astrologie) que Dhu'l-Nun aurait héritée des traditions égyptiennes pré-islamiques",
+      "La ma'rifa désigne la connaissance des hadiths rares et méconnus (gharib al-hadith) que Dhu'l-Nun avait collectés en Égypte"
+    ],
+    correct:1,
+    feedback:"Précis. Dhu'l-Nun al-Misri (m. 245H) est le premier grand théoricien de la ma'rifa dans la Hilyah. Il distingue trois niveaux de connaissance : 'ilm al-'âmma (connaissance des masses par imitation/taqlid), 'ilm al-'ulamâ' (connaissance des savants par raisonnement démonstratif/'aqli), et 'ilm al-awliyâ' (connaissance des saints par vision directe/kashf). La ma'rifa est ce troisième niveau : une illumination du cœur par laquelle le saint « voit » la Réalité divine directement, sans intermédiaire textuel ou rationnel. Sa formule célèbre : « Celui qui se connaît lui-même connaît son Seigneur » — connaissance de soi et connaissance de Dieu sont une seule et même lumière."
+  },
+  {
+    q:"Pourquoi l'inclusion d'al-Hallaj dans la Hilyah par Abu Nu'aym est-elle un acte intellectuellement courageux, et que révèle-t-elle sur sa conception de la wilâya (sainteté) ?",
+    opts:[
+      "Abu Nu'aym inclut Hallaj simplement pour être exhaustif — l'encyclopédiste se doit d'inclure toutes les figures importantes, y compris celles qui ont été condamnées",
+      "En incluant Hallaj — exécuté pour hérésie par les autorités abbasides — Abu Nu'aym sépare implicitement la wilâya (proximité avec Dieu, jugeable spirituellement) de la conformité juridique (jugeable par les autorités) ; c'est une prise de position sur l'autonomie du domaine spirituel",
+      "Abu Nu'aym inclut Hallaj pour montrer l'exemple à ne pas suivre — ses pages sur Hallaj sont une mise en garde contre les excès de l'ivresse mystique",
+      "L'inclusion de Hallaj était imposée à Abu Nu'aym par ses mécènes bouyides, partisans de la cause de Hallaj pour des raisons politiques"
+    ],
+    correct:1,
+    feedback:"Excellent. L'acte est courageux car Hallaj (exécuté en 309H) était et demeurait une figure profondément controversée. Sa condamnation était officielle et soutenue par les grands juristes (Ibn Dawud, notamment). En l'incluant dans la Hilyah — certes avec une certaine prudence dans la présentation — Abu Nu'aym affirme implicitement que les critères de la wilâya (proximité avec Dieu, amour mystique, transformation intérieure) sont distincts des critères du droit pénal. Un saint peut avoir été exécuté par la justice humaine et demeurer saint aux yeux de Dieu. Cette distinction entre jugement humain et jugement divin est l'une des contributions les plus importantes de la Hilyah à la pensée islamique."
+  }
+];
+
+let currentQ=0,score=0,answered=false;
+function renderQuestion(){
+  const q=quizData[currentQ];
+  document.getElementById('qNum').textContent=currentQ+1;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qFeedback').className='quiz-feedback';
+  document.getElementById('qFeedback').textContent='';
+  document.getElementById('qNext').disabled=true;
+  document.getElementById('qStatus').textContent='Sélectionnez une réponse';
+  answered=false;
+  document.getElementById('quizProgressFill').style.width=((currentQ/quizData.length)*100)+'%';
+  const opts=document.getElementById('qOptions');
+  opts.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='qopt';
+    btn.innerHTML=`<span>${opt}</span>`;
+    btn.onclick=()=>selectAnswer(i);
+    opts.appendChild(btn);
+  });
+}
+function selectAnswer(idx){
+  if(answered)return;
+  answered=true;
+  const q=quizData[currentQ];
+  document.querySelectorAll('.qopt').forEach((o,i)=>{
+    if(i===q.correct)o.classList.add('correct');
+    else if(i===idx&&i!==q.correct)o.classList.add('wrong');
+    else o.classList.add('reveal');
+  });
+  const fb=document.getElementById('qFeedback');
+  fb.textContent=q.feedback;fb.classList.add('show');
+  if(idx===q.correct){score++;document.getElementById('scoreDisplay').textContent=score;document.getElementById('qStatus').textContent='✓ Bonne réponse';}
+  else document.getElementById('qStatus').textContent='✗ Réponse incorrecte';
+  document.getElementById('qNext').disabled=false;
+  document.getElementById('sidebarScore').textContent=`${score}/${quizData.length}`;
+  document.getElementById('sidebarFill').style.width=`${Math.round((score/quizData.length)*100)}%`;
+  if(currentQ===quizData.length-1)document.getElementById('qNext').textContent='Voir mon score →';
+}
+function nextQuestion(){currentQ++;if(currentQ>=quizData.length){showModal();return;}renderQuestion();}
+function showModal(){
+  const msgs=[[0,1,"Reprenez la Muqaddima (introduction) de la Hilyah et les sections sur Hasan al-Basri et Rabi'a al-'Adawiyya."],[2,3,"Bonne base. Approfondissez la doctrine du fanâ'/baqâ' et la distinction Junayd/Hallaj."],[4,4,"Solide. Travaillez la ma'rifa de Dhu'l-Nun et l'enjeu de l'inclusion de Hallaj."],[5,5,"Très bon niveau. Vous maîtrisez les grandes lignes de la spiritualité de la Hilyah."],[6,6,"Maîtrise remarquable. Vous pouvez maintenant articuler la Hilyah avec l'histoire comparée des mystiques."]];
+  const msg=msgs.find(m=>score>=m[0]&&score<=m[1]);
+  document.getElementById('modalScore').textContent=`${score}/6`;
+  document.getElementById('modalMsg').textContent=msg?msg[2]:'';
+  document.getElementById('modalOverlay').classList.add('show');
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('show');
+  currentQ=0;score=0;answered=false;
+  document.getElementById('scoreDisplay').textContent='0';
+  document.getElementById('quizProgressFill').style.width='0%';
+  document.getElementById('qNext').textContent='Question suivante →';
+  renderQuestion();
+}
+renderQuestion();
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('sidebarFill').style.width='0%';document.getElementById('conceptFill').style.width='0%';},500);});
+</script>
+</body>
+</html>

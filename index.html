@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bibliothèque — Grandes Œuvres</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Barlow+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-color: #0a0a0a;
+    --card-bg: #141414;
+    --text-main: #e0e0e0;
+    --text-muted: #888888;
+    --accent-gold: #c89b3c;
+    --accent-red: #8b1a1a;
+    --accent-blue: #1872b0;
+    --accent-green: #1e6a40;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSEUR PERSONNALISÉ */
+  #cur {
+    width: 12px; height: 12px;
+    background: var(--accent-gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+  }
+  #cur.expand {
+    width: 40px; height: 40px;
+    background: rgba(200, 155, 60, 0.15);
+    border: 1px solid var(--accent-gold);
+  }
+
+  /* HEADER / HERO */
+  header {
+    padding: 6rem 5%;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* GRILLE DES ŒUVRES */
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    padding: 4rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2.5rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--text-muted);
+    transition: background 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  /* Thèmes de couleurs par carte */
+  .card.theme-islam::before { background: var(--accent-gold); }
+  .card.theme-socio::before { background: var(--accent-blue); }
+  .card.theme-philo::before { background: var(--accent-red); }
+  .card.theme-spirit::before { background: var(--accent-green); }
+
+  .card-author {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .card-desc {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    flex-grow: 1;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.55rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 4rem 5%; }
+    .grid-container { padding: 2rem 5%; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+
+<header>
+  <div class="kicker">Collection de Fiches Interactives</div>
+  <h1>La Bibliothèque<br>Des Idées</h1>
+  <p class="subtitle">Une exploration vulgarisée, esthétique et pédagogique des grandes œuvres de la philosophie, de la sociologie et de la spiritualité.</p>
+</header>
+
+<div class="grid-container">
+
+  <a href="ghazali-lettre-au-disciple.html" class="card theme-spirit">
+    <span class="card-author">Al-Ghazâlî</span>
+    <h2 class="card-title">Lettre au Disciple</h2>
+    <p class="card-desc">La science sans action est folie. Un bréviaire fulgurant sur la sincérité, la connaissance et la transformation de l'âme.</p>
+    <div class="card-tags">
+      <span class="tag">Spiritualité</span><span class="tag">Soufisme</span>
+    </div>
+  </a>
+
+  <a href="hilyat-al-awliya-abu-nuaym.html" class="card theme-spirit">
+    <span class="card-author">Abu Nu'aym al-Isfahani</span>
+    <h2 class="card-title">Hilyat al-Awliya</h2>
+    <p class="card-desc">La Parure des Saints. Une hagiographie monumentale légitimant la voie mystique par la transmission prophétique.</p>
+    <div class="card-tags">
+      <span class="tag">Hagiographie</span><span class="tag">Mystique</span>
+    </div>
+  </a>
+
+  <a href="abu-hanifa-fiqh-akbar.html" class="card theme-islam">
+    <span class="card-author">Imam Abou Hanifah</span>
+    <h2 class="card-title">Al-Fiqh Al-Akbar</h2>
+    <p class="card-desc">Le premier traité de théologie dogmatique sunnite fixant l'orthodoxie face aux déviations du premier siècle.</p>
+    <div class="card-tags">
+      <span class="tag">Théologie</span><span class="tag">Dogme</span>
+    </div>
+  </a>
+
+  <a href="ibn-khaldoun-prolegomenes.html" class="card theme-islam">
+    <span class="card-author">Ibn Khaldoun</span>
+    <h2 class="card-title">Les Prolégomènes</h2>
+    <p class="card-desc">Comment naissent et meurent les empires ? L'invention vertigineuse d'une science de la civilisation humaine en 1377.</p>
+    <div class="card-tags">
+      <span class="tag">Histoire</span><span class="tag">Proto-sociologie</span>
+    </div>
+  </a>
+
+  <a href="gramsci-hegemonie.html" class="card theme-philo">
+    <span class="card-author">Antonio Gramsci</span>
+    <h2 class="card-title">L'Hégémonie Culturelle</h2>
+    <p class="card-desc">Rédigé en prison, ce texte démontre comment le pouvoir se maintient par le consentement culturel et le « sens commun ».</p>
+    <div class="card-tags">
+      <span class="tag">Marxisme</span><span class="tag">Politique</span>
+    </div>
+  </a>
+
+  <a href="debord-societe-du-spectacle.html" class="card theme-philo">
+    <span class="card-author">Guy Debord</span>
+    <h2 class="card-title">La Société du Spectacle</h2>
+    <p class="card-desc">Le spectacle n'est pas un ensemble d'images, mais un rapport social entre des personnes, médiatisé par des images.</p>
+    <div class="card-tags">
+      <span class="tag">Situationnisme</span><span class="tag">Critique</span>
+    </div>
+  </a>
+
+  <a href="dardot-laval-nouvelle-raison.html" class="card theme-socio">
+    <span class="card-author">Dardot & Laval</span>
+    <h2 class="card-title">La Nouvelle Raison du Monde</h2>
+    <p class="card-desc">Généalogie du néolibéralisme non comme politique, mais comme rationalité globale façonnant l'individu en "entrepreneur de soi".</p>
+    <div class="card-tags">
+      <span class="tag">Néolibéralisme</span><span class="tag">Sujet</span>
+    </div>
+  </a>
+
+  <a href="bauman-amour-liquide.html" class="card theme-socio">
+    <span class="card-author">Zygmunt Bauman</span>
+    <h2 class="card-title">L'Amour Liquide</h2>
+    <p class="card-desc">Analyse de la fragilité des relations humaines contemporaines, où les liens se transforment en connexions jetables.</p>
+    <div class="card-tags">
+      <span class="tag">Sociologie</span><span class="tag">Modernité</span>
+    </div>
+  </a>
+
+  <a href="bourdieu-television.html" class="card theme-socio">
+    <span class="card-author">Pierre Bourdieu</span>
+    <h2 class="card-title">Sur la télévision</h2>
+    <p class="card-desc">Les mécanismes invisibles qui structurent l'information, la censure cachée et la tyrannie mortifère de l'Audimat.</p>
+    <div class="card-tags">
+      <span class="tag">Médias</span><span class="tag">Pouvoir</span>
+    </div>
+  </a>
+
+  <a href="foucault-archeologie-du-savoir.html" class="card theme-philo">
+    <span class="card-author">Michel Foucault</span>
+    <h2 class="card-title">L'Archéologie du Savoir</h2>
+    <p class="card-desc">Comment les discours s'organisent-ils ? Une méthode pour dévoiler les strates invisibles qui conditionnent ce qu'il est possible de penser.</p>
+    <div class="card-tags">
+      <span class="tag">Épistémologie</span><span class="tag">Discours</span>
+    </div>
+  </a>
+
+</div>
+
+<footer>
+  Bibliothèque interactive · Créé pour vulgariser, partager et transmettre
+</footer>
+
+<script>
+  // Curseur personnalisé
+  const cur = document.getElementById('cur');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top = e.clientY + 'px';
+  });
+
+  document.querySelectorAll('a').forEach(link => {
+    link.addEventListener('mouseenter', () => cur.classList.add('expand'));
+    link.addEventListener('mouseleave', () => cur.classList.remove('expand'));
+  });
+
+  // Assurer la lisibilité tactile sur mobile (désactiver le curseur custom)
+  if (window.matchMedia("(max-width: 900px)").matches) {
+    document.body.style.cursor = 'auto';
+    cur.style.display = 'none';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Lettre Chypriote — Ibn Taymiyyah</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM — Lettre diplomatique médiévale
+   Palette : parchemin / carmin / bleu Chypre / encre
+   ═══════════════════════════════════════════ */
+:root {
+  --concrete: #f1ece1;
+  --concrete2: #e7e0d2;
+  --concrete3: #d6ccba;
+  --ink: #0d0a07;
+  --ink2: #1a1208;
+  --crim: #a31520;
+  --crim2: #7a0f18;
+  --crim-pale: #f5d8da;
+  --blue: #1a4a7a;
+  --blue2: #0f2f55;
+  --blue-pale: #d0dff0;
+  --steel: #3a4a5a;
+  --steel2: #242e38;
+  --steel-pale: #d4dde4;
+  --rust: #7a3010;
+  --dust: #7a7060;
+  --rule: #c4b498;
+  --sidebar: 270px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--concrete);
+  color:var(--ink);
+  font-family:'Libre Baskerville',serif;
+  font-size:17px;
+  line-height:1.75;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+#cur{width:14px;height:14px;border:2px solid var(--crim);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,border-color .25s;}
+#cur.expand{width:40px;height:40px;background:rgba(163,21,32,.08);border-color:var(--blue);}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--crim);transform-origin:left;transform:scaleX(0);z-index:1002;transition:transform .08s linear;}
+
+/* ═══ SIDEBAR ═══ */
+.snav{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar);background:var(--ink2);z-index:100;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--crim) transparent;}
+.snav-brand{padding:2rem 1.8rem 1.8rem;border-bottom:1px solid rgba(255,255,255,.05);}
+.snav-kicker{font-family:'IBM Plex Mono',monospace;font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--crim);margin-bottom:.8rem;}
+.snav-title{font-family:'Barlow Condensed',sans-serif;font-size:1.45rem;font-weight:800;line-height:1;color:#fff;letter-spacing:.02em;text-transform:uppercase;}
+.snav-authors{font-family:'Libre Baskerville',serif;font-style:italic;font-size:.78rem;color:rgba(255,255,255,.35);margin-top:.4rem;}
+.snav-year{font-family:'IBM Plex Mono',monospace;font-size:.55rem;color:var(--crim);letter-spacing:.1em;margin-top:.5rem;}
+.snav-lbl{font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.18);padding:.9rem 1.8rem .3rem;}
+.snav-a{display:flex;align-items:center;gap:.7rem;padding:.42rem 1.8rem;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.38);text-decoration:none;border-left:2px solid transparent;transition:all .2s;}
+.snav-a:hover{color:rgba(255,255,255,.85);border-left-color:var(--crim);padding-left:2.1rem;}
+.snav-a.on{color:#fff;border-left-color:var(--blue);background:rgba(26,74,122,.1);}
+.snav-bullet{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.4;flex-shrink:0;}
+.snav-div{height:1px;background:rgba(255,255,255,.04);margin:.6rem 1.8rem;}
+.snav-score{margin-top:auto;padding:1.5rem 1.8rem;border-top:1px solid rgba(255,255,255,.05);}
+.snav-score-title{font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:.8rem;}
+.score-bar{height:4px;background:rgba(255,255,255,.06);border-radius:2px;margin:.5rem 0;overflow:hidden;}
+.score-fill{height:100%;border-radius:2px;transition:width 1.5s cubic-bezier(.16,1,.3,1);}
+.score-label{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.1em;color:rgba(255,255,255,.25);margin-bottom:.2rem;}
+
+/* ═══ MAIN ═══ */
+.main{margin-left:var(--sidebar);}
+
+/* ═══ HERO ═══ */
+.hero{min-height:100vh;background:var(--ink);color:#fff;padding:5rem 6rem 4rem;position:relative;overflow:hidden;display:grid;grid-template-rows:1fr auto;}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.hero-diag{position:absolute;bottom:0;right:0;width:40%;height:100%;background:var(--blue2);clip-path:polygon(40% 0,100% 0,100% 100%,0% 100%);opacity:.09;pointer-events:none;}
+.hero-strate{position:absolute;bottom:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--crim),var(--blue),var(--crim2),var(--blue2));opacity:.6;}
+.hero-tag{font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--crim);margin-bottom:2.5rem;opacity:0;animation:fadeUp .7s ease forwards .1s;}
+.hero-h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(3.5rem,7.5vw,9.5rem);font-weight:900;line-height:.88;letter-spacing:-.01em;text-transform:uppercase;opacity:0;animation:fadeUp .9s ease forwards .25s;}
+.hero-h1 .line1{display:block;color:rgba(255,255,255,.3);font-size:.42em;letter-spacing:.12em;font-weight:400;margin-bottom:.5rem;}
+.hero-h1 .line2{display:block;color:#fff;}
+.hero-h1 .line3{display:block;color:#fff;}
+.hero-h1 .line4{display:block;color:var(--crim);}
+.hero-rule{width:120px;height:3px;background:linear-gradient(90deg,var(--crim),var(--blue));margin:2.5rem 0 2rem;opacity:0;animation:fadeUp .7s ease forwards .5s;}
+.hero-sub{max-width:680px;font-size:1.05rem;font-weight:400;font-style:italic;color:rgba(255,255,255,.6);line-height:1.85;opacity:0;animation:fadeUp .8s ease forwards .4s;}
+.hero-sub strong{color:#fff;font-style:normal;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem;opacity:0;animation:fadeUp .7s ease forwards .7s;}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .8rem;border-radius:2px;border:1px solid;}
+.chip-crim{color:var(--crim);border-color:rgba(163,21,32,.4);background:rgba(163,21,32,.08);}
+.chip-blue{color:#6aacee;border-color:rgba(26,74,122,.4);background:rgba(26,74,122,.08);}
+.chip-steel{color:#8aaccc;border-color:rgba(138,172,204,.3);background:rgba(138,172,204,.06);}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;padding-top:3rem;border-top:1px solid rgba(255,255,255,.07);opacity:0;animation:fadeUp .7s ease forwards .9s;}
+.hb-label{font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:.4rem;}
+.hb-names{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;line-height:1.1;}
+.hb-names span{color:var(--crim);}
+.hero-thesis{text-align:right;max-width:420px;font-family:'Libre Baskerville',serif;font-style:italic;font-size:.92rem;color:rgba(255,255,255,.45);line-height:1.7;}
+.hero-thesis cite{display:block;margin-top:.5rem;font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:var(--crim);}
+
+/* ═══ SECTIONS ═══ */
+.sec{padding:5.5rem 6rem;border-bottom:1px solid var(--rule);}
+.sec.alt{background:var(--concrete2);}
+.sec.dark{background:var(--ink2);color:#fff;}
+.sec.blue-bg{background:#060f1c;color:#fff;}
+.sec.crim-bg{background:#160508;color:#fff;}
+.sec-eyebrow{display:flex;align-items:center;gap:1.2rem;margin-bottom:3rem;}
+.sec-num{font-family:'IBM Plex Mono',monospace;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--crim2);background:var(--crim-pale);padding:.28rem .75rem;border-radius:2px;}
+.dark .sec-num,.blue-bg .sec-num,.crim-bg .sec-num{background:rgba(163,21,32,.2);color:#e87080;}
+.sec-h2{font-family:'Barlow Condensed',sans-serif;font-size:2.6rem;font-weight:800;letter-spacing:.01em;text-transform:uppercase;line-height:1;}
+.sec-h2 em{color:var(--blue);font-style:normal;}
+.dark .sec-h2,.blue-bg .sec-h2,.crim-bg .sec-h2{color:#fff;}
+.dark .sec-h2 em,.blue-bg .sec-h2 em,.crim-bg .sec-h2 em{color:var(--crim);}
+
+/* ═══ CONCEPT CARDS ═══ */
+.concept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--ink);border:1px solid var(--ink);margin-top:1rem;}
+.concept-card{background:var(--concrete);padding:2.2rem;position:relative;overflow:hidden;cursor:pointer;transition:background .3s;}
+.alt .concept-card{background:var(--concrete2);}
+.concept-card::after{content:attr(data-num);position:absolute;right:.8rem;bottom:-1rem;font-family:'Barlow Condensed',sans-serif;font-size:7rem;font-weight:900;color:rgba(0,0,0,.04);line-height:1;pointer-events:none;}
+.cc-tag{font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--crim2);display:block;margin-bottom:.5rem;}
+.cc-title{font-family:'Barlow Condensed',sans-serif;font-size:1.45rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:1.1;margin-bottom:.8rem;}
+.cc-short{font-size:.88rem;color:var(--dust);line-height:1.7;}
+.cc-expand{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1),opacity .4s ease,padding .4s ease;opacity:0;}
+.cc-expand.open { max-height: 2000px; opacity: 1; padding-top: 1rem; }
+.cc-expand-body{font-size:.85rem;color:var(--ink);line-height:1.8;border-top:1px solid var(--rule);padding-top:1rem;}
+.cc-expand-body p{margin-bottom:.7rem;}
+.cc-expand-body p:last-child{margin-bottom:0;}
+.cc-expand-body strong{color:var(--crim);font-weight:600;}
+.cc-today{margin-top:.8rem;padding:.8rem 1rem;background:var(--blue-pale);border-left:2px solid var(--blue);font-size:.8rem;font-style:italic;color:var(--blue2);line-height:1.6;}
+.cc-today::before{content:'Résonance actuelle → ';font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2);display:block;margin-bottom:.2rem;}
+.cc-toggle{display:flex;align-items:center;gap:.5rem;margin-top:1rem;font-family:'IBM Plex Mono',monospace;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--crim2);cursor:pointer;}
+.cc-arrow{width:16px;height:16px;border:1px solid var(--crim2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;transition:transform .3s;}
+.open-arrow .cc-arrow{transform:rotate(180deg);}
+.concept-card:hover{background:var(--crim-pale);}
+
+/* ═══ ACCORDION ═══ */
+.accordion{margin-top:1.5rem;}
+.acc-item{border-bottom:1px solid var(--rule);overflow:hidden;}
+.dark .acc-item,.blue-bg .acc-item,.crim-bg .acc-item{border-color:rgba(255,255,255,.08);}
+.acc-head{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 0;cursor:pointer;transition:color .2s;user-select:none;}
+.acc-head:hover .acc-title{color:var(--blue2);}
+.dark .acc-head:hover .acc-title,.blue-bg .acc-head:hover .acc-title,.crim-bg .acc-head:hover .acc-title{color:var(--crim);}
+.acc-title{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;transition:color .2s;}
+.dark .acc-title,.blue-bg .acc-title,.crim-bg .acc-title{color:#fff;}
+.acc-icon{width:28px;height:28px;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;color:var(--crim2);}
+.dark .acc-icon,.blue-bg .acc-icon,.crim-bg .acc-icon{border-color:rgba(255,255,255,.12);color:var(--crim);}
+.acc-item.open .acc-icon{transform:rotate(45deg);background:var(--blue2);color:#fff;border-color:var(--blue2);}
+.dark .acc-item.open .acc-icon,.blue-bg .acc-item.open .acc-icon,.crim-bg .acc-item.open .acc-icon{background:var(--crim);color:#fff;border-color:var(--crim);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1);}
+.acc-item.open .acc-body{max-height:1400px;}
+.acc-inner{padding:0 0 2rem;font-size:.9rem;color:#3a3530;line-height:1.85;}
+.dark .acc-inner,.blue-bg .acc-inner,.crim-bg .acc-inner{color:rgba(255,255,255,.65);}
+.acc-inner p{margin-bottom:.9rem;}
+.acc-inner p:last-child{margin-bottom:0;}
+.acc-inner strong{color:var(--ink);font-weight:600;}
+.dark .acc-inner strong,.blue-bg .acc-inner strong,.crim-bg .acc-inner strong{color:#fff;}
+.acc-inner em{font-style:italic;color:var(--blue2);}
+.dark .acc-inner em,.blue-bg .acc-inner em,.crim-bg .acc-inner em{color:var(--crim);}
+
+/* ═══ PULL QUOTES ═══ */
+.pq{padding:3rem 4rem;margin:3rem 0;position:relative;overflow:hidden;}
+.pq.crim{background:var(--crim2);color:#fff;}
+.pq.blue{background:#060f1c;color:#fff;border-left:4px solid var(--crim);}
+.pq.dark{background:var(--ink2);color:#fff;}
+.pq::before{content:'\201C';position:absolute;top:-2rem;left:2rem;font-family:'Libre Baskerville',serif;font-size:14rem;line-height:1;opacity:.08;pointer-events:none;color:#fff;}
+.pq p{font-family:'Libre Baskerville',serif;font-size:1.4rem;font-style:italic;font-weight:400;line-height:1.65;position:relative;z-index:1;}
+.pq cite{display:block;margin-top:1.2rem;font-family:'IBM Plex Mono',monospace;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;font-style:normal;color:rgba(255,255,255,.4);}
+.pq.blue cite{color:var(--crim);}
+
+/* ═══ COMPARAISON ═══ */
+.compare-sec{margin-top:2rem;}
+.compare-row{display:grid;grid-template-columns:1fr 80px 1fr;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--rule);}
+.cr-label-l,.cr-label-r{font-size:.88rem;color:#3a3530;line-height:1.5;}
+.cr-label-r{text-align:right;}
+.cr-mid{font-family:'IBM Plex Mono',monospace;font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dust);text-align:center;line-height:1.3;}
+.compare-header{display:grid;grid-template-columns:1fr 80px 1fr;gap:1rem;padding-bottom:1rem;border-bottom:2px solid var(--rule);margin-bottom:.5rem;}
+.ch-title{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.ch-title.crim{color:var(--crim);}
+.ch-title.blue{color:var(--blue);}
+
+/* ═══ TIMELINE ═══ */
+.timeline-container{position:relative;padding-left:3rem;margin-top:2rem;}
+.timeline-container::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--crim),var(--blue),var(--steel));}
+.tl-item{position:relative;margin-bottom:2.5rem;opacity:0;transform:translateX(-20px);transition:opacity .6s ease,transform .6s ease;}
+.tl-item.tl-visible{opacity:1;transform:none;}
+.tl-dot{position:absolute;left:-2.75rem;top:.35rem;width:16px;height:16px;border-radius:50%;border:2px solid;background:var(--concrete);transition:transform .3s,background .3s;}
+.alt .tl-dot{background:var(--concrete2);}
+.tl-item:hover .tl-dot{transform:scale(1.4);background:var(--crim2);}
+.tl-dot.crim{border-color:var(--crim);}
+.tl-dot.blue{border-color:var(--blue);}
+.tl-dot.steel{border-color:var(--steel);}
+.tl-year{font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dust);margin-bottom:.3rem;}
+.tl-title{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem;}
+.tl-body{font-size:.88rem;color:var(--dust);line-height:1.75;}
+.tl-body strong{color:var(--ink);font-weight:600;}
+
+/* ═══ STRATES ═══ */
+.strates-row{display:flex;gap:0;margin-top:1.5rem;border:1px solid var(--rule);overflow:hidden;}
+.strate{flex:1;padding:1.2rem 1.5rem;position:relative;border-right:1px solid var(--rule);transition:background .3s;}
+.strate:last-child{border-right:none;}
+.strate:hover{background:var(--crim-pale);}
+.strate-label{font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dust);margin-bottom:.4rem;}
+.strate-name{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);line-height:1.2;}
+.strate-color{position:absolute;bottom:0;left:0;right:0;height:3px;}
+
+/* ═══ GLOSSAIRE ═══ */
+.glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--rule);border:1px solid var(--rule);}
+.gi{background:var(--concrete);padding:2rem 2.5rem;position:relative;overflow:hidden;transition:background .3s;}
+.alt .gi{background:var(--concrete2);}
+.gi:hover{background:var(--crim-pale);}
+.gi::after{content:attr(data-g);position:absolute;right:1rem;bottom:-1rem;font-family:'Barlow Condensed',sans-serif;font-size:8rem;font-weight:900;color:rgba(0,0,0,.04);line-height:1;pointer-events:none;}
+.gi-src{font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--crim2);display:block;margin-bottom:.3rem;}
+.gi-term{font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;margin-bottom:.7rem;line-height:1.1;}
+.gi-def{font-size:.88rem;color:#3a3530;line-height:1.78;margin-bottom:.7rem;}
+.gi-now{padding:.65rem 1rem;background:rgba(26,74,122,.1);border-left:2px solid var(--blue);font-style:italic;font-size:.8rem;color:var(--blue2);line-height:1.6;}
+.gi-now::before{content:'Enjeu → ';font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2);display:block;margin-bottom:.2rem;}
+
+/* ═══ SCHÉMA ═══ */
+.schema-wrap{background:var(--ink);border:1px solid rgba(255,255,255,.06);padding:3rem 2rem 2rem;margin-top:2rem;}
+.schema-wrap svg text{font-family:'IBM Plex Mono',monospace;}
+
+/* ═══ RÉFLEXION ═══ */
+.qstack{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05);margin-top:1.5rem;}
+.qi{background:rgba(255,255,255,.02);padding:2rem 2.5rem;display:grid;grid-template-columns:60px 1fr;gap:1.5rem;align-items:start;transition:background .3s;border-left:3px solid transparent;}
+.qi:hover{background:rgba(163,21,32,.06);border-left-color:var(--crim);}
+.qi-n{font-family:'IBM Plex Mono',monospace;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--crim);padding-top:.2rem;}
+.qi-t{font-family:'Libre Baskerville',serif;font-size:1.05rem;font-style:italic;color:#fff;line-height:1.7;margin-bottom:.5rem;}
+.qi-hint{font-family:'IBM Plex Mono',monospace;font-size:.58rem;color:rgba(255,255,255,.28);line-height:1.65;}
+.qi-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem;}
+.qi-tag{font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(163,21,32,.3);color:var(--crim);padding:.18rem .55rem;border-radius:2px;}
+
+/* ═══ QUIZ ═══ */
+.quiz-wrap{background:var(--ink);color:#fff;padding:4rem 5rem;margin-top:2rem;position:relative;overflow:hidden;}
+.quiz-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--crim),var(--blue),var(--crim));}
+.quiz-title{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--crim);margin-bottom:.4rem;}
+.quiz-meta{font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:2rem;}
+.quiz-progress-bar{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-bottom:2.5rem;overflow:hidden;}
+.quiz-progress-fill{height:100%;background:var(--crim);transition:width .5s ease;}
+.quiz-question{font-family:'Libre Baskerville',serif;font-size:1.25rem;font-style:italic;color:#fff;line-height:1.6;margin-bottom:2rem;}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.qopt{padding:1.2rem 1.5rem;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02);cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:.92rem;font-weight:500;letter-spacing:.04em;color:rgba(255,255,255,.7);text-transform:uppercase;transition:all .2s;text-align:left;position:relative;overflow:hidden;}
+.qopt::before{content:'';position:absolute;inset:0;background:var(--blue2);transform:scaleX(0);transform-origin:left;transition:transform .3s ease;z-index:0;}
+.qopt:hover{color:#fff;border-color:var(--crim);}
+.qopt:hover::before{transform:scaleX(1);}
+.qopt span{position:relative;z-index:1;}
+.qopt.correct{background:rgba(30,120,50,.3);border-color:#4a9a60;color:#7dd89a;}
+.qopt.wrong{background:rgba(163,21,32,.3);border-color:var(--crim);color:#f08880;}
+.qopt.reveal{background:rgba(30,120,50,.15);border-color:#4a9a60;color:#7dd89a;}
+.quiz-feedback{margin-top:1.5rem;padding:1.2rem 1.5rem;background:rgba(255,255,255,.04);border-left:3px solid var(--crim);font-size:.9rem;color:rgba(255,255,255,.7);line-height:1.7;display:none;}
+.quiz-feedback.show{display:block;}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;}
+.quiz-btn{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.7rem 2rem;border:none;background:var(--blue2);color:#fff;cursor:pointer;transition:background .2s;}
+.quiz-btn:hover{background:var(--blue);}
+.quiz-btn:disabled{opacity:.3;cursor:not-allowed;}
+.quiz-counter{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.15em;color:rgba(255,255,255,.3);}
+.quiz-status{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.12em;color:rgba(255,255,255,.35);}
+
+/* ═══ MODAL ═══ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.show{opacity:1;pointer-events:all;}
+.modal{background:var(--ink2);color:#fff;padding:4rem;max-width:560px;width:90%;position:relative;border-top:4px solid var(--crim);}
+.modal-title{font-family:'Barlow Condensed',sans-serif;font-size:2.5rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem;}
+.modal-score{font-family:'Barlow Condensed',sans-serif;font-size:5rem;font-weight:900;color:var(--crim);line-height:1;margin:1.5rem 0;}
+.modal-msg{font-style:italic;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:2rem;}
+.modal-close{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.7rem 2rem;border:none;background:var(--blue2);color:#fff;cursor:pointer;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+@media(max-width:900px){
+  :root{--sidebar:0px}
+  .snav{display:none}
+  .main{margin-left:0}
+  .hero{padding:3rem 2rem 3rem}
+  .sec{padding:3.5rem 2rem}
+  .concept-grid{grid-template-columns:1fr}
+  .glos-grid{grid-template-columns:1fr}
+  .quiz-options{grid-template-columns:1fr}
+  .pq{padding:2rem}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="prog"></div>
+
+<nav class="snav">
+  <div class="snav-brand">
+    <div class="snav-kicker">Fiche de lecture</div>
+    <div class="snav-title">La Lettre<br>Chypriote</div>
+    <div class="snav-authors">Ibn Taymiyyah</div>
+    <div class="snav-year">Al-Risâla al-Qubrussiyya · ~1302</div>
+  </div>
+  <div class="snav-lbl">Navigation</div>
+  <a href="#contexte" class="snav-a"><span class="snav-bullet"></span>Contexte & genèse</a>
+  <a href="#these" class="snav-a"><span class="snav-bullet"></span>Thèse centrale</a>
+  <a href="#structure" class="snav-a"><span class="snav-bullet"></span>Structure de la lettre</a>
+  <a href="#concepts" class="snav-a"><span class="snav-bullet"></span>Concepts clés</a>
+  <a href="#contre" class="snav-a"><span class="snav-bullet"></span>La critique chrétienne</a>
+  <a href="#glossaire" class="snav-a"><span class="snav-bullet"></span>Glossaire complet</a>
+  <a href="#schema" class="snav-a"><span class="snav-bullet"></span>Schéma conceptuel</a>
+  <a href="#quiz" class="snav-a"><span class="snav-bullet"></span>Quiz interactif</a>
+  <a href="#reflexion" class="snav-a"><span class="snav-bullet"></span>Questions de réflexion</a>
+  <div class="snav-div"></div>
+  <div class="snav-lbl">Progression</div>
+  <div class="snav-score">
+    <div class="snav-score-title">Quiz — score actuel</div>
+    <div class="score-label"><span>Score</span><span id="sidebarScore">0/6</span></div>
+    <div class="score-bar"><div class="score-fill" id="sidebarFill" style="background:var(--crim);width:0%"></div></div>
+    <div class="score-label"><span>Concepts explorés</span><span id="conceptCount">0/7</span></div>
+    <div class="score-bar"><div class="score-fill" id="conceptFill" style="background:var(--blue);width:0%"></div></div>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="top">
+    <div class="hero-diag"></div>
+    <div class="hero-strate"></div>
+    <div>
+      <div class="hero-tag">Fiche pédagogique · Dialogue interreligieux / Droit international médiéval · Série « Grandes œuvres »</div>
+      <h1 class="hero-h1">
+        <span class="line1">Ibn Taymiyyah · Al-Risâla al-Qubrussiyya</span>
+        <span class="line2">La Lettre</span>
+        <span class="line3">Chypri</span>
+        <span class="line4">ote</span>
+      </h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">
+        <strong>Une lettre adressée par un savant musulman à un roi chrétien — à la fois appel à l'Islam, traité de dialogue interreligieux et demande de libération de prisonniers.</strong><br>
+        Au début du XIV<sup>e</sup> siècle, alors que l'empire mamelouk fait face aux invasions mongoles et aux raids chypriotes, Ibn Taymiyyah rédige cette épître unique : un texte qui expose la doctrine islamique à un souverain chrétien avec une précision théologique et une générosité éthique remarquables.
+      </p>
+      <div class="hero-chips">
+        <span class="chip chip-crim">Dialogue interreligieux</span>
+        <span class="chip chip-blue">Théologie comparée</span>
+        <span class="chip chip-steel">Droit des captifs</span>
+        <span class="chip chip-crim">Monothéisme universel</span>
+        <span class="chip chip-blue">Politique médiévale</span>
+        <span class="chip chip-steel">Da'wa (invitation à l'Islam)</span>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div>
+        <div class="hb-label">Auteur</div>
+        <div class="hb-names">Ibn <span>Taymiyyah</span></div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.12em;color:rgba(255,255,255,.3);margin-top:.4rem;">Shaykh Al-Islâm · m. 728 h. (1328 E.C.) · Damas</div>
+      </div>
+      <div class="hero-thesis">
+        « Il n'y a pas de conseil sincère plus grand que celui qui concerne ce qui est entre le serviteur et son Seigneur. »
+        <cite>— La Lettre Chypriote</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTEXTE ─── -->
+  <section class="sec" id="contexte">
+    <div class="sec-eyebrow"><span class="sec-num">§ 01</span><h2 class="sec-h2">Contexte <em>&amp;</em> Genèse</h2></div>
+    <div style="max-width:820px;">
+      <p style="margin-bottom:1.5rem;">
+        La <em>Lettre Chypriote</em> (Al-Risâla al-Qubrussiyya) est rédigée vers 702-703 H. (1302-1303 E.C.) dans un contexte géopolitique tendu. L'île de Chypre, tenue par des forces chrétiennes issues des croisades, sert de base de raids maritimes contre les ports et populations musulmans. Des captifs musulmans y sont retenus. Ibn Taymiyyah, déjà figure centrale de la résistance intellectuelle et militaire face aux Mongols, décide d'écrire directement au dirigeant chrétien de Chypre — qu'il appelle « Sire Jean » — pour demander la libération des prisonniers et profiter de l'occasion pour exposer l'Islam.
+      </p>
+      <p style="margin-bottom:2.5rem;">
+        Ce texte est unique dans la production intellectuelle d'Ibn Taymiyyah : c'est sa seule grande lettre adressée à un non-musulman. Il y démontre une connaissance approfondie de la théologie chrétienne, des Évangiles, des divisions entre sectes chrétiennes, et adopte un ton de <strong>conseil sincère (nasîha)</strong> plutôt que de polémique agressive — cherchant véritablement le bien de son destinataire.
+      </p>
+      <div class="timeline-container">
+        <div class="tl-item"><div class="tl-dot crim"></div><div class="tl-year">1263 E.C. (661 H.)</div><div class="tl-title">Naissance à Harrân (Turquie actuelle)</div><div class="tl-body">Ahmad ibn Abd Al-Halîm naît dans une famille de savants hanbalites. La même année, les Mongols menacent la région. Sa famille fuit vers Damas alors qu'il est encore enfant — la pression des invasions mongoles sera un fil rouge de toute sa vie.</div></div>
+        <div class="tl-item"><div class="tl-dot blue"></div><div class="tl-year">~1280–1290</div><div class="tl-title">Formation à Damas — ascension fulgurante</div><div class="tl-body">Disciple exceptionnel, il obtient sa licence d'enseignement très jeune et commence à enseigner à la mosquée Omeyyade. Sa maîtrise du droit hanbalite, de la théologie kalâm et de la philosophie est reconnue par ses contemporains comme sans égale.</div></div>
+        <div class="tl-item"><div class="tl-dot crim"></div><div class="tl-year">1299–1303</div><div class="tl-title">Guerres mongoles — Ibn Taymiyyah au front</div><div class="tl-body">Lorsque les Mongols de Ghazan assiègent Damas, Ibn Taymiyyah négocie personnellement avec eux pour protéger les habitants. Puis, quand ils rompent leur engagement, il exhorte les troupes au combat, mobilise le sultan d'Égypte. La <strong>bataille de Marj as-Suffar</strong> (702 H.) voit la victoire décisive des Mamelouks.</div></div>
+        <div class="tl-item"><div class="tl-dot blue"></div><div class="tl-year">~1302–1303</div><div class="tl-title">Rédaction de la Lettre Chypriote</div><div class="tl-body">C'est dans ce contexte de guerre et de captivité que la lettre est composée. Informé par le Shaykh Abû Al-'Abbâs al-Maqdisî de la vertu et de la curiosité intellectuelle du roi de Chypre, Ibn Taymiyyah saisit l'occasion pour une <strong>double mission</strong> : humanitaire (libérer les prisonniers) et spirituelle (inviter le roi à l'Islam).</div></div>
+        <div class="tl-item"><div class="tl-dot crim"></div><div class="tl-year">1306–1328</div><div class="tl-title">Persécutions et incarcérations</div><div class="tl-body">Ibn Taymiyyah sera emprisonné à plusieurs reprises — à Alexandrie, au Caire, à Damas — pour ses positions doctrinales. Il mourra dans la citadelle de Damas en 728 H. (1328 E.C.), sans avoir jamais renié ses convictions. Son œuvre compte plusieurs centaines de titres.</div></div>
+        <div class="tl-item"><div class="tl-dot blue"></div><div class="tl-year">Postérité</div><div class="tl-title">Influence considérable et controversée</div><div class="tl-body">Ibn Taymiyyah est l'une des figures les plus influentes — et les plus disputées — de l'islam sunnite. Référence du mouvement wahhabite/salafiste, mais aussi cité par des courants divers. Sa <em>Lettre Chypriote</em> représente une face méconnue : celle d'un intellectuel capable de dialogue sérieux avec l'autre.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── THÈSE ─── -->
+  <section class="sec alt" id="these">
+    <div class="sec-eyebrow"><span class="sec-num">§ 02</span><h2 class="sec-h2">Thèse <em>Centrale</em></h2></div>
+    <div style="max-width:820px;margin-bottom:2.5rem;">
+      <p style="margin-bottom:1.5rem;">
+        La <em>Lettre Chypriote</em> repose sur une double thèse indissociable. La première est <strong>théologique</strong> : le monothéisme pur (<em>tawḥîd</em>) est la religion originelle de toute l'humanité, transmise par tous les prophètes depuis Adam jusqu'à Muhammad. Les déviations (polythéisme, Trinité, Incarnation) sont des innovations tardives qui contredisent à la fois la raison et les textes révélés — y compris les Évangiles eux-mêmes. La seconde est <strong>éthique et politique</strong> : Ibn Taymiyyah incarne ici la figure du conseiller sincère (<em>nâsih</em>) qui veut le bien de son interlocuteur — pour cette vie et pour l'au-delà — et qui demande en retour un traitement juste des captifs.
+      </p>
+      <p>
+        Cette double dimension fait de la lettre un texte diplomatique autant que théologique. Ibn Taymiyyah ne l'écrit pas comme une réfutation à charge mais comme une <em>nasîha</em> — un conseil sincère — adressée à quelqu'un qu'il estime capable d'entendre la vérité. C'est ce ton qui rend le texte unique dans la littérature islamique médiévale de dialogue interreligieux.
+      </p>
+    </div>
+    <div class="pq blue">
+      <p>« Nous sommes un peuple qui aime le bien pour tout un chacun, et nous aimerions qu'Allah ﷻ réunisse pour vous le bien d'ici-bas et de l'au-delà. La plus grande chose par laquelle est adoré Allah ﷻ est le conseil sincère envers Ses créatures. »</p>
+      <cite>— La Lettre Chypriote</cite>
+    </div>
+    <div style="max-width:820px;margin-top:2.5rem;">
+      <p style="margin-bottom:1rem;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue2);">Les deux objectifs explicitement déclarés par Ibn Taymiyyah :</p>
+      <div class="strates-row">
+        <div class="strate">
+          <div class="strate-label">Objectif 1 · Spirituel</div>
+          <div class="strate-name">La connaissance et la guidée</div>
+          <div style="font-size:.82rem;color:var(--dust);margin-top:.4rem;line-height:1.6;">Que le roi connaisse la science et la religion, que la vérité soit dévoilée, que l'ambiguïté soit dissipée et qu'il adore Allah ﷻ comme Il l'a ordonné. Ceci est meilleur pour lui qu'obtenir toute la royauté d'ici-bas.</div>
+          <div class="strate-color" style="background:var(--blue);"></div>
+        </div>
+        <div class="strate">
+          <div class="strate-label">Objectif 2 · Humanitaire</div>
+          <div class="strate-name">La libération des captifs</div>
+          <div style="font-size:.82rem;color:var(--dust);margin-top:.4rem;line-height:1.6;">Qu'il aide les prisonniers sur ses terres, soit bienfaisant envers eux, qu'il ordonne à ses sujets d'être bienveillants envers eux et qu'il aide à les libérer — chrétiens comme musulmans. La traîtrise est illicite dans l'ensemble des religions.</div>
+          <div class="strate-color" style="background:var(--crim);"></div>
+        </div>
+        <div class="strate">
+          <div class="strate-label">Méthode · Rhétorique</div>
+          <div class="strate-name">Le conseil sincère (nasîha)</div>
+          <div style="font-size:.82rem;color:var(--dust);margin-top:.4rem;line-height:1.6;">Non la polémique mais la nasîha : s'adresser au roi de la meilleure manière, l'aider à chercher la science et à suivre la vérité. Argumenter à partir de sources communes (Évangile, Torah) et de la raison, dans un esprit de bienveillance sincère.</div>
+          <div class="strate-color" style="background:var(--steel);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STRUCTURE ─── -->
+  <section class="sec dark" id="structure">
+    <div class="sec-eyebrow"><span class="sec-num">§ 03</span><h2 class="sec-h2">Structure <em>de la Lettre</em></h2></div>
+    <p style="color:rgba(255,255,255,.55);max-width:640px;margin-bottom:2rem;font-size:.9rem;line-height:1.8;">
+      La lettre est un texte continu, sans chapitres formels. On peut y distinguer sept grandes séquences qui forment une progression logique — de la théologie universelle à la demande humanitaire concrète.
+    </p>
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-title">I. L'exorde — Salutation et cadre théologique universel</div><div class="acc-icon">+</div></div>
+        <div class="acc-body"><div class="acc-inner">
+          <p>Ibn Taymiyyah s'adresse au roi Jean et à son entourage religieux (grands prêtres, moines, dirigeants, scribes). Il commence par louer Allah ﷻ — <em>« la Divinité d'Ibrâhîm, la divinité de la famille de 'Imrân »</em> — impliquant d'emblée que le Dieu des chrétiens et des musulmans est le même. Il invoque la bénédiction sur tous les prophètes, de Nûh à Muhammad, en passant par Ibrâhîm, Mûsâ et 'Îsâ, cités ensemble dans un verset du Coran.</p>
+          <p>Ce choix rhétorique est remarquable : Ibn Taymiyyah commence par un terrain commun — la foi monothéiste partagée par toutes les révélations — avant d'exposer les divergences. C'est une <strong>stratégie d'accord préalable</strong> qui marque toute la lettre.</p>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-title">II. Histoire sainte universelle — d'Adam à Ibrâhîm</div><div class="acc-icon">+</div></div>
+        <div class="acc-body"><div class="acc-inner">
+          <p>Ibn Taymiyyah retrace la grande histoire prophétique : les hommes après Adam étaient sur le monothéisme ; le polythéisme est une <strong>innovation humaine</strong> postérieure, embellie par Satan sous forme de fausses analogies. Allah ﷻ envoya Nûh pour rappeler à l'unicité divine, puis Ibrâhîm — <em>«&nbsp;l'Imam des monothéistes »</em> — qui fut la source de toute la chaîne prophétique.</p>
+          <p>Ce récit embrasse la Thora, les Psaumes, l'Évangile comme sources valides. Ibn Taymiyyah cite des prophètes reconnus par les deux traditions (Isaïe, Jérémie, Daniel, David, Salomon). Il démontre ainsi que <strong>l'islam n'est pas une religion nouvelle mais la restauration de la religion originelle</strong> de tous les prophètes.</p>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-title">III. Mûsâ, les fils d'Israël et les miracles</div><div class="acc-icon">+</div></div>
+        <div class="acc-body"><div class="acc-inner">
+          <p>Ibn Taymiyyah décrit longuement les prodiges accordés à Mûsâ (bâton transformé en serpent, ouverture de la mer, manne et cailles) — des récits partagés avec la Bible. Il souligne la <strong>dureté et la désobéissance répétée des fils d'Israël</strong> : adorant parfois des idoles, tuant des prophètes, contournant les interdits divins par des ruses, finalement maudits par Dâwûd et frappés par la destruction du Temple.</p>
+          <p>Ce tableau prépare l'introduction du Messie comme réponse à cette déviation : Allah ﷻ envoya 'Îsâ parmi un peuple endurci et désobéissant, avec une mission de miséricorde, de douceur et de guérison.</p>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-title">IV. 'Îsâ le Messie — la position islamique et la division des chrétiens</div><div class="acc-icon">+</div></div>
+        <div class="acc-body"><div class="acc-inner">
+          <p>'Îsâ ibn Maryam est présenté avec révérence : créé sans père, signe de l'omnipotence divine, doté de miracles (résurrection des morts, guérison des lépreux et aveugles-nés), envoyé comme confirmation des prophètes précédents et annonce du Prophète à venir. Ibn Taymiyyah insiste : le Messie n'a jamais prétendu être Allah ﷻ ni ordonné son adoration — il adorait Allah ﷻ Seul.</p>
+          <p>Puis vient l'analyse des <strong>trois divisions des chrétiens</strong> face au statut du Messie : les jacobites (une nature unique), les nestoriens (deux natures distinctes), les melchites (une incarnation partielle). Ibn Taymiyyah montre que ces divergences internes rendent la doctrine trinitaire instable — même les chrétiens ne s'accordent pas sur ce qu'ils prétendent croire.</p>
+          <p>Ibn Taymiyyah remarque également que de nombreux prêtres, patriarches et évêques, lorsqu'ils sont interrogés avec sérieux, avouent ne pas réellement croire à leur propre dogme — mais restent dans leur religion par habitude et intérêt politique.</p>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-title">V. Muhammad — le Sceau des prophètes annoncé par 'Îsâ</div><div class="acc-icon">+</div></div>
+        <div class="acc-body"><div class="acc-inner">
+          <p>Ibn Taymiyyah argumente que Muhammad est le prophète annoncé dans les Évangiles et les Livres précédents. Il cite la réaction du roi d'Abyssinie (le Négus), qui, en entendant la sourate Maryam, pleura et reconnut que 'Îsâ n'était pas plus grand que cela. Il évoque César, qui, lisant la lettre du Prophète, reconnut les signes de la prophétie mais ne put se convertir à cause de son pouvoir.</p>
+          <p>Muhammad est décrit comme restaurant la religion pure d'Ibrâhîm : ni l'excès des chrétiens qui divinisent les prophètes, ni le défaut des juifs qui les tuent. Sa communauté est <strong>la communauté du juste milieu</strong> — dureté envers les ennemis d'Allah ﷻ, douceur envers les croyants, sans exagération ni négligence.</p>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-title">VI. La demande humanitaire — les captifs et le droit des prisonniers</div><div class="acc-icon">+</div></div>
+        <div class="acc-body"><div class="acc-inner">
+          <p>Après la longue exposition théologique, Ibn Taymiyyah en vient à son objet pratique. Il rappelle d'abord sa propre conduite envers les Tatars (Mongols) : lorsqu'il négocia leur retrait, il exigea la libération de <em>tous</em> les captifs — y compris les juifs et les chrétiens sous protection musulmane — refusant le schéma de réciprocité partielle.</p>
+          <p>Il argumente que les chrétiens font prisonnier des musulmans <strong>par traîtrise</strong>, ce qui est illicite dans toutes les religions et législations. Le Messie lui-même n'a jamais ordonné de combattre les adeptes de la religion d'Ibrâhîm. Les chrétiens sous autorité musulmane sont nombreux et bien traités — la réciprocité est donc légitime à attendre.</p>
+          <p>La lettre se conclut sur une promesse : si le roi aide à libérer les captifs et se comporte bien avec eux, il obtiendra une bonne part ici-bas et dans l'au-delà. Ibn Taymiyyah dit vouloir au roi ce qu'il voudrait pour lui-même.</p>
+        </div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)"><div class="acc-title">VII. L'appel final — guidée, prière et ouverture au dialogue</div><div class="acc-icon">+</div></div>
+        <div class="acc-body"><div class="acc-inner">
+          <p>La lettre se termine par une invitation sincère à la guidance : Ibn Taymiyyah recommande au roi de demander à Allah ﷻ de lui montrer la vérité telle qu'elle est et le faux tel qu'il est. Il offre une prière à réciter — <em>« Ô Allah ﷻ, Seigneur de Jibrîl, Mîkâ'il et Isrâfîl, guide-moi de par Ta grâce vers cette vérité de laquelle ils ont disputé. »</em></p>
+          <p>Il précise avoir envisagé de venir à Chypre lui-même pour des intérêts religieux et mondains, et offre de répondre aux questions du roi si celui-ci désire approfondir la science et la religion. C'est une <strong>ouverture au dialogue continu</strong>, rare dans les polémiques religieuses médiévales.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONCEPTS CLÉS ─── -->
+  <section class="sec alt" id="concepts">
+    <div class="sec-eyebrow"><span class="sec-num">§ 04</span><h2 class="sec-h2">Concepts <em>Clés</em></h2></div>
+    <p style="max-width:680px;margin-bottom:2rem;color:var(--dust);font-size:.9rem;line-height:1.8;">Cliquez sur chaque carte pour découvrir l'analyse complète et les résonances contemporaines du concept.</p>
+    <div class="concept-grid">
+
+      <div class="concept-card" data-num="01" onclick="toggleCard(this)">
+        <span class="cc-tag">Concept fondamental · 01</span>
+        <div class="cc-title">Tawḥîd — Le Monothéisme universel</div>
+        <div class="cc-short">La religion d'Allah ﷻ est une depuis Adam : l'adoration du Seul Dieu, sans associé. Toutes les prophéties convergent vers cette vérité première.</div>
+        <div class="cc-expand"><div class="cc-expand-body">
+          <p>Le <em>tawḥîd</em> est le concept organisateur de toute la lettre. Ibn Taymiyyah soutient que l'humanité était originellement monothéiste — jusqu'à ce que le polythéisme soit introduit comme une innovation humaine inspirée par Satan, sous forme de dévotion exagérée aux morts vertueux, puis aux astres et aux idoles.</p>
+          <p>Cette vision de l'histoire religieuse est universelle : elle inclut les chrétiens et les juifs dans la même famille abrahamique. La position d'Ibn Taymiyyah n'est pas que les chrétiens adorent un autre Dieu — <strong>ils adorent le même Dieu, mais avec des innovations doctrinales incorrectes</strong> (Trinité, Incarnation) qui contredisent à la fois la raison et leurs propres textes révélés.</p>
+          <div class="cc-today">Le tawḥîd comme religion universelle résonne dans les débats contemporains sur le pluralisme religieux et la théologie des religions. Il constitue une base possible pour le dialogue abrahamic — même si les conclusions tirées par Ibn Taymiyyah (conversion nécessaire) divergent des approches pluralistes modernes.</div>
+        </div></div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+      </div>
+
+      <div class="concept-card" data-num="02" onclick="toggleCard(this)">
+        <span class="cc-tag">Concept fondamental · 02</span>
+        <div class="cc-title">Nasîha — Le Conseil sincère</div>
+        <div class="cc-short">Le cadre éthique de toute la lettre : non la polémique pour la victoire, mais le conseil sincère qui veut le bien de l'interlocuteur pour ce monde et l'au-delà.</div>
+        <div class="cc-expand"><div class="cc-expand-body">
+          <p>La <em>nasîha</em> est un concept fondamental de l'éthique islamique. Ibn Taymiyyah rappelle que « la religion est la nasîha » — autrement dit, l'essence du message prophétique est de vouloir sincèrement le bien d'autrui. Cette notion s'applique ici à un non-musulman.</p>
+          <p>Cela distingue radicalement ce texte d'une polémique ordinaire. Ibn Taymiyyah ne cherche pas à <em>écraser</em> l'adversaire mais à <em>l'éclairer</em>. Il reconnaît les vertus du roi (sa douceur, sa bienveillance, son amour de la science) et les prend comme base pour l'appel. Il offre même de se rendre à Chypre. <strong>La nasîha transforme le rapport de force en relation de bienveillance.</strong></p>
+          <div class="cc-today">Dans les débats contemporains sur le dialogue interreligieux, la nasîha offre un modèle alternatif à la fois au relativisme (« toutes les religions se valent ») et au polémisme agressif. Elle suppose une conviction ferme sur la vérité, mais une transmission empreinte de respect.</div>
+        </div></div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+      </div>
+
+      <div class="concept-card" data-num="03" onclick="toggleCard(this)">
+        <span class="cc-tag">Concept fondamental · 03</span>
+        <div class="cc-title">La Wasatiyya — La communauté du juste milieu</div>
+        <div class="cc-short">La communauté islamique se définit par son équilibre : ni l'excès des chrétiens (diviniser les prophètes), ni le défaut des juifs (les tuer). Dureté avec les ennemis d'Allah ﷻ, douceur avec ses alliés.</div>
+        <div class="cc-expand"><div class="cc-expand-body">
+          <p>Ibn Taymiyyah présente l'islam comme la via media entre deux extrêmes : les juifs qui ont transgressé à l'encontre de leurs prophètes (les tuant, les démentant), et les chrétiens qui ont exagéré en leur accordant la divinité. La <em>wasatiyya</em> (juste milieu) n'est pas une tiédeur — c'est une position précisément définie.</p>
+          <p>En matière de théologie : la communauté islamique dit du Messie ce qu'Allah ﷻ dit, ce que le Messie a dit de lui-même, et ce que les apôtres ont transmis. Elle <strong>honore les prophètes</strong> sans les adorer. En matière de législation : elle obéit à ce qu'Allah ﷻ ordonne, et s'abstient de ce qu'Il interdit — sans que des clercs puissent modifier la loi divine selon leur convenance.</p>
+          <div class="cc-today">La wasatiyya est aujourd'hui invoquée par de nombreux acteurs islamiques pour promouvoir un islam modéré face aux extrémismes. Mais le concept chez Ibn Taymiyyah est précis : ce n'est pas la médiocrité mais la position doctrinale exacte entre deux déviations symétriques.</div>
+        </div></div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+      </div>
+
+      <div class="concept-card" data-num="04" onclick="toggleCard(this)">
+        <span class="cc-tag">Concept fondamental · 04</span>
+        <div class="cc-title">La Critique de la Trinité et de l'Incarnation</div>
+        <div class="cc-short">Ibn Taymiyyah argumente que la doctrine trinitaire est irrationnelle, non attestée clairement dans les Évangiles, et que les chrétiens eux-mêmes ne s'accordent pas sur son interprétation.</div>
+        <div class="cc-expand"><div class="cc-expand-body">
+          <p>La critique théologique d'Ibn Taymiyyah est d'une précision remarquable. Il distingue les trois grandes positions chrétiennes sur la nature du Christ (jacobites, nestoriens, melchites) et montre qu'elles sont mutuellement contradictoires. Il argumente que la doctrine de l'Incarnation — que Dieu Se soit incarné en un être humain — est <strong>irrationnelle</strong> : comment l'Infini peut-il devenir fini ? comment l'Immortel peut-il mourir ?</p>
+          <p>Il s'appuie ensuite sur les textes évangéliques eux-mêmes pour montrer que le Messie se présentait comme serviteur d'Allah ﷻ, priait et suppliait Dieu, s'en remettait à Lui. Les passages univoques de l'Évangile vont dans le sens islamique, dit-il ; les passages ambigus (interprétés comme trinitaires) ne peuvent pas l'emporter sur les passages clairs. Même des prélats chrétiens de haut rang, lorsqu'ils discutaient sérieusement, reconnaissaient ne pas croire sincèrement à leur doctrine.</p>
+          <div class="cc-today">La méthode d'Ibn Taymiyyah anticipe certaines approches de la théologie biblique critique : argumenter à partir des textes fondateurs contra les développements doctrinaux postérieurs (Concile de Nicée, etc.). Elle résonne avec les recherches actuelles sur le Jésus historique et avec les théologiens chrétiens eux-mêmes qui questionnent certains développements dogmatiques.</div>
+        </div></div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+      </div>
+
+      <div class="concept-card" data-num="05" onclick="toggleCard(this)">
+        <span class="cc-tag">Concept fondamental · 05</span>
+        <div class="cc-title">Le Droit des captifs — une éthique universelle</div>
+        <div class="cc-short">La traîtrise est illicite dans toutes les religions. Les prisonniers faits par traîtrise ne sont pas légitimes. Cette norme transcende les frontières religieuses.</div>
+        <div class="cc-expand"><div class="cc-expand-body">
+          <p>L'argumentation humanitaire d'Ibn Taymiyyah est remarquable par son universalisme. Il ne dit pas « libérez les prisonniers parce qu'ils sont musulmans » — il dit que la <strong>traîtrise est illicite dans l'ensemble des religions, des législations et des politiques</strong>. La prise de captifs par traîtrise ne peut donc être justifiée par aucune tradition religieuse cohérente.</p>
+          <p>Il rappelle que lors de ses négociations avec les Tatars, il refusa la réciprocité partielle : libération des seuls musulmans, en laissant les chrétiens et juifs sous protection islamique. Il exigea la libération de <em>tous</em> — pratiquant ainsi un universalisme éthique concret, pas seulement théorique. De plus, les chrétiens sous autorité musulmane bénéficient d'un bon traitement — la réciprocité n'est pas seulement un droit mais une attente légitime.</p>
+          <div class="cc-today">Cette position anticipe de loin les développements du droit international humanitaire (Conventions de Genève). La notion que certaines normes éthiques transcendent les appartenances religieuses et s'imposent à tous les belligérants est le fondement du droit international contemporain.</div>
+        </div></div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+      </div>
+
+      <div class="concept-card" data-num="06" onclick="toggleCard(this)">
+        <span class="cc-tag">Concept fondamental · 06</span>
+        <div class="cc-title">La Continuité prophétique — la tradition abrahamique</div>
+        <div class="cc-short">Tous les prophètes — Nûh, Ibrâhîm, Mûsâ, 'Îsâ, Muhammad — partagent le même message fondamental. L'islam est leur synthèse et leur accomplissement, non leur rupture.</div>
+        <div class="cc-expand"><div class="cc-expand-body">
+          <p>Ibn Taymiyyah développe une philosophie de l'histoire religieuse cohérente : l'humanité reçoit la même religion depuis Adam. Chaque prophète confirme le précédent et annonce le suivant. 'Îsâ confirme ce qu'a apporté Mûsâ et annonce Muhammad. Cette <em>continuité</em> implique que les chrétiens et les juifs ont déjà accès, dans leurs propres textes, aux preuves de la prophétie de Muhammad.</p>
+          <p>La conséquence pratique : ce n'est pas trahir sa tradition que d'embrasser l'islam — c'est <strong>en être l'héritier fidèle</strong>. Ibn Taymiyyah cite le cas des membres de la délégation de Najran qui embrassèrent l'islam, et de chrétiens instruits qui, étudiant sérieusement, reconnurent la vérité de l'islam. Celui qui croyait sincèrement en 'Îsâ et croit en Muhammad reçoit deux récompenses.</p>
+          <div class="cc-today">Le concept de continuité prophétique est une base importante pour le dialogue judéo-chrétien-musulman. Des théologiens comme Karl Barth ou Hans Küng ont développé des approches où islam et christianisme sont vus comme deux lectures d'un même monothéisme abrahamique — ce qu'Ibn Taymiyyah anticipe en argumentant depuis l'intérieur de l'islam.</div>
+        </div></div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+      </div>
+
+      <div class="concept-card" data-num="07" onclick="toggleCard(this)" style="grid-column:1/4">
+        <span class="cc-tag">Concept fondamental · 07</span>
+        <div class="cc-title">L'Innovation religieuse (Bid'a) — cause de toutes les déviations</div>
+        <div class="cc-short" style="max-width:680px;">Le polythéisme, la Trinité, l'Incarnation, les pratiques des moines non fondées sur la révélation — tout cela est de la bid'a (innovation religieuse) que ni le Messie ni les apôtres n'ont ordonnée. La religion d'Allah ﷻ ne peut être modifiée par les clercs selon leur convenance.</div>
+        <div class="cc-expand"><div class="cc-expand-body">
+          <p>La <em>bid'a</em> — l'innovation dans la religion — est l'un des concepts centraux de la pensée d'Ibn Taymiyyah dans l'ensemble de son œuvre. Dans la <em>Lettre Chypriote</em>, il l'applique de manière systématique à l'histoire des déviations religieuses. Le polythéisme originel n'a pas été révélé par Allah ﷻ — c'est une innovation introduite par Satan via des analogies fausses. La Trinité et l'Incarnation ne sont pas clairement dans les Évangiles — ce sont des développements conciliaires postérieurs (il mentionne Constantin et la fête de la croix).</p>
+          <p>Ibn Taymiyyah identifie une contradiction dans la position chrétienne sur la législation : les juifs disent qu'Allah ﷻ ne peut modifier Sa loi (rigidité) ; les chrétiens disent que les prêtres peuvent rendre licite ce qu'ils veulent (anarchie législative). L'islam représente la position correcte : <strong>seuls les prophètes, transmettant ce qui vient d'Allah ﷻ, peuvent modifier la religion</strong>. Les clercs qui s'arrogent ce droit corrompent la religion.</p>
+          <p>Il donne des exemples concrets de bid'a chrétienne : la prière orientée vers le soleil levant (introduite par Constantin, pas ordonnée par 'Îsâ ni les apôtres), la fête de la croix, les chants dans les prières, le « feu sacré » du Saint-Sépulcre (une ruse de moines avouée). Ces pratiques contredisent ce qu'ont réellement enseigné 'Îsâ et ses apôtres, qui suivaient la loi de Mûsâ.</p>
+          <div class="cc-today">La critique de la bid'a s'applique dans la pensée d'Ibn Taymiyyah aussi bien aux pratiques islamiques déviantes qu'aux innovations des autres religions. La méthode — distinguer la tradition authentique des développements ultérieurs — est commune à la Réforme protestante, aux courants revivalistes juifs et aux mouvements de retour aux sources dans l'islam. Elle anticipe la méthode historico-critique biblique.</div>
+        </div></div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CRITIQUE ─── -->
+  <section class="sec" id="contre">
+    <div class="sec-eyebrow"><span class="sec-num">§ 05</span><h2 class="sec-h2">La <em>Critique</em> Chrétienne</h2></div>
+    <p style="max-width:680px;margin-bottom:2.5rem;color:var(--dust);">Ibn Taymiyyah construit une critique précise et nuancée du christianisme — distinguant ce qui provient authentiquement de 'Îsâ et ce qui est une innovation postérieure.</p>
+    <div class="compare-sec">
+      <div class="compare-header">
+        <div class="ch-title crim">Ce qu'Ibn Taymiyyah critique</div>
+        <div></div>
+        <div class="ch-title blue" style="text-align:right">La position islamique proposée</div>
+      </div>
+      <div class="compare-row">
+        <div class="cr-label-l">La <strong>doctrine trinitaire</strong> (Père, Fils, Saint-Esprit) : irrationnelle, non clairement attestée dans l'Évangile, source de divisions internes entre jacobites, nestoriens et melchites</div>
+        <div class="cr-mid">vs</div>
+        <div class="cr-label-r">L'<strong>unicité absolue</strong> d'Allah ﷻ : un en essence, sans division ni composé, sans commencement ni engendrement, auquel toute la création retourne comme serviteurs</div>
+      </div>
+      <div class="compare-row">
+        <div class="cr-label-l">La <strong>doctrine de l'Incarnation</strong> : Allah ﷻ ou Son fils serait descendu en homme, aurait mangé, bu et serait mort — contradiction interne avec les attributs de Dieu</div>
+        <div class="cr-mid">vs</div>
+        <div class="cr-label-r">'Îsâ est le <strong>serviteur d'Allah ﷻ</strong>, Sa parole envoyée à Maryam, un prophète miraculeux né sans père — mais pas Allah ﷻ ni fils d'Allah ﷻ</div>
+      </div>
+      <div class="compare-row">
+        <div class="cr-label-l">La <strong>législation cléricale</strong> : les prêtres et moines s'arrogent le droit de rendre licite ou illicite à leur gré — rendant licites le porc, le vin, supprimant la circoncision et les ablutions</div>
+        <div class="cr-mid">vs</div>
+        <div class="cr-label-r">Seuls les <strong>prophètes</strong>, transmettant ce qui vient d'Allah ﷻ, peuvent modifier la religion — nul prêtre ni concile n'a cette autorité</div>
+      </div>
+      <div class="compare-row">
+        <div class="cr-label-l">Les <strong>innovations rituelles</strong> : prière vers l'est (innovée par Constantin), fête de la croix, chants dans la prière — non ordonnés par 'Îsâ ni par les apôtres, qui suivaient la Thora</div>
+        <div class="cr-mid">vs</div>
+        <div class="cr-label-r">La religion qui rapproche d'Allah ﷻ <strong>doit être ordonnée par Allah ﷻ</strong> et légiférée par la langue de Ses prophètes — tout le reste est égarement</div>
+      </div>
+      <div class="compare-row">
+        <div class="cr-label-l">Les <strong>ruses des moines</strong> : manipulation des foules (feu du Saint-Sépulcre, statues qui pleurent, croix suspendues) — des tromperies avouées par ceux qui les pratiquent</div>
+        <div class="cr-mid">vs</div>
+        <div class="cr-label-r">Appel à la <strong>raison et à l'honnêteté</strong> : les prophètes sont innocents de toute fausseté ; les miracles véritables ne peuvent être du genre des tours de magie des sorciers</div>
+      </div>
+      <div class="compare-row">
+        <div class="cr-label-l">La <strong>prise de captifs par traîtrise</strong> — acte que même les propres textes chrétiens ne peuvent justifier : le Messie ordonnait de tendre l'autre joue, non de capturer par ruse</div>
+        <div class="cr-mid">vs</div>
+        <div class="cr-label-r">Le <strong>traitement juste des captifs</strong>, fondé sur l'enseignement du Messie lui-même : bienfaisance générale ordonnée dans l'Évangile — envers pauvres, orphelins et prisonniers</div>
+      </div>
+    </div>
+    <div class="pq crim" style="margin-top:3rem;">
+      <p>« Comment peux-tu rendre licite de répandre le sang, de prendre comme captifs ceux dont il est interdit d'enfreindre les droits et de dérober les biens, sans avoir de preuve provenant d'Allah ﷻ et de Ses messagers ? »</p>
+      <cite>— La Lettre Chypriote</cite>
+    </div>
+  </section>
+
+  <!-- ─── GLOSSAIRE ─── -->
+  <section class="sec alt" id="glossaire">
+    <div class="sec-eyebrow"><span class="sec-num">§ 06</span><h2 class="sec-h2">Glossaire <em>Complet</em></h2></div>
+    <div class="glos-grid">
+      <div class="gi" data-g="T">
+        <span class="gi-src">Lettre Chypriote · thème central</span>
+        <div class="gi-term">Tawḥîd</div>
+        <div class="gi-def">Le monothéisme pur — l'adoration d'Allah ﷻ Seul, sans associé, sans intercesseur non autorisé, sans égal. Religion de tous les prophètes depuis Adam. Son contraire est le shirk (l'association/polythéisme). Dans la lettre, c'est le fondement commun que partage théoriquement l'islam avec le judaïsme et le christianisme originel.</div>
+        <div class="gi-now">Concept central du dialogue abrahamique contemporain. Certains théologiens chrétiens et juifs reconnaissent l'unicité divine comme terrain commun, tout en maintenant des différences sur la nature de Dieu et la médiation.</div>
+      </div>
+      <div class="gi" data-g="N">
+        <span class="gi-src">Lettre Chypriote · cadre éthique</span>
+        <div class="gi-term">Nasîha</div>
+        <div class="gi-def">Le conseil sincère — l'acte de vouloir authentiquement le bien d'autrui et de le lui transmettre. Selon le Prophète : « La religion est la nasîha. » Dans la lettre, c'est le registre rhétorique d'Ibn Taymiyyah : non la polémique pour vaincre, mais le conseil bienveillant adressé à un interlocuteur respecté.</div>
+        <div class="gi-now">Modèle alternatif pour le dialogue interreligieux : ni relativisme (toutes les positions se valent) ni polémisme agressif. Conviction ferme transmise dans le respect et la bienveillance.</div>
+      </div>
+      <div class="gi" data-g="B">
+        <span class="gi-src">Lettre Chypriote · critique religieuse</span>
+        <div class="gi-term">Bid'a</div>
+        <div class="gi-def">L'innovation dans la religion — le fait d'ajouter à la religion ce qu'Allah ﷻ et Ses prophètes n'ont pas ordonné. Dans la lettre, Ibn Taymiyyah identifie comme bid'a le polythéisme originel, la Trinité, l'Incarnation, les pratiques rituelles chrétiennes non fondées sur 'Îsâ et les apôtres (prière vers l'est, fête de la croix, chants).</div>
+        <div class="gi-now">La critique de la bid'a est structurellement analogue à la méthode historico-critique : distinguer la tradition authentique des développements doctrinaux postérieurs. Elle a des parallèles dans la Réforme protestante (sola scriptura) et dans certains courants juifs réformateurs.</div>
+      </div>
+      <div class="gi" data-g="W">
+        <span class="gi-src">Lettre Chypriote</span>
+        <div class="gi-term">Wasatiyya</div>
+        <div class="gi-def">Le juste milieu — la position équilibrée entre deux extrêmes. Dans la lettre, la communauté islamique est au juste milieu entre les juifs (qui ont manqué à leurs prophètes, les tuant) et les chrétiens (qui ont exagéré, les divinisant). Wasatiyya aussi dans la législation : ni la rigidité juive, ni le laxisme chrétien.</div>
+        <div class="gi-now">Invoquée aujourd'hui par de nombreux courants islamiques pour promouvoir un « islam du milieu » modéré. Mais chez Ibn Taymiyyah, c'est une position doctrinale précise — non une tiédeur.</div>
+      </div>
+      <div class="gi" data-g="D">
+        <span class="gi-src">Lettre Chypriote · méthode</span>
+        <div class="gi-term">Da'wa</div>
+        <div class="gi-def">L'invitation à l'Islam — l'acte de transmettre le message prophétique à ceux qui ne l'ont pas reçu. La da'wa s'adresse ici à un souverain chrétien. Elle se distingue du prosélytisme agressif : c'est une exposition sincère de la vérité, laissant à l'interlocuteur sa liberté de choix.</div>
+        <div class="gi-now">La da'wa interculturelle est un domaine actif de l'islam contemporain. La méthode d'Ibn Taymiyyah — argumenter à partir des sources communes, valoriser la raison, respecter l'interlocuteur — constitue un modèle souvent cité.</div>
+      </div>
+      <div class="gi" data-g="A">
+        <span class="gi-src">Lettre Chypriote · contexte historique</span>
+        <div class="gi-term">Ahl Al-Kitâb</div>
+        <div class="gi-def">Les Gens du Livre — les chrétiens et les juifs qui possèdent des textes révélés antérieurs. Leur statut dans la loi islamique est distinct des polythéistes : ils peuvent vivre sous autorité islamique en payant la jizya (capitation), bénéficiant de la protection de leur vie, de leurs biens et de leur religion.</div>
+        <div class="gi-now">Le statut de dhimmi (protégé) des Ahl Al-Kitâb est un thème central des débats contemporains sur islam et pluralisme. Ibn Taymiyyah souligne dans la lettre que les chrétiens sous autorité musulmane sont nombreux et bien traités.</div>
+      </div>
+      <div class="gi" data-g="J">
+        <span class="gi-src">Lettre Chypriote · droit</span>
+        <div class="gi-term">Jizya — Capitation</div>
+        <div class="gi-def">L'impôt payé par les Ahl Al-Kitâb sous autorité islamique en échange de la protection de leur vie et de leur religion. Dans la lettre, Ibn Taymiyyah mentionne qu'après que la preuve fut établie contre la délégation de Najran, ils acceptèrent de verser la jizya et de se soumettre — plutôt que d'affronter la malédiction divine.</div>
+        <div class="gi-now">La jizya est l'un des sujets les plus débattus dans les discussions contemporaines sur droit islamique et droits humains. Son abolition ou réinterprétation est défendue par plusieurs penseurs islamiques modernes.</div>
+      </div>
+      <div class="gi" data-g="S">
+        <span class="gi-src">Lettre Chypriote</span>
+        <div class="gi-term">Shirk — Polythéisme / Association</div>
+        <div class="gi-def">Le fait d'associer une créature à Allah ﷻ dans l'adoration — la faute religieuse la plus grave selon l'islam. Dans la lettre, Ibn Taymiyyah identifie le shirk comme l'innovation introduite par Satan après Adam : idoles représentant des prophètes et des vertueux, astres, démons. Le shirk inclurait, dans sa perspective, la doctrine de la Trinité.</div>
+        <div class="gi-now">La définition large du shirk est un point central du désaccord entre islam et christianisme. Des théologiens chrétiens répondent que la Trinité n'implique pas trois dieux mais trois personnes d'une même essence — une distinction qu'Ibn Taymiyyah conteste.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SCHÉMA ─── -->
+  <section class="sec blue-bg" id="schema">
+    <div class="sec-eyebrow"><span class="sec-num">§ 07</span><h2 class="sec-h2">Schéma <em>Conceptuel</em></h2></div>
+    <p style="color:rgba(255,255,255,.5);max-width:640px;margin-bottom:2rem;font-size:.9rem;line-height:1.8;">La lettre articule une théologie de l'histoire prophétique, une critique des déviations chrétiennes et une demande humanitaire — le tout uni par la nasîha.</p>
+    <div class="schema-wrap">
+      <svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+        <defs>
+          <pattern id="grid4" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          </pattern>
+          <marker id="arrowR" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="rgba(163,21,32,0.8)"/>
+          </marker>
+          <marker id="arrowB" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="rgba(26,74,122,0.8)"/>
+          </marker>
+        </defs>
+        <rect width="900" height="540" fill="url(#grid4)"/>
+
+        <!-- SOMMET : Allah ﷻ / Tawḥîd -->
+        <rect x="310" y="18" width="280" height="62" rx="2" fill="rgba(163,21,32,0.18)" stroke="rgba(163,21,32,0.6)" stroke-width="1.5"/>
+        <text x="450" y="42" font-family="'Barlow Condensed',sans-serif" font-size="18" font-weight="900" fill="#e87080" text-anchor="middle" letter-spacing="2">Allah ﷻ — TAWḤÎD</text>
+        <text x="450" y="63" font-family="'IBM Plex Mono',monospace" font-size="9" fill="rgba(255,255,255,0.3)" text-anchor="middle">adoration exclusive · religion de tous les prophètes</text>
+
+        <!-- Chaîne prophétique -->
+        <line x1="450" y1="82" x2="450" y2="112" stroke="rgba(163,21,32,0.5)" stroke-width="1.5" marker-end="url(#arrowR)"/>
+        <rect x="100" y="114" width="700" height="50" rx="2" fill="rgba(26,74,122,0.12)" stroke="rgba(26,74,122,0.3)" stroke-width="1"/>
+        <text x="450" y="136" font-family="'Barlow Condensed',sans-serif" font-size="13" font-weight="700" fill="#6aacee" text-anchor="middle" letter-spacing="1.5">CHAÎNE PROPHÉTIQUE UNIVERSELLE</text>
+        <text x="450" y="155" font-family="'IBM Plex Mono',monospace" font-size="8.5" fill="rgba(255,255,255,0.3)" text-anchor="middle">ĀDAM → NŪḤ → IBRĀHĪM → MŪSĀ → 'ĪSĀ → MUḤAMMAD</text>
+
+        <!-- 3 branches -->
+        <line x1="220" y1="166" x2="175" y2="198" stroke="rgba(163,21,32,0.35)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrowR)"/>
+        <line x1="450" y1="166" x2="450" y2="198" stroke="rgba(26,74,122,0.45)" stroke-width="1.5" marker-end="url(#arrowB)"/>
+        <line x1="680" y1="166" x2="725" y2="198" stroke="rgba(163,21,32,0.35)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrowR)"/>
+
+        <!-- Judaïsme -->
+        <rect x="60" y="200" width="220" height="75" rx="2" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        <text x="170" y="224" font-family="'Barlow Condensed',sans-serif" font-size="13" font-weight="700" fill="rgba(255,255,255,0.7)" text-anchor="middle">JUDAÏSME</text>
+        <text x="170" y="243" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.25)" text-anchor="middle">Défaut : tuent les prophètes</text>
+        <text x="170" y="257" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(163,21,32,0.6)" text-anchor="middle">Rigidité législative</text>
+        <text x="170" y="271" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.2)" text-anchor="middle">↓ déviation ↓</text>
+
+        <!-- Islam — Centre -->
+        <rect x="325" y="200" width="250" height="75" rx="2" fill="rgba(163,21,32,0.2)" stroke="rgba(163,21,32,0.5)" stroke-width="1.5"/>
+        <text x="450" y="224" font-family="'Barlow Condensed',sans-serif" font-size="15" font-weight="900" fill="#e87080" text-anchor="middle" letter-spacing="1">ISLAM — WASATIYYA</text>
+        <text x="450" y="244" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.3)" text-anchor="middle">Juste milieu · confirme tous les prophètes</text>
+        <text x="450" y="258" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.25)" text-anchor="middle">Honore sans diviniser · obéit sans rigidité</text>
+        <text x="450" y="272" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,165,0,0.5)" text-anchor="middle">→ religion d'Ibrāhīm restaurée ←</text>
+
+        <!-- Christianisme -->
+        <rect x="620" y="200" width="220" height="75" rx="2" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        <text x="730" y="224" font-family="'Barlow Condensed',sans-serif" font-size="13" font-weight="700" fill="rgba(255,255,255,0.7)" text-anchor="middle">CHRISTIANISME</text>
+        <text x="730" y="243" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.25)" text-anchor="middle">Excès : divinisent les prophètes</text>
+        <text x="730" y="257" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(163,21,32,0.6)" text-anchor="middle">Trinité · Incarnation · Bid'a</text>
+        <text x="730" y="271" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.2)" text-anchor="middle">↓ déviation ↓</text>
+
+        <!-- CRITIQUE de la Trinité -->
+        <line x1="730" y1="277" x2="730" y2="308" stroke="rgba(163,21,32,0.35)" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrowR)"/>
+        <rect x="590" y="310" width="280" height="60" rx="2" fill="rgba(163,21,32,0.08)" stroke="rgba(163,21,32,0.2)" stroke-width="1"/>
+        <text x="730" y="334" font-family="'Barlow Condensed',sans-serif" font-size="11" font-weight="700" fill="rgba(255,80,80,0.7)" text-anchor="middle">JACOBITES · NESTORIENS · MELCHITES</text>
+        <text x="730" y="352" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.2)" text-anchor="middle">Divergences internes → instabilité doctrinale</text>
+        <text x="730" y="366" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.18)" text-anchor="middle">Clercs hypocrites · ruses des moines</text>
+
+        <!-- Double objectif de la lettre -->
+        <line x1="450" y1="277" x2="450" y2="308" stroke="rgba(26,74,122,0.5)" stroke-width="1.5" marker-end="url(#arrowB)"/>
+        <rect x="260" y="310" width="380" height="60" rx="2" fill="rgba(26,74,122,0.12)" stroke="rgba(26,74,122,0.4)" stroke-width="1.5"/>
+        <text x="450" y="334" font-family="'Barlow Condensed',sans-serif" font-size="14" font-weight="800" fill="#6aacee" text-anchor="middle" letter-spacing="1">LA LETTRE CHYPRIOTE</text>
+        <text x="450" y="352" font-family="'IBM Plex Mono',monospace" font-size="8.5" fill="rgba(255,255,255,0.3)" text-anchor="middle">nasîha sincère → appel à la guidée + libération des captifs</text>
+        <text x="450" y="368" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.2)" text-anchor="middle">Ibn Taymiyyah → Roi de Chypre · ~1302 E.C.</text>
+
+        <!-- Résultat -->
+        <g transform="translate(0,400)">
+          <rect x="80" y="0" width="220" height="58" rx="2" fill="rgba(163,21,32,0.08)" stroke="rgba(163,21,32,0.2)" stroke-width="1"/>
+          <text x="190" y="22" font-family="'Barlow Condensed',sans-serif" font-size="12" font-weight="700" fill="#e87080" text-anchor="middle">DA'WA AU ROI</text>
+          <text x="190" y="40" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.25)" text-anchor="middle">invitation à l'Islam</text>
+          <text x="190" y="54" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.18)" text-anchor="middle">connaissance · guidée</text>
+
+          <rect x="340" y="0" width="220" height="58" rx="2" fill="rgba(163,21,32,0.08)" stroke="rgba(163,21,32,0.2)" stroke-width="1"/>
+          <text x="450" y="22" font-family="'Barlow Condensed',sans-serif" font-size="12" font-weight="700" fill="#e87080" text-anchor="middle">LIBÉRATION</text>
+          <text x="450" y="40" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.25)" text-anchor="middle">captifs musulmans</text>
+          <text x="450" y="54" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.18)" text-anchor="middle">droit des prisonniers</text>
+
+          <rect x="600" y="0" width="220" height="58" rx="2" fill="rgba(26,74,122,0.08)" stroke="rgba(26,74,122,0.2)" stroke-width="1"/>
+          <text x="710" y="22" font-family="'Barlow Condensed',sans-serif" font-size="12" font-weight="700" fill="#6aacee" text-anchor="middle">RÉCOMPENSE</text>
+          <text x="710" y="40" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.25)" text-anchor="middle">ici-bas et au-delà</text>
+          <text x="710" y="54" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.18)" text-anchor="middle">si le roi agit en bien</text>
+        </g>
+
+        <text x="450" y="532" font-family="'IBM Plex Mono',monospace" font-size="8.5" fill="rgba(255,255,255,.15)" text-anchor="middle" letter-spacing="1.5">STRUCTURE CONCEPTUELLE DE LA LETTRE CHYPRIOTE — IBN TAYMIYYAH (~1302 E.C.)</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ─── QUIZ ─── -->
+  <section class="sec dark" id="quiz">
+    <div class="sec-eyebrow"><span class="sec-num">§ 08</span><h2 class="sec-h2">Quiz <em>Interactif</em></h2></div>
+    <div class="quiz-wrap">
+      <div class="quiz-title">Testez votre compréhension</div>
+      <div class="quiz-meta">6 questions · niveaux progressifs · feedback détaillé</div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+        <div class="quiz-counter">Question <span id="qNum">1</span>/6</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:rgba(255,255,255,.3);">Score : <span id="scoreDisplay">0</span>/6</div>
+      </div>
+      <div class="quiz-question" id="qText"></div>
+      <div class="quiz-options" id="qOptions"></div>
+      <div class="quiz-feedback" id="qFeedback"></div>
+      <div class="quiz-nav">
+        <div class="quiz-status" id="qStatus">Sélectionnez une réponse</div>
+        <button class="quiz-btn" id="qNext" disabled onclick="nextQuestion()">Question suivante →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RÉFLEXION ─── -->
+  <section class="sec crim-bg" id="reflexion">
+    <div class="sec-eyebrow"><span class="sec-num">§ 09</span><h2 class="sec-h2">Questions <em>de Réflexion</em></h2></div>
+    <p style="color:rgba(255,255,255,.45);max-width:620px;margin-bottom:2rem;font-size:.9rem;line-height:1.8;">Des questions ouvertes pour prolonger la lecture, préparer un exposé ou mettre les concepts à l'épreuve d'autres contextes.</p>
+    <div class="qstack">
+      <div class="qi"><div class="qi-n">Q·01</div><div>
+        <div class="qi-t">Ibn Taymiyyah adopte dans cette lettre un registre de nasîha (conseil sincère) plutôt que de polémique. En quoi cette distinction est-elle philosophiquement et rhétoriquement significative ? Change-t-elle la nature de l'argument ou seulement son ton ?</div>
+        <div class="qi-hint">Piste : La nasîha suppose une reconnaissance de l'autre comme capable de vérité et de choix. Elle change le rapport de force en relation de bienveillance. Mais les arguments sont-ils différents de ceux d'une polémique ordinaire ? Comparer avec Augustin polémiquant contre les manichéens et avec Averroès répondant aux philosophes.</div>
+        <div class="qi-tags"><span class="qi-tag">Nasîha</span><span class="qi-tag">Rhétorique</span><span class="qi-tag">Dialogue</span></div>
+      </div></div>
+      <div class="qi"><div class="qi-n">Q·02</div><div>
+        <div class="qi-t">Ibn Taymiyyah argumente que la Trinité est non seulement incorrecte mais aussi non clairement attestée dans l'Évangile original. En quoi cette méthode (argumenter à partir des sources communes) est-elle différente d'une simple affirmation de supériorité ? Quelles sont ses forces et ses limites ?</div>
+        <div class="qi-hint">Piste : Argumenter à partir des sources de l'adversaire est une méthode rhétorique puissante. Sa force : elle reconnaît la valeur des textes de l'autre. Sa limite : elle suppose une lecture particulière de ces textes et peut ignorer l'herméneutique propre à chaque tradition. Comparer avec la méthode des Pères apologètes chrétiens citant la philosophie grecque.</div>
+        <div class="qi-tags"><span class="qi-tag">Trinité</span><span class="qi-tag">Théologie comparée</span><span class="qi-tag">Méthode</span></div>
+      </div></div>
+      <div class="qi"><div class="qi-n">Q·03</div><div>
+        <div class="qi-t">La demande de libération des captifs est universelle : Ibn Taymiyyah demande aussi la libération des chrétiens sous autorité tatare. En quoi cette universalité éthique dépasse-t-elle les frontières religieuses ? Peut-on y voir une préfiguration du droit international humanitaire ?</div>
+        <div class="qi-hint">Piste : La traîtrise est illicite dans « l'ensemble des religions, des législations et des politiques ». C'est une affirmation d'une norme universelle transcendant les appartenances. Comparer avec les origines du droit international humanitaire (Henri Dunant, Conventions de Genève) et avec le droit naturel grotien.</div>
+        <div class="qi-tags"><span class="qi-tag">Captifs</span><span class="qi-tag">Droit international</span><span class="qi-tag">Universalisme</span></div>
+      </div></div>
+      <div class="qi"><div class="qi-n">Q·04</div><div>
+        <div class="qi-t">Ibn Taymiyyah présente la chaîne prophétique Adam → Nûh → Ibrâhîm → Mûsâ → 'Îsâ → Muhammad comme une continuité unique. En quoi cette vision est-elle à la fois un facteur de dialogue (terrain commun) et de conflit (conclusion nécessaire : suivre Muhammad) avec le christianisme et le judaïsme ?</div>
+        <div class="qi-hint">Piste : La continuité est le terrain commun ; la conclusion (Muhammad est le Sceau des prophètes) est ce que les autres traditions refusent. Le dialogue abrahamique contemporain explore précisément ce paradoxe. Comparer avec les théologiens du dialogue comme Hans Küng ou Raimon Panikkar.</div>
+        <div class="qi-tags"><span class="qi-tag">Continuité prophétique</span><span class="qi-tag">Dialogue abrahamique</span><span class="qi-tag">Pluralisme</span></div>
+      </div></div>
+      <div class="qi"><div class="qi-n">Q·05</div><div>
+        <div class="qi-t">Ibn Taymiyyah critique les clercs chrétiens qui s'arrogent le droit de modifier la législation religieuse. En quoi cette critique est-elle analogue à sa propre critique des innovations dans l'islam (bid'a) ? Y a-t-il une cohérence entre son autocritique interne et sa critique externe ?</div>
+        <div class="qi-hint">Piste : Ibn Taymiyyah est connu pour sa critique des innovations dans l'islam lui-même (visite des tombes, certaines pratiques soufies, etc.). Sa critique du catholicisme romain (les prêtres modifient la loi) est structurellement identique. C'est une position épistémologique cohérente : seule la révélation divine fait autorité, pas les clercs ni les traditions humaines.</div>
+        <div class="qi-tags"><span class="qi-tag">Bid'a</span><span class="qi-tag">Autocritique</span><span class="qi-tag">Autorité religieuse</span></div>
+      </div></div>
+      <div class="qi"><div class="qi-n">Q·06</div><div>
+        <div class="qi-t">Comparer la posture d'Ibn Taymiyyah (théologien engagé au front contre les Mongols, négociant avec les ennemis, écrivant à un roi chrétien) avec la distinction wébérienne entre l'éthique de conviction et l'éthique de responsabilité. Ibn Taymiyyah est-il une figure impossible selon Weber ?</div>
+        <div class="qi-hint">Piste : Weber sépare le savant (qui dit la vérité) et le politique (qui assume les conséquences). Ibn Taymiyyah combine les deux : il dit la vérité théologique ET assume les conséquences politiques (combat, négociation, emprisonnement). Est-ce une cohérence ou une tension ? Comparer avec Al-Ghazâlî qui choisit le retrait.</div>
+        <div class="qi-tags"><span class="qi-tag">Weber</span><span class="qi-tag">Engagement</span><span class="qi-tag">Al-Ghazâlî</span></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer style="background:var(--ink);color:rgba(255,255,255,.25);padding:3rem 6rem;display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.15);margin-bottom:.4rem;">Fiche pédagogique — Série « Grandes œuvres »</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);">La Lettre Chypriote · Ibn Taymiyyah · ~1302 E.C.</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.12);">À lire aussi dans la série</div>
+      <div style="font-family:'Libre Baskerville',serif;font-style:italic;font-size:.82rem;color:rgba(255,255,255,.2);margin-top:.3rem;">Al-Ghazâlî — Lettre au Disciple<br>Ibn Khaldoun — Prolégomènes</div>
+    </div>
+  </footer>
+
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title">Résultats</div>
+    <div class="modal-score" id="modalScore">0/6</div>
+    <div class="modal-msg" id="modalMsg"></div>
+    <button class="modal-close" onclick="closeModal()">Recommencer le quiz →</button>
+  </div>
+</div>
+
+<script>
+const cur = document.getElementById('cur');
+document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; });
+document.addEventListener('mouseover', e => { if (e.target.closest('a,button,.concept-card,.qopt,.acc-head,.gi,.qi')) cur.classList.add('expand'); else cur.classList.remove('expand'); });
+const prog = document.getElementById('prog');
+window.addEventListener('scroll', () => { const max = document.body.scrollHeight - window.innerHeight; prog.style.transform = `scaleX(${window.scrollY / max})`; });
+const tlObs = new IntersectionObserver(entries => { entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('tl-visible'), i * 120); }); }, { threshold: 0.1 });
+document.querySelectorAll('.tl-item').forEach(el => tlObs.observe(el));
+const secs = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.snav-a');
+const navo = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { links.forEach(l => l.classList.remove('on')); const a = document.querySelector(`.snav-a[href="#${e.target.id}"]`); if (a) a.classList.add('on'); } }); }, { threshold: 0.3 });
+secs.forEach(s => navo.observe(s));
+
+function toggleAcc(head) {
+  const item = head.parentElement;
+  const wasOpen = item.classList.contains('open');
+  item.parentElement.querySelectorAll('.acc-item.open').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+let openedConcepts = new Set();
+function toggleCard(card) {
+  const expand = card.querySelector('.cc-expand');
+  const toggle = card.querySelector('.cc-toggle');
+  const num = card.dataset.num;
+  const isOpen = expand.classList.contains('open');
+  expand.classList.toggle('open', !isOpen);
+  toggle.classList.toggle('open-arrow', !isOpen);
+  toggle.querySelector('span:last-child').textContent = isOpen ? 'Lire l\'analyse' : 'Réduire';
+  if (!isOpen) { openedConcepts.add(num); document.getElementById('conceptCount').textContent = `${openedConcepts.size}/7`; document.getElementById('conceptFill').style.width = `${(openedConcepts.size/7)*100}%`; }
+}
+
+const quizData = [
+  {
+    q: "Quelle est la double motivation explicitement déclarée par Ibn Taymiyyah pour écrire la Lettre Chypriote ?",
+    opts: [
+      "Montrer la supériorité militaire des Musulmans et convaincre le roi de se rendre",
+      "Que le roi connaisse la vérité religieuse et adore Allah ﷻ correctement ; et qu'il aide à libérer les captifs Musulmans en les traitant bien",
+      "Obtenir un traité de paix entre l'empire mamelouk et Chypre",
+      "Répondre aux attaques théologiques des clercs chrétiens contre l'islam"
+    ],
+    correct: 1,
+    feedback: "Ibn Taymiyyah explique lui-même ses deux objectifs vers la fin de la lettre. Le premier, réservé au roi personnellement : connaître la science et la religion, que la vérité soit dévoilée et qu'il adore Allah ﷻ comme Il l'a ordonné — meilleur pour lui qu'obtenir toute la royauté d'ici-bas. Le second, pour lui et les Musulmans : qu'il aide les prisonniers, soit bienfaisant envers eux et aide à les libérer. Cette dualité — spirituelle et humanitaire — est ce qui rend la lettre unique."
+  },
+  {
+    q: "Comment Ibn Taymiyyah définit-il la position de l'islam vis-à-vis des juifs et des chrétiens concernant les prophètes ?",
+    opts: [
+      "L'islam rejette tous les prophètes antérieurs à Muhammad, ne reconnaissant que lui",
+      "L'islam est au juste milieu : ni le défaut des juifs (qui ont manqué à leurs prophètes, les tuant) ni l'excès des chrétiens (qui les ont divinisés)",
+      "L'islam accepte tous les prophètes comme égaux en dignité et en message",
+      "L'islam critique également juifs et chrétiens pour leur mauvais traitement des prophètes"
+    ],
+    correct: 1,
+    feedback: "C'est le concept de wasatiyya (juste milieu) appliqué au rapport aux prophètes. Les juifs sont du côté du défaut : dureté, désobéissance, meurtre des prophètes. Les chrétiens sont du côté de l'excès : ils les ont divinisés au point d'en faire des objets d'adoration. L'islam confirme tous les prophètes, les honore sans les adorer, croit en leurs messages tout en obéissant à la loi d'Allah ﷻ transmise par eux — sans que des clercs puissent la modifier."
+  },
+  {
+    q: "Sur quel argument central Ibn Taymiyyah s'appuie-t-il pour contester la doctrine de la Trinité et de l'Incarnation ?",
+    opts: [
+      "Ces doctrines sont contraires aux Évangiles eux-mêmes, qui décrivent 'Îsâ comme un serviteur d'Allah ﷻ qui priait Seul, et les chrétiens eux-mêmes divergent fondamentalement sur leur interprétation",
+      "La Trinité est une invention du Concile de Nicée qui n'existait pas avant Constantin",
+      "Les doctrines trinitaires sont philosophiquement impossibles selon la logique aristotélicienne",
+      "Les apôtres n'ont jamais mentionné la Trinité dans leurs lettres"
+    ],
+    correct: 0,
+    feedback: "Ibn Taymiyyah utilise principalement deux arguments. Premièrement, il s'appuie sur les textes évangéliques eux-mêmes : les passages clairs montrent que 'Îsâ adorait Allah ﷻ Seul, L'implorait, s'en remettait à Lui — ce qui est incompatible avec sa propre divinité. Deuxièmement, les chrétiens eux-mêmes sont profondément divisés sur l'interprétation de ces doctrines (jacobites, nestoriens, melchites) — ce qui révèle l'instabilité interne du dogme. Il note également que des prélats de haut rang avouent en privé ne pas y croire sincèrement."
+  },
+  {
+    q: "Pourquoi Ibn Taymiyyah exigea-t-il, lors de ses négociations avec les Tatars, la libération de TOUS les captifs — y compris les chrétiens et juifs sous protection islamique ?",
+    opts: [
+      "Pour montrer la générosité de l'islam et en retirer un bénéfice diplomatique",
+      "Parce que la loi islamique interdit de laisser des dhimmis (protégés) en captivité sous des non-Musulmans",
+      "Parce qu'il voulait démontrer l'universalité de l'éthique islamique : les Musulmans protègent leurs sujets de toutes confessions et ne pratiquent pas la réciprocité partielle",
+      "Pour satisfaire les conditions imposées par les Tatars en échange de leur retrait"
+    ],
+    correct: 2,
+    feedback: "Cet épisode est crucial. Lorsque le commandant mongol dit qu'il libérerait les Musulmans mais garderait les chrétiens capturés à Jérusalem, Ibn Taymiyyah refusa : « Non, tous ceux qui sont avec toi, qu'ils fassent partie de notre religion ou de ceux qui sont sous notre autorité. » Cette position révèle un universalisme éthique concret : les Musulmans protègent leurs sujets de toutes confessions. Ce n'est pas une réciprocité calculée mais une responsabilité morale inconditionnelle — ce qui est l'argument qu'il retourne ensuite contre le roi de Chypre."
+  },
+  {
+    q: "Quelle est la position d'Ibn Taymiyyah sur la légitimité des pratiques religieuses chrétiennes comme la prière orientée vers l'est ou la fête de la croix ?",
+    opts: [
+      "Ces pratiques sont légitimes car elles remontent à Constantin, un grand roi chrétien dont l'autorité est reconnue",
+      "Ces pratiques sont des bid'a (innovations) non ordonnées par 'Îsâ ni par les apôtres, que ni le Messie ni ses disciples n'ont jamais prescrites",
+      "Ces pratiques sont acceptables dans le cadre du christianisme, même si l'islam ne les pratique pas",
+      "Ces pratiques sont des formes de shirk (polythéisme) qui invalident complètement la foi chrétienne"
+    ],
+    correct: 1,
+    feedback: "Ibn Taymiyyah est précis : il ne critique pas 'Îsâ ni les apôtres qui suivaient la Thora — il critique les innovations post-apostoliques. La prière vers l'est fut introduite par Constantin (ou d'autres après lui) sur la base d'un rêve — pas une révélation divine. La fête de la croix, idem. Ni le Messie ni les apôtres n'ont ordonné les chants dans la prière. Sa règle générale : « la religion qui rapproche d'Allah ﷻ doit avoir été ordonnée par Allah ﷻ et légiférée par la langue de Ses messagers » — tout le reste est égarement, peu importe l'autorité humaine qui l'a introduit."
+  },
+  {
+    q: "La Lettre Chypriote se conclut par une prière que Ibn Taymiyyah recommande au roi de réciter. Quel est le sens de ce geste ?",
+    opts: [
+      "C'est une formule magique islamique qui, récitée par un chrétien, l'introduit automatiquement dans l'islam",
+      "C'est une invitation à demander sincèrement la guidance divine au-delà des passions et des coutumes — une ouverture spirituelle qui transcende les frontières religieuses formelles",
+      "C'est une marque de politesse orientale dépourvue de sens théologique",
+      "C'est une manipulation rhétorique pour amener le roi à prononcer la shahada islamique à son insu"
+    ],
+    correct: 1,
+    feedback: "La prière qu'Ibn Taymiyyah recommande est : « Ô Allah ﷻ, montre-moi la vérité comme elle est et aide-moi à la suivre, montre-moi le faux comme il est et aide-moi à m'en éloigner. » C'est une invocation purement théiste que tout croyant sincère peut adresser à Dieu. Ibn Taymiyyah ajoute : la religion d'Allah ﷻ ne repose pas sur les passions de l'âme ni sur les coutumes des ancêtres. Ce geste invite le roi à se mettre sincèrement en quête de vérité — puis offre d'entamer un dialogue continu, proposant même de venir à Chypre. C'est l'expression la plus pure de la nasîha."
+  }
+];
+
+let currentQ = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  const q = quizData[currentQ];
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qFeedback').className = 'quiz-feedback';
+  document.getElementById('qFeedback').textContent = '';
+  document.getElementById('qNext').disabled = true;
+  document.getElementById('qStatus').textContent = 'Sélectionnez une réponse';
+  answered = false;
+  document.getElementById('quizProgressFill').style.width = `${(currentQ / quizData.length) * 100}%`;
+  const opts = document.getElementById('qOptions');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'qopt';
+    btn.innerHTML = `<span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    opts.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[currentQ];
+  const opts = document.querySelectorAll('.qopt');
+  opts.forEach((o, i) => { if (i === q.correct) o.classList.add('correct'); else if (i === idx && i !== q.correct) o.classList.add('wrong'); else o.classList.add('reveal'); });
+  const fb = document.getElementById('qFeedback');
+  fb.textContent = q.feedback;
+  fb.classList.add('show');
+  if (idx === q.correct) { score++; document.getElementById('scoreDisplay').textContent = score; document.getElementById('qStatus').textContent = '✓ Bonne réponse'; }
+  else { document.getElementById('qStatus').textContent = '✗ Réponse incorrecte'; }
+  document.getElementById('qNext').disabled = false;
+  document.getElementById('sidebarScore').textContent = `${score}/${quizData.length}`;
+  document.getElementById('sidebarFill').style.width = `${Math.round((score/quizData.length)*100)}%`;
+  if (currentQ === quizData.length - 1) document.getElementById('qNext').textContent = 'Voir mon score →';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= quizData.length) { showModal(); return; }
+  renderQuestion();
+}
+
+function showModal() {
+  const msgs = [
+    [0,1, "Reprenez la lecture de l'introduction de l'éditeur et des premières séquences de la lettre. Les deux objectifs de la lettre et la notion de nasîha sont les fondements indispensables."],
+    [2,3, "Quelques notions restent floues. Revenez sur la critique de la Trinité, la wasatiyya et l'épisode des captifs tatars."],
+    [4,4, "Bonne compréhension. Approfondissez la notion de bid'a et son application symétrique à l'islam et au christianisme chez Ibn Taymiyyah."],
+    [5,5, "Très solide. Vous saisissez bien la cohérence de la méthode d'Ibn Taymiyyah et sa double dimension théologique et humanitaire."],
+    [6,6, "Maîtrise remarquable. Vous pouvez désormais mettre cette œuvre en dialogue avec les grandes questions du droit international et du dialogue interreligieux contemporain."]
+  ];
+  const msg = msgs.find(m => score >= m[0] && score <= m[1]);
+  document.getElementById('modalScore').textContent = `${score}/6`;
+  document.getElementById('modalMsg').textContent = msg ? msg[2] : '';
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('scoreDisplay').textContent = '0';
+  document.getElementById('quizProgressFill').style.width = '0%';
+  document.getElementById('qNext').textContent = 'Question suivante →';
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>

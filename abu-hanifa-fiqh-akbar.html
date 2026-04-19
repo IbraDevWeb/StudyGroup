@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Fiqh Al-Akbar — Imam Abou Hanifah</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   AL-FIQH AL-AKBAR — Manuscrit islamique
+   Lapis-lazuli · Or brûlé · Parchemin · Encre
+   ═══════════════════════════════════════════════ */
+:root{
+  --parch:   #f5f0e4;
+  --parch2:  #ede6d2;
+  --parch3:  #e0d6bc;
+  --ink:     #0e1208;
+  --ink2:    #1a1610;
+  --lapis:   #0f1e4a;
+  --lapis2:  #0a1535;
+  --lapis3:  #060d20;
+  --gold:    #c89b3c;
+  --gold2:   #a0791e;
+  --gold3:   #f0c860;
+  --gold-pale:#f7edcc;
+  --ruby:    #8b1a2e;
+  --mist:    #6a6250;
+  --rule:    #c8bcA0;
+  --sidebar: 280px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--parch);
+  color:var(--ink);
+  font-family:'Crimson Text',serif;
+  font-size:18px;
+  line-height:1.78;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ─── CURSOR géométrique losange ─── */
+#cur{
+  width:12px;height:12px;
+  background:var(--gold);
+  clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,background .2s,clip-path .2s;
+}
+#cur.expand{width:40px;height:40px;background:rgba(200,155,60,.15);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);outline:1px solid var(--gold);}
+
+/* ─── PROGRESS barre ─── */
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--lapis),var(--gold),var(--ruby),var(--gold));transform-origin:left;transform:scaleX(0);z-index:1002;transition:transform .08s linear;}
+
+/* ═══ MOTIF GÉOMÉTRIQUE ISLAMIQUE — 8 branches ═══ */
+.star-8{display:inline-block;width:24px;height:24px;background:var(--gold);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);}
+
+/* ═══ SIDEBAR ═══ */
+.snav{
+  position:fixed;left:0;top:0;bottom:0;
+  width:var(--sidebar);
+  background:var(--lapis3);
+  z-index:100;
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--gold2) transparent;
+}
+
+/* Motif arabesque en fond sidebar */
+.snav::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(200,155,60,.03) 0px,rgba(200,155,60,.03) 1px,transparent 1px,transparent 16px),
+    repeating-linear-gradient(-45deg,rgba(200,155,60,.03) 0px,rgba(200,155,60,.03) 1px,transparent 1px,transparent 16px);
+  pointer-events:none;
+}
+
+.snav-brand{
+  padding:2rem 1.8rem 1.8rem;
+  border-bottom:1px solid rgba(200,155,60,.2);
+  position:relative;z-index:1;
+}
+
+.snav-ornament{
+  display:flex;gap:.4rem;align-items:center;margin-bottom:1rem;
+}
+.snav-ornament-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(200,155,60,.4),transparent);}
+
+.snav-arabic{
+  font-family:'Amiri',serif;
+  font-size:1.25rem;
+  color:var(--gold3);
+  text-align:center;
+  direction:rtl;
+  line-height:1.5;
+  margin-bottom:.5rem;
+}
+
+.snav-title{
+  font-family:'Cinzel Decorative',serif;
+  font-size:1rem;font-weight:700;
+  color:#fff;letter-spacing:.06em;text-transform:uppercase;
+  line-height:1.2;text-align:center;
+}
+
+.snav-sub{
+  font-family:'Cinzel',serif;
+  font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);text-align:center;margin-top:.4rem;
+}
+
+.snav-year{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.5rem;color:var(--gold);
+  letter-spacing:.12em;text-align:center;margin-top:.4rem;
+}
+
+.snav-lbl{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.44rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.18);
+  padding:.9rem 1.8rem .3rem;
+  position:relative;z-index:1;
+}
+
+.snav-a{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.4rem 1.8rem;
+  font-family:'Cinzel',serif;
+  font-size:.65rem;font-weight:400;letter-spacing:.06em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.38);
+  text-decoration:none;
+  border-left:2px solid transparent;
+  transition:all .22s;
+  position:relative;z-index:1;
+}
+.snav-a:hover{color:var(--gold3);border-left-color:var(--gold);padding-left:2.1rem;}
+.snav-a.on{color:#fff;border-left-color:var(--gold2);background:rgba(200,155,60,.08);}
+
+.snav-bullet{
+  width:5px;height:5px;
+  clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+  background:currentColor;opacity:.5;flex-shrink:0;
+}
+
+.snav-div{height:1px;background:linear-gradient(90deg,transparent,rgba(200,155,60,.2),transparent);margin:.6rem 1.8rem;}
+
+.snav-score{
+  margin-top:auto;padding:1.5rem 1.8rem;
+  border-top:1px solid rgba(200,155,60,.15);
+  position:relative;z-index:1;
+}
+.snav-score-title{font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:.8rem;}
+.score-bar{height:3px;background:rgba(255,255,255,.06);margin:.5rem 0;overflow:hidden;}
+.score-fill{height:100%;transition:width 1.5s cubic-bezier(.16,1,.3,1);}
+.score-label{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:.46rem;letter-spacing:.1em;color:rgba(255,255,255,.22);margin-bottom:.2rem;}
+
+/* ═══ MAIN ═══ */
+.main{margin-left:var(--sidebar);}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;
+  background:var(--lapis3);
+  color:#fff;
+  padding:5rem 6rem 5rem;
+  position:relative;overflow:hidden;
+  display:grid;grid-template-rows:1fr auto;
+}
+
+/* Étoile géométrique en fond */
+.hero-star-bg{
+  position:absolute;right:-5%;top:50%;transform:translateY(-50%);
+  width:55vw;height:55vw;max-width:700px;max-height:700px;
+  opacity:.04;pointer-events:none;
+}
+
+/* Bordure dorée animée */
+.hero::before{
+  content:'';
+  position:absolute;inset:20px;
+  border:1px solid rgba(200,155,60,.12);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';
+  position:absolute;inset:24px;
+  border:1px solid rgba(200,155,60,.06);
+  pointer-events:none;
+}
+
+.hero-kicker{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.54rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2rem;
+  opacity:0;animation:fadeUp .7s ease forwards .1s;
+  position:relative;z-index:1;
+  display:flex;align-items:center;gap:1rem;
+}
+.hero-kicker::before,.hero-kicker::after{content:'◆';font-size:.4rem;opacity:.6;}
+
+.hero-arabic-title{
+  font-family:'Amiri',serif;
+  font-size:clamp(2.5rem,5vw,5.5rem);
+  color:var(--gold3);
+  line-height:1.3;direction:rtl;text-align:left;
+  opacity:0;animation:fadeUp .9s ease forwards .2s;
+  position:relative;z-index:1;margin-bottom:.5rem;
+}
+
+.hero-h1{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(1.8rem,3.5vw,4rem);
+  font-weight:900;line-height:1;
+  letter-spacing:.04em;text-transform:uppercase;
+  opacity:0;animation:fadeUp .9s ease forwards .3s;
+  position:relative;z-index:1;
+}
+.hero-h1 .line1{display:block;color:rgba(255,255,255,.5);font-size:.45em;font-weight:400;font-family:'Cinzel',serif;letter-spacing:.2em;margin-bottom:.6rem;}
+.hero-h1 .line2{display:block;color:#fff;}
+.hero-h1 .line3{display:block;color:var(--gold);}
+
+.hero-rule{
+  display:flex;align-items:center;gap:1.5rem;margin:2rem 0;
+  opacity:0;animation:fadeUp .7s ease forwards .5s;
+  position:relative;z-index:1;
+}
+.hero-rule-line{flex:1;height:1px;background:linear-gradient(90deg,var(--gold2),var(--lapis));}
+.hero-rule-star{
+  width:20px;height:20px;background:var(--gold);
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+
+.hero-sub{
+  max-width:660px;font-size:1.06rem;font-style:italic;
+  color:rgba(255,255,255,.55);line-height:1.88;
+  opacity:0;animation:fadeUp .8s ease forwards .45s;
+  position:relative;z-index:1;
+}
+.hero-sub strong{color:#fff;font-style:normal;}
+
+.hero-chips{
+  display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem;
+  opacity:0;animation:fadeUp .7s ease forwards .65s;
+  position:relative;z-index:1;
+}
+
+.chip{font-family:'Cinzel',serif;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .9rem;border:1px solid;}
+.chip-gold {color:var(--gold);border-color:rgba(200,155,60,.5);background:rgba(200,155,60,.08);}
+.chip-lapis{color:#a8c0e0;border-color:rgba(168,192,224,.3);background:rgba(168,192,224,.05);}
+.chip-mist {color:rgba(255,255,255,.4);border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.03);}
+
+.hero-bottom{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding-top:3rem;border-top:1px solid rgba(200,155,60,.15);
+  opacity:0;animation:fadeUp .7s ease forwards .85s;
+  position:relative;z-index:1;
+}
+.hb-label{font-family:'IBM Plex Mono',monospace;font-size:.46rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:.4rem;}
+.hb-names{font-family:'Cinzel Decorative',serif;font-size:1.3rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;line-height:1.2;}
+.hb-names span{color:var(--gold);}
+
+.hero-quote{
+  text-align:right;max-width:400px;
+  font-family:'Amiri',serif;
+  font-size:1.1rem;direction:rtl;
+  color:rgba(255,255,255,.45);line-height:1.9;
+}
+.hero-quote cite{direction:ltr;display:block;font-family:'IBM Plex Mono',monospace;font-size:.46rem;letter-spacing:.15em;text-transform:uppercase;font-style:normal;color:var(--gold);margin-top:.5rem;text-align:right;}
+
+/* ═══ SECTIONS ═══ */
+.sec{padding:5.5rem 6rem;border-bottom:1px solid var(--rule);}
+.sec.alt{background:var(--parch2);}
+.sec.dark{background:var(--lapis2);color:#fff;}
+.sec.lapis{background:var(--lapis3);color:#fff;}
+.sec.parch-dark{background:#1a1408;color:#fff;}
+
+.sec-eyebrow{display:flex;align-items:center;gap:1.5rem;margin-bottom:3rem;}
+
+.sec-num{
+  font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold2);background:var(--gold-pale);
+  padding:.3rem .85rem;border:1px solid rgba(200,155,60,.3);
+}
+.dark .sec-num,.lapis .sec-num,.parch-dark .sec-num{background:rgba(200,155,60,.15);color:var(--gold3);border-color:rgba(200,155,60,.2);}
+
+.sec-h2{font-family:'Cinzel Decorative',serif;font-size:1.9rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.1;}
+.sec-h2 em{color:var(--gold2);font-style:normal;}
+.dark .sec-h2,.lapis .sec-h2,.parch-dark .sec-h2{color:#fff;}
+.dark .sec-h2 em,.lapis .sec-h2 em,.parch-dark .sec-h2 em{color:var(--gold);}
+
+.sec-arabichead{
+  font-family:'Amiri',serif;font-size:1.3rem;color:var(--gold2);
+  direction:rtl;margin-left:auto;text-align:right;
+  font-style:italic;
+}
+.dark .sec-arabichead,.lapis .sec-arabichead,.parch-dark .sec-arabichead{color:var(--gold3);}
+
+/* ═══ TIMELINE ═══ */
+.timeline-container{position:relative;padding-left:3rem;margin-top:2rem;}
+.timeline-container::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),var(--lapis),var(--mist));}
+.tl-item{position:relative;margin-bottom:2.5rem;opacity:0;transform:translateX(-18px);transition:opacity .6s ease,transform .6s ease;}
+.tl-item.tl-visible{opacity:1;transform:none;}
+.tl-dot{position:absolute;left:-2.65rem;top:.4rem;width:14px;height:14px;background:var(--gold);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);transition:transform .3s;}
+.tl-item:hover .tl-dot{transform:scale(1.5)rotate(45deg);}
+.tl-dot.lapis{background:var(--lapis);border:2px solid var(--gold);}
+.tl-dot.mist{background:var(--mist);}
+.tl-year{font-family:'IBM Plex Mono',monospace;font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin-bottom:.2rem;}
+.tl-title{font-family:'Cinzel',serif;font-size:1rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.35rem;}
+.tl-body{font-size:.9rem;color:var(--mist);line-height:1.75;}
+.tl-body strong{color:var(--ink);font-weight:600;}
+
+/* ═══ ACCORDION ═══ */
+.accordion{margin-top:1.5rem;}
+.acc-item{border-bottom:1px solid var(--rule);overflow:hidden;}
+.dark .acc-item,.lapis .acc-item,.parch-dark .acc-item{border-color:rgba(200,155,60,.15);}
+.acc-head{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 0;cursor:pointer;transition:color .2s;user-select:none;}
+.acc-head:hover .acc-title{color:var(--gold2);}
+.dark .acc-head:hover .acc-title,.lapis .acc-head:hover .acc-title,.parch-dark .acc-head:hover .acc-title{color:var(--gold3);}
+.acc-title-wrap{display:flex;align-items:center;gap:1rem;}
+.acc-num{font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:.12em;color:var(--gold2);min-width:2.5rem;}
+.dark .acc-num,.lapis .acc-num,.parch-dark .acc-num{color:var(--gold3);}
+.acc-arabic{font-family:'Amiri',serif;font-size:.9rem;color:var(--gold2);direction:rtl;font-style:italic;}
+.dark .acc-arabic,.lapis .acc-arabic,.parch-dark .acc-arabic{color:rgba(200,155,60,.7);}
+.acc-title{font-family:'Cinzel',serif;font-size:.88rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;transition:color .2s;}
+.dark .acc-title,.lapis .acc-title,.parch-dark .acc-title{color:#fff;}
+.acc-icon{width:26px;height:26px;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold2);clip-path:none;}
+.dark .acc-icon,.lapis .acc-icon,.parch-dark .acc-icon{border-color:rgba(200,155,60,.2);color:var(--gold);}
+.acc-item.open .acc-icon{transform:rotate(45deg);background:var(--gold2);color:#fff;border-color:var(--gold2);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1);}
+.acc-item.open .acc-body{max-height:1200px;}
+.acc-inner{padding:0 0 2rem;font-size:.92rem;color:#3a3010;line-height:1.88;}
+.dark .acc-inner,.lapis .acc-inner,.parch-dark .acc-inner{color:rgba(255,255,255,.6);}
+.acc-inner p{margin-bottom:.85rem;}.acc-inner p:last-child{margin-bottom:0;}
+.acc-inner strong{color:var(--ink);font-weight:600;}
+.dark .acc-inner strong,.lapis .acc-inner strong,.parch-dark .acc-inner strong{color:#fff;}
+.acc-inner em{font-style:italic;color:var(--gold2);}
+.dark .acc-inner em,.lapis .acc-inner em,.parch-dark .acc-inner em{color:var(--gold3);}
+.acc-verse{
+  margin:1rem 0;padding:1rem 1.5rem;
+  border-right:3px solid var(--gold2);
+  background:rgba(200,155,60,.06);
+  font-family:'Amiri',serif;font-size:1.1rem;
+  direction:rtl;text-align:right;line-height:2;
+  color:var(--gold2);
+}
+.dark .acc-verse,.lapis .acc-verse,.parch-dark .acc-verse{color:var(--gold3);background:rgba(200,155,60,.08);}
+
+/* ═══ CONCEPT CARDS ═══ */
+.concept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:1rem;}
+.concept-card{background:var(--parch);padding:2.2rem;position:relative;overflow:hidden;cursor:pointer;transition:background .3s;}
+.alt .concept-card{background:var(--parch2);}
+.concept-card::after{
+  content:attr(data-num);position:absolute;right:.8rem;bottom:-1rem;
+  font-family:'Cinzel Decorative',serif;font-size:7rem;font-weight:900;
+  color:rgba(200,155,60,.05);line-height:1;pointer-events:none;
+}
+.concept-card:hover{background:var(--gold-pale);}
+
+.cc-tag{font-family:'IBM Plex Mono',monospace;font-size:.47rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);display:block;margin-bottom:.4rem;}
+.cc-arabic{font-family:'Amiri',serif;font-size:1.35rem;direction:rtl;color:var(--gold2);font-style:italic;margin-bottom:.3rem;display:block;}
+.cc-title{font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;margin-bottom:.6rem;}
+.cc-short{font-size:.9rem;color:var(--mist);line-height:1.72;}
+.cc-expand{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1),opacity .4s ease,padding .4s ease;opacity:0;}
+.cc-expand.open { max-height: 2000px; opacity: 1; padding-top: 1rem; }
+.cc-expand-body{font-size:.88rem;color:var(--ink);line-height:1.82;border-top:1px solid var(--rule);padding-top:1rem;}
+.cc-expand-body p{margin-bottom:.7rem;}
+.cc-expand-body strong{color:var(--gold2);font-weight:600;}
+.cc-hadith{margin-top:.8rem;padding:.9rem 1.2rem;background:rgba(200,155,60,.1);border-right:3px solid var(--gold2);font-family:'Amiri',serif;direction:rtl;text-align:right;font-size:1rem;color:var(--ink2);line-height:1.9;}
+.cc-hadith::before{content:'النص ← ';direction:ltr;font-family:'IBM Plex Mono',monospace;font-size:.44rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);display:block;text-align:left;margin-bottom:.2rem;}
+.cc-toggle{display:flex;align-items:center;gap:.5rem;margin-top:1rem;font-family:'Cinzel',serif;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);cursor:pointer;}
+.cc-arrow{width:16px;height:16px;border:1px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-size:.7rem;transition:transform .3s;}
+.open-arrow .cc-arrow{transform:rotate(180deg);}
+
+/* ═══ TABLEAU DOCTRINAL ═══ */
+.doctrine-table{width:100%;border-collapse:collapse;margin-top:1.5rem;font-size:.88rem;}
+.doctrine-table th{
+  font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.9rem 1.2rem;text-align:left;
+  border-bottom:2px solid;
+}
+.doctrine-table th.hd-ahl{color:#fff;background:var(--lapis);border-color:var(--gold);}
+.doctrine-table th.hd-mut{color:#fff;background:var(--ruby);border-color:rgba(139,26,46,.5);}
+.doctrine-table th.hd-kha{color:#fff;background:#2a2a2a;border-color:rgba(100,100,100,.5);}
+.doctrine-table th.hd-q  {color:var(--ink2);background:var(--gold-pale);border-color:var(--gold2);}
+.doctrine-table td{padding:.8rem 1.2rem;border-bottom:1px solid var(--rule);line-height:1.6;vertical-align:top;}
+.doctrine-table tr:hover td{background:rgba(200,155,60,.06);}
+.dt-ahl{color:#0a2060;font-weight:600;}
+.dt-mut{color:#6a0018;font-style:italic;}
+.dt-kha{color:#222;}
+.dt-q{font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--gold2);}
+
+/* ═══ PULL QUOTES ═══ */
+.pq{padding:3rem 4rem;margin:3rem 0;position:relative;overflow:hidden;}
+.pq.lapis{background:var(--lapis2);color:#fff;}
+.pq.gold{background:var(--gold2);color:#fff;}
+.pq.dark-pq{background:var(--lapis3);color:#fff;border:1px solid rgba(200,155,60,.2);}
+.pq::before{content:'\201C';position:absolute;top:-2.5rem;left:2rem;font-family:'Amiri',serif;font-size:15rem;line-height:1;opacity:.06;pointer-events:none;color:#fff;}
+.pq p{font-family:'Amiri',serif;font-size:1.4rem;font-style:italic;font-weight:400;line-height:1.72;position:relative;z-index:1;}
+.pq p.pq-arabic{direction:rtl;text-align:right;font-size:1.5rem;}
+.pq cite{display:block;margin-top:1rem;font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;font-style:normal;color:rgba(255,255,255,.35);}
+
+/* ═══ GLOSSAIRE ═══ */
+.glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);}
+.gi{background:var(--parch);padding:2rem 2.5rem;position:relative;overflow:hidden;transition:background .3s;}
+.alt .gi{background:var(--parch2);}
+.gi:hover{background:var(--gold-pale);}
+.gi::after{content:attr(data-g);position:absolute;right:1rem;bottom:-1rem;font-family:'Amiri',serif;font-size:8rem;font-weight:700;color:rgba(200,155,60,.05);line-height:1;pointer-events:none;direction:rtl;}
+.gi-src{font-family:'IBM Plex Mono',monospace;font-size:.46rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);display:block;margin-bottom:.3rem;}
+.gi-arabic{font-family:'Amiri',serif;font-size:2rem;direction:rtl;color:var(--gold2);display:block;margin-bottom:.2rem;line-height:1.3;}
+.gi-term{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem;}
+.gi-def{font-size:.9rem;color:#3a3010;line-height:1.78;margin-bottom:.6rem;}
+.gi-enjeu{padding:.6rem 1rem;background:rgba(200,155,60,.1);border-right:3px solid var(--gold2);font-style:italic;font-size:.82rem;color:var(--ink2);line-height:1.6;}
+.gi-enjeu::before{content:'Enjeu théologique → ';font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:.44rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);display:block;margin-bottom:.2rem;}
+
+/* ═══ ARTICLES DE FOI ═══ */
+.creed-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-top:2rem;}
+.creed-item{
+  padding:1.5rem 1.8rem;
+  border:1px solid rgba(200,155,60,.15);
+  margin:-1px 0 0 -1px;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.creed-item:hover{background:rgba(200,155,60,.05);}
+.creed-item::before{
+  content:attr(data-n);
+  position:absolute;top:.8rem;right:.8rem;
+  font-family:'Cinzel Decorative',serif;font-size:2.5rem;
+  color:rgba(200,155,60,.08);font-weight:900;
+  line-height:1;
+}
+.creed-arabic{font-family:'Amiri',serif;font-size:1.2rem;direction:rtl;color:var(--gold3);display:block;margin-bottom:.5rem;line-height:1.6;}
+.creed-fr{font-family:'Crimson Text',serif;font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.65;}
+.creed-fr strong{color:#fff;}
+
+/* ═══ QUIZ ═══ */
+.quiz-wrap{background:var(--lapis3);color:#fff;padding:4rem 5rem;margin-top:2rem;position:relative;overflow:hidden;}
+.quiz-wrap::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold2),var(--gold3),var(--ruby),var(--gold3),var(--gold2));
+}
+/* Motif géométrique en fond quiz */
+.quiz-wrap::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(200,155,60,.025) 0px,rgba(200,155,60,.025) 1px,transparent 1px,transparent 20px),
+    repeating-linear-gradient(-45deg,rgba(200,155,60,.025) 0px,rgba(200,155,60,.025) 1px,transparent 1px,transparent 20px);
+  pointer-events:none;
+}
+.quiz-title{font-family:'Cinzel Decorative',serif;font-size:1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold3);margin-bottom:.4rem;position:relative;z-index:1;}
+.quiz-meta{font-family:'IBM Plex Mono',monospace;font-size:.46rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:2rem;position:relative;z-index:1;}
+.quiz-progress-bar{height:2px;background:rgba(255,255,255,.08);margin-bottom:2.5rem;overflow:hidden;position:relative;z-index:1;}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold3));transition:width .5s ease;}
+.quiz-question{font-family:'Crimson Text',serif;font-size:1.22rem;font-style:italic;color:#fff;line-height:1.65;margin-bottom:2rem;position:relative;z-index:1;}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;position:relative;z-index:1;}
+.qopt{
+  padding:1.1rem 1.4rem;border:1px solid rgba(200,155,60,.2);
+  background:rgba(200,155,60,.04);cursor:pointer;
+  font-family:'Cinzel',serif;font-size:.72rem;font-weight:500;letter-spacing:.05em;
+  color:rgba(255,255,255,.65);text-transform:uppercase;
+  transition:all .2s;text-align:left;position:relative;overflow:hidden;
+}
+.qopt::before{content:'';position:absolute;inset:0;background:var(--gold2);transform:scaleX(0);transform-origin:left;transition:transform .3s ease;z-index:0;}
+.qopt:hover{color:#fff;border-color:var(--gold);}
+.qopt:hover::before{transform:scaleX(1);}
+.qopt span{position:relative;z-index:1;}
+.qopt.correct{background:rgba(10,32,96,.5);border-color:#5a80c0;color:#a0c0e8;}
+.qopt.wrong  {background:rgba(139,26,46,.3);border-color:var(--ruby);color:#f0a0b0;}
+.qopt.reveal {background:rgba(10,32,96,.2);border-color:#5a80c0;color:#a0c0e8;}
+.quiz-feedback{margin-top:1.2rem;padding:1.1rem 1.4rem;background:rgba(255,255,255,.03);border-right:3px solid var(--gold);font-size:.92rem;color:rgba(255,255,255,.65);line-height:1.72;display:none;position:relative;z-index:1;}
+.quiz-feedback.show{display:block;}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.8rem;position:relative;z-index:1;}
+.quiz-btn{font-family:'Cinzel',serif;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.7rem 2rem;border:none;background:var(--gold2);color:#fff;cursor:pointer;transition:background .2s;}
+.quiz-btn:hover{background:var(--gold);}
+.quiz-btn:disabled{opacity:.3;cursor:not-allowed;}
+.quiz-counter{font-family:'IBM Plex Mono',monospace;font-size:.56rem;letter-spacing:.15em;color:rgba(255,255,255,.3);}
+.quiz-status{font-family:'IBM Plex Mono',monospace;font-size:.56rem;letter-spacing:.12em;color:rgba(255,255,255,.35);}
+
+/* ═══ RÉFLEXION ═══ */
+.qstack{display:flex;flex-direction:column;gap:1px;background:rgba(200,155,60,.1);border:1px solid rgba(200,155,60,.15);margin-top:1.5rem;}
+.qi{background:rgba(15,30,74,.97);padding:2rem 2.5rem;display:grid;grid-template-columns:60px 1fr;gap:1.5rem;align-items:start;transition:background .3s;border-left:3px solid transparent;}
+.qi:hover{background:rgba(200,155,60,.06);border-left-color:var(--gold);}
+.qi-n{font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold3);padding-top:.2rem;}
+.qi-t{font-family:'Crimson Text',serif;font-size:1.06rem;font-style:italic;color:#fff;line-height:1.72;margin-bottom:.5rem;}
+.qi-hint{font-family:'IBM Plex Mono',monospace;font-size:.55rem;color:rgba(255,255,255,.28);line-height:1.65;}
+.qi-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem;}
+.qi-tag{font-family:'Cinzel',serif;font-size:.44rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(200,155,60,.3);color:var(--gold);padding:.18rem .55rem;}
+
+/* ═══ MODAL ═══ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.show{opacity:1;pointer-events:all;}
+.modal{background:var(--lapis3);color:#fff;padding:4rem;max-width:540px;width:90%;position:relative;border:1px solid rgba(200,155,60,.2);}
+.modal::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold2),var(--gold3),var(--gold2));}
+.modal-title{font-family:'Cinzel Decorative',serif;font-size:2rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem;}
+.modal-score{font-family:'Cinzel Decorative',serif;font-size:5rem;font-weight:900;color:var(--gold3);line-height:1;margin:1.5rem 0;}
+.modal-msg{font-style:italic;color:rgba(255,255,255,.6);line-height:1.72;margin-bottom:2rem;}
+.modal-close{font-family:'Cinzel',serif;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.7rem 2rem;border:none;background:var(--gold2);color:#fff;cursor:pointer;}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes rotStar{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  :root{--sidebar:0px}.snav{display:none}.main{margin-left:0}
+  .hero{padding:3rem 2rem 3rem}.sec{padding:3.5rem 2rem}
+  .concept-grid,.glos-grid,.creed-grid{grid-template-columns:1fr}
+  .quiz-options{grid-template-columns:1fr}.pq{padding:2rem}
+  .doctrine-table{font-size:.75rem}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="prog"></div>
+
+<!-- ═══ SVG Étoile géométrique islamique (defs) ═══ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="star8" viewBox="0 0 100 100">
+      <polygon points="50,5 61,35 93,35 68,57 79,88 50,68 21,88 32,57 7,35 39,35" fill="currentColor"/>
+      <polygon points="50,5 61,35 93,35 68,57 79,88 50,68 21,88 32,57 7,35 39,35" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(22.5,50,50)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<nav class="snav">
+  <div class="snav-brand">
+    <div class="snav-ornament">
+      <div class="snav-ornament-line"></div>
+      <svg width="14" height="14" viewBox="0 0 100 100"><use href="#star8" color="#c89b3c"/></svg>
+      <div class="snav-ornament-line"></div>
+    </div>
+    <div class="snav-arabic">الفقه الأكبر</div>
+    <div class="snav-title">Al-Fiqh Al-Akbar</div>
+    <div class="snav-sub">Imam Abou Hanifah</div>
+    <div class="snav-year">80 – 150 H · 700 – 767 G</div>
+    <div class="snav-ornament" style="margin-top:1rem">
+      <div class="snav-ornament-line"></div>
+      <svg width="10" height="10" viewBox="0 0 100 100"><use href="#star8" color="rgba(200,155,60,0.4)"/></svg>
+      <div class="snav-ornament-line"></div>
+    </div>
+  </div>
+  <div class="snav-lbl">Navigation</div>
+  <a href="#contexte" class="snav-a"><span class="snav-bullet"></span>Contexte &amp; Auteur</a>
+  <a href="#these" class="snav-a"><span class="snav-bullet"></span>Al-Fiqh — qu'est-ce ?</a>
+  <a href="#structure" class="snav-a"><span class="snav-bullet"></span>Structure du traité</a>
+  <a href="#concepts" class="snav-a"><span class="snav-bullet"></span>Concepts clés</a>
+  <a href="#creed" class="snav-a"><span class="snav-bullet"></span>Articles de foi</a>
+  <a href="#doctrines" class="snav-a"><span class="snav-bullet"></span>Tableau doctrinal</a>
+  <a href="#glossaire" class="snav-a"><span class="snav-bullet"></span>Glossaire arabe</a>
+  <a href="#schema" class="snav-a"><span class="snav-bullet"></span>Schéma conceptuel</a>
+  <a href="#quiz" class="snav-a"><span class="snav-bullet"></span>Quiz interactif</a>
+  <a href="#reflexion" class="snav-a"><span class="snav-bullet"></span>Questions de réflexion</a>
+  <div class="snav-div"></div>
+  <div class="snav-lbl">Progression</div>
+  <div class="snav-score">
+    <div class="snav-score-title">Quiz — score actuel</div>
+    <div class="score-label"><span>Score</span><span id="sidebarScore">0/6</span></div>
+    <div class="score-bar"><div class="score-fill" id="sidebarFill" style="background:var(--gold);width:0%"></div></div>
+    <div class="score-label"><span>Concepts explorés</span><span id="conceptCount">0/7</span></div>
+    <div class="score-bar"><div class="score-fill" id="conceptFill" style="background:var(--lapis);width:0%"></div></div>
+  </div>
+</nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<div class="main">
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="top">
+  <!-- Étoile géométrique de fond -->
+  <svg class="hero-star-bg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+    <g fill="white" transform="translate(250,250)">
+      <!-- 8-pointed star pattern -->
+      <polygon points="0,-220 52,-150 150,-150 82,-80 110,-10 40,40 0,130 -40,40 -110,-10 -82,-80 -150,-150 -52,-150"/>
+      <polygon points="0,-220 52,-150 150,-150 82,-80 110,-10 40,40 0,130 -40,40 -110,-10 -82,-80 -150,-150 -52,-150" transform="rotate(22.5)" fill="none" stroke="white" stroke-width="1"/>
+      <polygon points="0,-160 38,-110 110,-110 60,-58 80,-8 30,30 0,95 -30,30 -80,-8 -60,-58 -110,-110 -38,-110" fill="none" stroke="white" stroke-width=".8"/>
+    </g>
+  </svg>
+
+  <div>
+    <div class="hero-kicker">Fiche pédagogique &nbsp;·&nbsp; Théologie islamique &nbsp;·&nbsp; Série « Grandes œuvres »</div>
+
+    <div class="hero-arabic-title">الفقه الأكبر</div>
+
+    <h1 class="hero-h1">
+      <span class="line1">Imam Abou Hanifah · 150 H / 767 G</span>
+      <span class="line2">Al-Fiqh</span>
+      <span class="line3">Al-Akbar</span>
+    </h1>
+
+    <div class="hero-rule">
+      <div class="hero-rule-line"></div>
+      <div class="hero-rule-star"></div>
+      <div class="hero-rule-line"></div>
+      <div class="hero-rule-star"></div>
+      <div class="hero-rule-line"></div>
+    </div>
+
+    <p class="hero-sub">
+      <strong>Le plus grand des savoirs</strong> — c'est ainsi qu'Abou Hanifah nomme la science de la <em>croyance</em> ('Aqidah), qu'il juge supérieure au fiqh rituel et juridique. Ce traité de théologie dogmatique ‟en 31 articles" est le premier texte de kalam sunnite systématisé : il fixe les positions de l'Islam orthodoxe sur la nature divine, la prédestination, la prophétologie et l'eschatologie, en réfutant simultanément les Mu'tazilah, les Khawârij et les Murji'ah.
+    </p>
+
+    <div class="hero-chips">
+      <span class="chip chip-gold">Théologie 'Aqidah</span>
+      <span class="chip chip-lapis">Tawhid — Unicité divine</span>
+      <span class="chip chip-mist">Sifât — Attributs divins</span>
+      <span class="chip chip-gold">Qadar — Prédestination</span>
+      <span class="chip chip-lapis">Kalam — Parole divine</span>
+      <span class="chip chip-mist">Hanafisme</span>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div>
+      <div class="hb-label">Auteur</div>
+      <div class="hb-names">Al-Imam <span>Abou Hanifah</span></div>
+      <div style="font-family:'Amiri',serif;font-size:.85rem;direction:rtl;color:rgba(255,255,255,.3);margin-top:.3rem;">النعمان بن ثابت الكوفي رضي الله عنه</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:.46rem;letter-spacing:.1em;color:rgba(255,255,255,.2);margin-top:.3rem;">Koufah 80H — Bagdad 150H · Manuscrit n° 234/80, Bibliothèque du roi ʿAbd al-ʿAziz, Médine</div>
+    </div>
+    <div class="hero-quote">
+      أَصْلُ التَّوْحِيدِ وَمَا يَصِحُّ الاعْتِقَادُ عَلَيْهِ يَجِبُ أَنْ يَقُولَ
+      <cite>— Al-Fiqh Al-Akbar, ouverture</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTEXTE ─── -->
+<section class="sec" id="contexte">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 01</span>
+    <h2 class="sec-h2">Contexte <em>&amp;</em> Auteur</h2>
+    <span class="sec-arabichead">المؤلف والسياق</span>
+  </div>
+  <div style="max-width:820px">
+    <p style="margin-bottom:1.5rem">L'Imam Abou Hanifah — de son nom complet An-Nu'mân ibn Thâbit ibn Zoutâ al-Koufiy — est né à Koufah (actuel Irak) en l'an 80 de l'Hégire (700 de l'ère chrétienne). Koufah était à cette époque la capitale intellectuelle du monde islamique, foyer d'un nombre considérable de <em>Sahâba</em> (Compagnons du Prophète) et de leurs successeurs. C'est dans cet environnement savant exceptionnel qu'il reçoit sa formation.</p>
+    <p style="margin-bottom:2.5rem">Fondateur du rite hanafite — le plus suivi numériquement dans le monde musulman aujourd'hui — Abou Hanifah est surtout connu pour son <em>fiqh</em> (droit islamique). Mais le <strong>Al-Fiqh Al-Akbar</strong> révèle une autre dimension : sa maîtrise de la théologie dogmatique (<em>kalam</em>) et sa volonté de codifier la croyance orthodoxe contre les déviations de son époque.</p>
+
+    <div class="timeline-container">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">80 H / 700 G — Koufah (Irak)</div>
+        <div class="tl-title">Naissance à Koufah</div>
+        <div class="tl-body">Koufah, fondée sous le calife 'Omar ibn al-Khattâb, est un carrefour intellectuel unique où cohabitent des Compagnons du Prophète, des juristes, des théologiens et des grammairiens. <strong>Abou Hanifah baigne dès son enfance dans cet environnement érudit sans équivalent.</strong> Ses ancêtres seraient d'origine persane — la nisba « al-Koufiy » indique cependant son appartenance culturelle à la ville.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot lapis"></div>
+        <div class="tl-year">Circa 90–120 H</div>
+        <div class="tl-title">Formation auprès des grands maîtres</div>
+        <div class="tl-body">Il étudie auprès d'une centaine de Tâbi'în (successeurs des Compagnons), notamment <strong>Hammâd ibn Abî Sulaymân</strong>, son maître principal qu'il suit pendant 18 ans. Il rencontre des Compagnons encore vivants, dont Anas ibn Mâlik. Sa formation est encyclopédique : <em>hadith</em>, <em>fiqh</em>, théologie et kalam.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">Circa 100–135 H</div>
+        <div class="tl-title">Débats théologiques et rédaction</div>
+        <div class="tl-body">Période de grande agitation doctrinale : les Mu'tazilah nient les Attributs divins, les Khawârij excommunient les grands pécheurs, les Murji'ah prétendent que les actes n'affectent pas la foi. <strong>Abou Hanifah rédige le Al-Fiqh Al-Akbar pour fixer les positions de l'Ahl as-Sunna</strong> face à ces courants. Le traité est transmis par son fils Hammâd.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot lapis"></div>
+        <div class="tl-year">150 H / 767 G — Bagdad</div>
+        <div class="tl-title">Mort à Bagdad après emprisonnement</div>
+        <div class="tl-body">Refusant d'occuper la fonction de juge (<em>qâdi</em>) sous le calife abbasside al-Mansour, il est emprisonné et meurt en captivité à 70 ans. <strong>Sa mort est perçue comme un martyre de la liberté intellectuelle</strong>. Bagdad — ville encore en construction — accueille ses funérailles auxquelles assistent des dizaines de milliers de personnes selon les chroniques.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot mist"></div>
+        <div class="tl-year">IXe–XVe siècles</div>
+        <div class="tl-title">Transmission et commentaires</div>
+        <div class="tl-body">Le traité circule via une chaîne de transmission (sanad) de Hammâd ibn Abî Hanifah jusqu'aux grandes bibliothèques ottomanes. Il sera commenté notamment par l'Imam <strong>Mullâ 'Aliy Al-Qârî</strong> et Cheikh <strong>Jamil Halim Al-Houseiniy</strong>. Le manuscrit de référence (n° 234/80) est conservé à la Bibliothèque du roi 'Abd al-'Aziz à Médine.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── THÈSE ─── -->
+<section class="sec alt" id="these">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 02</span>
+    <h2 class="sec-h2">Al-Fiqh Al-Akbar — <em>qu'est-ce que cela signifie ?</em></h2>
+    <span class="sec-arabichead">معنى الفقه الأكبر</span>
+  </div>
+  <div style="max-width:820px;margin-bottom:2.5rem">
+    <p style="margin-bottom:1.5rem">Le titre lui-même est une thèse : en appelant la théologie dogmatique <strong>« le plus grand fiqh »</strong> (Al-Fiqh Al-Akbar), Abou Hanifah établit une hiérarchie des savoirs islamiques. Le <em>fiqh</em> ordinaire — la jurisprudence rituelle — est le « petit fiqh ». La connaissance de Dieu, de Ses attributs, de la foi et de la prédestination est le « grand fiqh ». Connaître Dieu prime sur connaître le détail de la prière ou du jeûne.</p>
+    <p style="margin-bottom:1.5rem">La question centrale du traité est donc : <em>ما هو أصل التوحيد ؟</em> — <strong>Quelle est la base de la croyance en l'Unicité divine ?</strong> Et par extension : quels sont les sujets sur lesquels un croyant ne peut rester ignorant, et sur lesquels l'erreur conduit hors de l'orthodoxie ?</p>
+    <p>Le traité n'est pas spéculatif — c'est un <strong>manuel normatif</strong>. Il ne cherche pas à prouver l'existence de Dieu par la raison (comme le feront les théologiens mu'tazilites ou ash'arites plus tard) mais à établir <em>ce qu'il faut croire</em> sur Dieu, les Prophètes, le Coran, la prédestination et les fins dernières.</p>
+  </div>
+
+  <div class="pq dark-pq">
+    <p class="pq-arabic">أَصْلُ التَّوْحِيدِ وَمَا يَصِحُّ الاعْتِقَادُ عَلَيْهِ يَجِبُ أَنْ يَقُولَ: آمَنْتُ بِاللهِ وَمَلائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالبَعْثِ بَعْدَ المَوْتِ وَالقَدَرِ خَيْرِهِ وَشَرِّهِ مِنَ اللهِ تَعَالَى</p>
+    <p style="font-size:1.05rem;margin-top:1rem;font-style:normal">"La base de la croyance en l'Unicité divine, et ce par quoi la croyance est juste, c'est de dire : Je crois en Allâh, à Ses anges, à Ses livres, à Ses messagers, à la résurrection après la mort, et à la destinée, ce qui en est bien et ce qui en est mal, de la part de Allâh ta'âlâ."</p>
+    <cite>— Al-Fiqh Al-Akbar, Article 1</cite>
+  </div>
+
+  <div style="max-width:820px;margin-top:2.5rem">
+    <p style="margin-bottom:1rem;font-family:'Cinzel',serif;font-size:.9rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);">Les trois intentions du traité :</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)">
+      <div style="background:var(--parch);padding:1.8rem;border-left:3px solid var(--lapis)">
+        <div style="font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lapis);margin-bottom:.5rem">Intention 1</div>
+        <div style="font-family:'Cinzel',serif;font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem">Fixer l'orthodoxie</div>
+        <div style="font-size:.88rem;color:var(--mist);line-height:1.6">Établir les positions de l'<em>Ahl as-Sunna wa l-Jamâ'a</em> sur les questions disputées de son temps : attributs divins, prédestination, statut du grand pécheur.</div>
+      </div>
+      <div style="background:var(--parch);padding:1.8rem;border-left:3px solid var(--gold2)">
+        <div style="font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:.5rem">Intention 2</div>
+        <div style="font-family:'Cinzel',serif;font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem">Réfuter les déviations</div>
+        <div style="font-size:.88rem;color:var(--mist);line-height:1.6">Contredire nommément les Mu'tazilah (nient les Attributs), les Khawârij (excommunient), les Murji'ah (banalisent les péchés) et les Jabriyyah (nient le libre arbitre).</div>
+      </div>
+      <div style="background:var(--parch);padding:1.8rem;border-left:3px solid var(--ruby)">
+        <div style="font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ruby);margin-bottom:.5rem">Intention 3</div>
+        <div style="font-family:'Cinzel',serif;font-size:.95rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem">Éduquer les croyants</div>
+        <div style="font-size:.88rem;color:var(--mist);line-height:1.6">Donner à chaque musulman un socle crédentiel minimal mais solide — un catéchisme d'une précision remarquable en seulement 88 articles numérotés.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STRUCTURE ─── -->
+<section class="sec dark" id="structure">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 03</span>
+    <h2 class="sec-h2">Structure <em>du Traité</em></h2>
+    <span class="sec-arabichead">هيكل الكتاب</span>
+  </div>
+  <p style="color:rgba(255,255,255,.5);max-width:640px;margin-bottom:2rem;font-size:.9rem;line-height:1.8">Le traité, en 88 articles groupés en 31 chapitres, progresse du plus fondamental (Tawhid, Attributs) au plus contextuel (Coran, conduite du croyant, eschatologie).</p>
+  <div class="accordion">
+
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-title-wrap">
+          <span class="acc-num">I–II</span>
+          <span class="acc-arabic">أبواب التوحيد والوحدانية</span>
+          <span class="acc-title">Les sujets de la croyance · L'Unicité</span>
+        </div><div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p>Le traité s'ouvre sur les six piliers de la foi islamique (Allâh, anges, livres, envoyés, résurrection, prédestination) puis énonce immédiatement la distinction capitale sur l'Unicité divine : Allâh est Un non pas <em>au sens du nombre</em> (comme s'Il était le premier d'une série) mais <strong>au sens où Il n'a nul partenaire</strong> — nuance philosophiquement décisive qui évite toute arithmétisation de la transcendance.</p>
+        <div class="acc-verse">﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴾</div>
+        <p>Article 3 : <em>"Il ne ressemble à aucune existence de Sa création, et rien de Sa création ne Lui ressemble."</em> — formulation qui anticipe et interdit à la fois le <em>tashbih</em> (assimilation) et le <em>ta'tîl</em> (négation des Attributs).</p>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-title-wrap">
+          <span class="acc-num">III</span>
+          <span class="acc-arabic">باب الصفات الأزلية</span>
+          <span class="acc-title">Les Attributs éternels (Sifât)</span>
+        </div><div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p>Le cœur théologique du traité : <strong>Allâh possède des Attributs réels et éternels</strong> — ni survenus (comme le diront les Mu'tazilah) ni identiques à Son Essence (comme certains soufis le penseront). Les articles 4 à 14 établissent :</p>
+        <p>• <em>Attributs de l'Essence (Dhâtiyyah)</em> : Vie (Hayât), Puissance (Qudrah), Omniscience ('Ilm), Parole (Kalâm), Ouïe (Sam'), Vue (Basar), Vouloir (Irâdah).</p>
+        <p>• <em>Attributs d'Action (Fi'liyyah)</em> : Création, Subsistance, Établissement, Invention, Production — tous éternels comme dispositions, actualisés dans le temps comme actes.</p>
+        <p>Article 13–14 : <strong>"Ses Attributs sont de toute éternité. Quiconque dit qu'ils sont créés ou survenus à Lui, ou en doute, est mécréant."</strong> — position qui condamne formellement la doctrine mu'tazilite.</p>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-title-wrap">
+          <span class="acc-num">IV</span>
+          <span class="acc-arabic">باب القرآن الكريم</span>
+          <span class="acc-title">Sa Parole — Le Coran</span>
+        </div><div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p>Articles 15 à 19. Position centrale de la controverse mu'tazilite : le Coran est-il créé ou incréé ? Abou Hanifah tranche avec une précision remarquable en distinguant plusieurs niveaux :</p>
+        <p><strong>Incréé :</strong> La Parole divine elle-même (Kalâm Allâh) en tant qu'Attribut éternel.</p>
+        <p><strong>Créée :</strong> Notre prononciation du Coran, notre écriture, notre récitation — car ces actes humains sont créés.</p>
+        <p>Art. 16 : <em>"Notre prononciation du Coran est créée, notre écriture est créée, notre récitation est créée — et le Coran n'est pas créé."</em> Cette distinction sophistiquée évite à la fois l'hérésie de la création du Coran et le naïf anthropomorphisme de croire que l'encre sur le papier est divine.</p>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-title-wrap">
+          <span class="acc-num">V–VI</span>
+          <span class="acc-arabic">باب المتشابهات</span>
+          <span class="acc-title">Transcendance &amp; les Mutashâbihât</span>
+        </div><div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p>Problème classique de la théologie islamique : le Coran mentionne que Dieu a une <em>Yad</em> (main ?), un <em>Wajh</em> (visage ?), une <em>Nafs</em> (âme ?). Comment comprendre cela sans tomber dans l'anthropomorphisme ?</p>
+        <p>Art. 23 : <em>"Il a 'Yad', 'Wajh' et 'Nafs' conformément à ce que Allâh l'a mentionné dans le Coran. Ce que Allâh a mentionné concernant Al-Wajh, Al-Yad ou An-Nafs : il s'agit d'Attributs <strong>sans comment (bilâ kayf)</strong>."</em></p>
+        <p><strong>Art. 24</strong> — position antithétique aux deux extrêmes : <em>Non !</em> On ne dit pas que la <em>Yad</em> signifie exclusivement « Sa Puissance » ou « Sa Faveur » (c'est l'erreur mu'tazilite qui nie l'Attribut). Mais on affirme que c'est un Attribut réel, sans description physique. Art. 22 confirme : <em>"Il est Existant — non pas comme les autres existants. Il n'est pas corps, substance ou caractéristique corporelle."</em></p>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-title-wrap">
+          <span class="acc-num">VII–IX</span>
+          <span class="acc-arabic">القدر والفطرة وأفعال العباد</span>
+          <span class="acc-title">Qadar · Fitrah · Libre arbitre humain</span>
+        </div><div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p>Les articles 25–36 forment le cœur de la théodicée hanafite. Art. 25–27 : <em>"Allâh créa ce qui existe du néant [...] C'est Lui Qui prédestina ce qui allait exister."</em> Mais art. 33 : <em>"Il ne força personne à la mécréance ou à la Foi. Il les créa individus, tandis que la mécréance et la Foi sont les actes des créatures."</em></p>
+        <p>La doctrine de la <strong>Kasb</strong> (acquisition) : tous les actes humains sont <em>créés par Dieu</em> mais <em>acquis</em> par l'homme — ce dernier en est moralement responsable. Art. 35 : <em>"Tous les actes des créatures sont leur acquisition réellement. Toutefois, c'est Allâh Qui en est le Créateur."</em></p>
+        <p>Art. 31–32 sur la <strong>Fitrah</strong> : Allâh créa les hommes neutres (ni croyants ni mécréants de naissance) puis les interpella. La prédisposition originelle (Fitrah) est le socle de Foi sur lequel tous naissent, selon le hadith : <em>"Chaque enfant naît selon la Fitrah, puis ses parents le font juif, chrétien ou mazdéen."</em></p>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-title-wrap">
+          <span class="acc-num">X–XII</span>
+          <span class="acc-arabic">عصمة الأنبياء والصحابة</span>
+          <span class="acc-title">Prophètes · Sahâba · Califes</span>
+        </div><div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p><strong>Art. 37 (Isma des Prophètes)</strong> : Ils sont tous préservés des petits péchés, des grands péchés, de la mécréance et des comportements indignes — bien qu'il y ait eu de leur part des <em>erreurs et des fautes</em> (interprétations erronées, non des péchés délibérés).</p>
+        <p><strong>Art. 38 (Particularité du Prophète Muhammad ﷺ)</strong> : Il n'a jamais adoré d'idole, jamais associé de partenaire à Dieu même le temps d'un clin d'œil, et n'a commis ni petits ni grands péchés — niveau de préservation supérieur aux autres Prophètes.</p>
+        <p><strong>Art. 39 (Hiérarchie des califes)</strong> : Meilleur des humains après les Prophètes : 1. Abou Bakr as-Siddiq — 2. 'Omar al-Fâruq — 3. 'Outhmân ibn 'Affân — 4. 'Aliy ibn Abî Tâlib. Ordre qui correspond à l'ordre historique du califat et que rejettent les Chiites. Art. 40 : <em>"Nous ne parlons d'aucun Compagnon si ce n'est pour dire du bien."</em></p>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-title-wrap">
+          <span class="acc-num">XIII–XVI</span>
+          <span class="acc-arabic">الإيمان والكبائر والاستحقاق</span>
+          <span class="acc-title">Foi · Grands péchés · Méritocratie</span>
+        </div><div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p><strong>Art. 41 (contre les Khawârij)</strong> : <em>"Nous n'accusons aucun musulman de mécréance à cause d'un péché, ne fût-ce un grand, à moins qu'il ne le considère licite. Il est possible d'être croyant grand pécheur sans être mécréant."</em> — position médiane qui évite l'excommunication (Khawârij) et la banalisation des péchés (Murji'ah).</p>
+        <p><strong>Art. 45–47 sur la destinée éternelle</strong> : Le grand pécheur croyant peut entrer en Enfer mais n'y demeurera pas éternellement — contrairement aux mécréants. Son sort dépend du Vouloir divin : châtiment puis paradis, ou pardon immédiat.</p>
+        <p><strong>Art. 48 (Shirk mineur)</strong> : Le Riyâ' (ostentation dans les actes) annule la récompense de ces actes. De même l'infatuation ('Ujb — être satisfait de soi en oubliant que toute bonne action vient d'Allâh).</p>
+      </div></div>
+    </div>
+
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        <div class="acc-title-wrap">
+          <span class="acc-num">XIX–XXI</span>
+          <span class="acc-arabic">رؤية الله والإيمان والإسلام</span>
+          <span class="acc-title">Vision de Dieu · Foi · Islam</span>
+        </div><div class="acc-icon">+</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p><strong>Art. 52 (Vision divine au Paradis)</strong> : <em>"Les Croyants verront Allâh avec les yeux de leurs têtes, sans comparaison [à ce qui est créé] et sans comment."</em> Cette vision réelle mais incomparable, possible au Paradis, est l'une des récompenses suprêmes — niée par les Mu'tazilah.</p>
+        <p><strong>Art. 53–55 (Al-Imân)</strong> : La foi est la <em>confirmation orale</em> (iqrâr) et la <em>conviction du cœur</em> (tasdîq). Elle ni n'augmente ni ne diminue quant à ses sujets (les articles de foi ne varient pas) — mais elle augmente ou diminue quant à l'<em>intensité de la certitude</em>. Position médiane entre les Murji'ah (foi immuable et suffisante) et certains Hanbalites (qui augmentent/diminuent avec les actes).</p>
+        <p><strong>Art. 57</strong> : Islam et Imân sont distincts linguistiquement mais indissociables en pratique : <em>"Il ne peut y avoir de Foi sans Islam, et il n'existe pas d'Islam sans Foi. Ils sont tels que l'externe et l'interne."</em></p>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── CONCEPTS CLÉS ─── -->
+<section class="sec alt" id="concepts">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 04</span>
+    <h2 class="sec-h2">Concepts <em>Clés</em></h2>
+    <span class="sec-arabichead">المفاهيم الرئيسية</span>
+  </div>
+  <p style="max-width:680px;margin-bottom:2rem;color:var(--mist);font-size:.9rem;line-height:1.8">Cliquez sur chaque carte pour l'analyse complète et les enjeux contemporains.</p>
+  <div class="concept-grid">
+
+    <div class="concept-card" data-num="01" onclick="toggleCard(this)">
+      <span class="cc-tag">Concept central · 01</span>
+      <span class="cc-arabic">التوحيد</span>
+      <div class="cc-title">At-Tawhid</div>
+      <div class="cc-short">L'Unicité divine — non pas un chiffre mais une transcendance absolue excluant tout partenaire, rival, égal ou semblable.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p>Le Tawhid chez Abou Hanifah n'est pas simplement « monothéisme » (croire en un seul Dieu, ce que font juifs et chrétiens). C'est une affirmation beaucoup plus précise : <strong>Allâh est Un non pas au sens du nombre</strong> (comme s'Il était 1 parmi une série possible de dieux) <strong>mais au sens où Il n'a absolument nul partenaire, nul semblable, nulle limite, nulle cause</strong>.</p>
+        <p>Art. 2 : <em>"Allâh ta'âlâ est Un, non pas tel le chiffre, mais au sens qu'Il n'a nul partenaire."</em> Art. 22 : <em>"Il est Existant non pas comme les autres existants. Il n'a pas de rival, pas d'égal, et rien n'est tel que Lui."</em></p>
+        <div class="cc-hadith">وَاللهُ تَعَالَى شَيْءٌ لَا كَالأَشْيَاءِ</div>
+        <p><strong>Dimensions du Tawhid selon la tradition hanafite ultérieure</strong> : Tawhid ar-Rubûbiyyah (Unicité de la Seigneurie), Tawhid al-Ulûhiyyah (Unicité du culte), Tawhid al-Asmâ' was-Sifât (Unicité des Noms et Attributs).</p>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+    <div class="concept-card" data-num="02" onclick="toggleCard(this)">
+      <span class="cc-tag">Concept central · 02</span>
+      <span class="cc-arabic">الصفات الأزلية</span>
+      <div class="cc-title">As-Sifât Al-Azaliyyah</div>
+      <div class="cc-short">Les Attributs divins de toute éternité — réels, distincts de l'Essence mais inséparables d'elle, ni créés ni survenus.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p>La doctrine des Attributs divins est l'enjeu central des controverses mu'tazilites. Contre eux, Abou Hanifah affirme que <strong>les Attributs divins sont réels, éternels et non créés</strong>. Il en distingue deux catégories :</p>
+        <p><em>Dhâtiyyah (de l'Essence)</em> : Vie, Puissance, Omniscience, Parole, Ouïe, Vue, Vouloir. Art. 5 : ils existent de toute éternité en Allâh comme réalités distinctes de Son Essence sans en être séparées.</p>
+        <p><em>Fi'liyyah (d'Action)</em> : Création, Subsistance, Établissement, Invention. Art. 11 : <em>"Il a toujours été Créateur de par le fait qu'Il crée, et la Création est un Attribut de toute éternité."</em> — distinction subtile entre l'<em>acte</em> (temporel) et la <em>disposition à l'acte</em> (éternelle).</p>
+        <p>Art. 13–14 : <em>"Quiconque dit qu'ils sont créés ou survenus, ou en doute, est mécréant abjurant Allâh ta'âlâ."</em></p>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+    <div class="concept-card" data-num="03" onclick="toggleCard(this)">
+      <span class="cc-tag">Concept central · 03</span>
+      <span class="cc-arabic">بلا كيف</span>
+      <div class="cc-title">Bilâ Kayf</div>
+      <div class="cc-short">« Sans comment » — la formule qui permet d'affirmer les Attributs coraniques sans comparaison ni négation.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p><em>Bilâ kayf</em> est la clé de voûte de la méthode hanafite sur les <em>Mutashâbihât</em> (les textes ambigus du Coran mentionnant Yad, Wajh, Nafs…). Art. 23 : <em>"Il a 'Yad', 'Wajh' et 'Nafs' conformément à ce que Allâh l'a mentionné dans le Coran. Il s'agit d'Attributs <strong>sans comment</strong>."</em></p>
+        <p><strong>Ce que « bilâ kayf » interdit :</strong> (a) d'interpréter physiquement ces termes (Allâh n'a pas de main au sens corporel) ; (b) de les nier ou de les réduire à une métaphore (erreur mu'tazilite) ; (c) de prétendre savoir exactement ce qu'ils signifient pour Allâh.</p>
+        <p><strong>Ce que « bilâ kayf » autorise :</strong> d'affirmer que ces termes désignent de vrais Attributs divins, réels mais incomparables à quoi que ce soit de créé, et dont la nature exacte est inconnue de l'homme.</p>
+        <p>Cette voie médiane entre anthropomorphisme et négation totale est ce qui caractérise la théologie sunnite traditionnelle (Mâturîdî et Ash'arî en développeront des formulations plus systématiques).</p>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+    <div class="concept-card" data-num="04" onclick="toggleCard(this)">
+      <span class="cc-tag">Concept central · 04</span>
+      <span class="cc-arabic">القدر والكسب</span>
+      <div class="cc-title">Al-Qadar &amp; Al-Kasb</div>
+      <div class="cc-short">La prédestination divine et l'acquisition humaine — comment Dieu crée les actes et l'homme les acquiert, fondant ainsi la responsabilité morale.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p>Le problème de la compatibilité entre prédestination divine et liberté humaine est le problème le plus difficile de la théologie islamique. Art. 28 : <em>"Rien n'existe si ce n'est par Son Vouloir, Son Savoir, Sa Création, Sa Prédestination."</em> Mais art. 33 : <em>"Il ne força personne de Ses créatures à la mécréance ou à la Foi."</em></p>
+        <p>La solution hanafite est la doctrine du <strong>Kasb</strong> (acquisition) : Allâh <em>crée</em> l'acte, la créature l'<em>acquiert</em>. L'acte émane réellement de la créature (d'où la responsabilité morale) mais n'est pas produit par elle de façon indépendante (d'où la toute-puissance divine inviolée). Art. 35 : <em>"Tous les actes des créatures sont leur acquisition réellement. Toutefois, c'est Allâh Qui en est le Créateur."</em></p>
+        <p>Art. 36 précise les degrés : les actes d'obéissance sont <em>par Son Vouloir, Son Savoir, Son Agrément</em>. Les péchés sont <em>par Son Vouloir et Son Savoir</em> — mais non par Son Agrément. Dieu sait et permet le péché sans le vouloir moralement.</p>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+    <div class="concept-card" data-num="05" onclick="toggleCard(this)">
+      <span class="cc-tag">Concept central · 05</span>
+      <span class="cc-arabic">الإيمان</span>
+      <div class="cc-title">Al-Imân</div>
+      <div class="cc-short">La Foi — confirmation par la langue et conviction du cœur, ni augmentée ni diminuée par les actes dans ses sujets fondamentaux.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p>Art. 53 : <em>"Al-Imân est le fait de confirmer (iqrâr) et de croire fermement (tasdîq)."</em> La confirmation est la déclaration des deux shahâda par la langue. La croyance est la conviction inébranlable du cœur sans aucun doute.</p>
+        <p>Art. 54 (subtilité célèbre) : <em>"La Foi des habitants des cieux et de la terre ni n'augmente ni ne diminue quant aux sujets de la croyance. Elle augmente et diminue quant à l'intensité de la certitude et de la conviction."</em> Les <em>articles</em> de foi sont immuables ; l'<em>intensité</em> de leur vécu varie. Un savant croit en Dieu et un simple paysan croit en Dieu — les deux ont la même Foi dans ses sujets, mais différente dans sa profondeur.</p>
+        <p>Art. 55 : <em>"Les Croyants sont équivalents par rapport à la Croyance et au Tawhid, mais de niveaux distincts par rapport aux actions."</em> — ce qui fonde l'égalité spirituelle fondamentale tout en permettant les différences de pratique.</p>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+    <div class="concept-card" data-num="06" onclick="toggleCard(this)">
+      <span class="cc-tag">Concept central · 06</span>
+      <span class="cc-arabic">الفطرة</span>
+      <div class="cc-title">Al-Fitrah</div>
+      <div class="cc-short">La nature originelle pure — état d'Adam et de sa descendance avant d'être altérée par la mécréance ou l'éducation.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p>Art. 31 : <em>"Allâh fit exister les créatures dépourvues de mécréance ou de Foi."</em> Puis Il leur adressa Ses prescriptions. Ainsi la mécréance est un <em>ajout dégradant</em> à la nature originelle, et la foi est un <em>retour</em> à cette nature.</p>
+        <p>Art. 32 (pacte originel) : <em>"Il sortit la progéniture d'Adam de son for intérieur sous forme de fourmis. Il en fit des êtres doués de raison. Il leur ordonna la Foi et leur interdit la mécréance. Ils reconnurent Sa Seigneurie — ce fut de leur part un acte de Foi. Ainsi ils naissent imprégnés de cette nature originelle."</em></p>
+        <p><strong>La Fitrah et les parents du Prophète ﷺ</strong> (art. 82, sujet controversé) : selon le manuscrit 234/80, les parents du Prophète « à leur décès, étaient selon la Fitrah » (mâtâ 'alâ l-Fitrah) — leur croyance n'avait pas été altérée par la mécréance. Cette phrase, absente de certains manuscrits, a fait l'objet d'une vaste controverse chez les savants.</p>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+    <div class="concept-card" data-num="07" onclick="toggleCard(this)" style="grid-column:1/4">
+      <span class="cc-tag">Concept central · 07</span>
+      <span class="cc-arabic">كلام الله والقرآن الكريم</span>
+      <div class="cc-title">Kalâm Allâh — La Parole de Dieu</div>
+      <div class="cc-short" style="max-width:680px">L'une des controverses théologiques les plus âpres du IIIe siècle hégirien : le Coran est-il créé ou incréé ? La position hanafite distingue la Parole divine éternelle de ses supports créés.</div>
+      <div class="cc-expand"><div class="cc-expand-body">
+        <p>Art. 15 : <em>"Le Qour'ân est la Parole de Allâh ta'âlâ. Dans les exemplaires (Masâhif) il est écrit ; dans les cœurs il est retenu ; par les langues il est récité ; et sur le Prophète ﷺ il est descendu."</em> Quatre supports, une seule réalité divine.</p>
+        <p>Art. 16 (position précise) : <em>"Notre prononciation du Coran est créée, notre écriture est créée, notre récitation est créée — et le Coran n'est pas créé."</em> Distinction entre <em>ce qui est dit</em> (la Parole divine, éternelle) et <em>l'acte de le dire</em> (humain, créé). Deux millénaires avant Ferdinand de Saussure, une distinction analogue entre signifiant et signifié.</p>
+        <p>Art. 18 : Moïse (Mousâ عليه السلام) a bien <em>entendu</em> la Parole divine — <em>"Allâh fit entendre Sa Parole vraiment à Mousâ."</em> Allâh <em>parlait</em> de toute éternité avant de parler à Moïse, de même qu'Il était Créateur de toute éternité avant de créer quoi que ce soit. Art. 21 : <em>"Nous parlons à partir des organes et des lettres — Allâh ta'âlâ parle sans organes ni lettres. Les lettres sont créées, la Parole de Allâh n'est pas créée."</em></p>
+      </div></div>
+      <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))"><div class="cc-arrow">↓</div><span>Lire l'analyse</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── ARTICLES DE FOI ─── -->
+<section class="sec lapis" id="creed">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 05</span>
+    <h2 class="sec-h2">Les Articles <em>de Foi</em></h2>
+    <span class="sec-arabichead">أركان الإيمان</span>
+  </div>
+  <p style="color:rgba(255,255,255,.5);max-width:640px;margin-bottom:2rem;font-size:.9rem;line-height:1.8">Les six piliers de la foi islamique (Art. 1) et leurs implications eschatologiques selon Al-Fiqh Al-Akbar.</p>
+  <div class="creed-grid">
+    <div class="creed-item" data-n="I">
+      <span class="creed-arabic">الإيمان بالله</span>
+      <div class="creed-fr"><strong>Croire en Allâh</strong> — tel que décrit dans le traité : Un, éternel, sans semblable, avec des Attributs réels sans comment.</div>
+    </div>
+    <div class="creed-item" data-n="II">
+      <span class="creed-arabic">الإيمان بالملائكة</span>
+      <div class="creed-fr"><strong>Croire aux Anges</strong> — êtres lumineux créés sans désir ni désobéissance, intermédiaires entre le divin et le créé.</div>
+    </div>
+    <div class="creed-item" data-n="III">
+      <span class="creed-arabic">الإيمان بالكتب</span>
+      <div class="creed-fr"><strong>Croire aux Livres</strong> — Coran, Torah, Évangile, Psaumes et autres révélations. Le Coran est la Parole divine incréée.</div>
+    </div>
+    <div class="creed-item" data-n="IV">
+      <span class="creed-arabic">الإيمان بالرسل</span>
+      <div class="creed-fr"><strong>Croire aux Messagers</strong> — préservés des péchés majeurs, infaillibles dans la transmission du Message divin.</div>
+    </div>
+    <div class="creed-item" data-n="V">
+      <span class="creed-arabic">البعث بعد الموت</span>
+      <div class="creed-fr"><strong>Croire à la Résurrection</strong> — remise de l'âme au corps dans la tombe (art. 72), interrogation de Munkar et Nakir (art. 71), châtiment du tombeau (art. 73).</div>
+    </div>
+    <div class="creed-item" data-n="VI">
+      <span class="creed-arabic">الإيمان بالقدر</span>
+      <div class="creed-fr"><strong>Croire à la Destinée</strong> — le bien et le mal proviennent d'Allâh. Il connaît tout de toute éternité. La Balance, le Paradis et l'Enfer sont réels (art. 63–67).</div>
+    </div>
+  </div>
+
+  <div class="pq lapis" style="margin-top:3rem">
+    <p>« Rien n'existe ni au cours de la vie d'ici-bas ni au cours de celle de l'au-delà si ce n'est par Son Vouloir, Son Savoir, Sa Création et Sa Prédestination. Il les fit écrire en tant que fait, par description et non en tant que prescription. »</p>
+    <cite>— Al-Fiqh Al-Akbar, Article 28</cite>
+  </div>
+</section>
+
+<!-- ─── TABLEAU DOCTRINAL ─── -->
+<section class="sec alt" id="doctrines">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 06</span>
+    <h2 class="sec-h2">Tableau <em>Doctrinal</em></h2>
+    <span class="sec-arabichead">الفرق الكلامية</span>
+  </div>
+  <p style="max-width:680px;margin-bottom:2rem;color:var(--mist);font-size:.9rem;line-height:1.8">Al-Fiqh Al-Akbar prend forme dans un contexte de vives controverses doctrinales. Voici les positions comparées sur les questions clés.</p>
+  <div style="overflow-x:auto">
+  <table class="doctrine-table">
+    <thead>
+      <tr>
+        <th class="hd-q">Question</th>
+        <th class="hd-ahl">Ahl as-Sunna (position d'Abou Hanifah)</th>
+        <th class="hd-mut">Mu'tazilah</th>
+        <th class="hd-kha">Khawârij</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="dt-q">Attributs divins</td>
+        <td class="dt-ahl">Réels, éternels, non créés. Distincts de l'Essence sans en être séparés. (Art. 4–13)</td>
+        <td class="dt-mut">Niés ou réduits à l'Essence. Dieu est Vivant mais sans Attribut de Vie. Créer les Attributs = créer des dieux secondaires.</td>
+        <td class="dt-kha">Peu développé sur ce point, doctrine surtout politique et rituelle.</td>
+      </tr>
+      <tr>
+        <td class="dt-q">Parole divine (Coran)</td>
+        <td class="dt-ahl">Incréée dans son essence ; nos prononciation/écriture/récitation sont créées. (Art. 15–16)</td>
+        <td class="dt-mut">Créé — le Coran est la Parole de Dieu mais une parole créée dans le temps. Position imposée par la force sous al-Ma'mun (Mihna, 833).</td>
+        <td class="dt-kha">Incréé (sur ce point, accord avec la sunna).</td>
+      </tr>
+      <tr>
+        <td class="dt-q">Prédestination et liberté</td>
+        <td class="dt-ahl">Kasb : Dieu crée les actes, l'homme les acquiert. Responsabilité morale fondée. (Art. 33–36)</td>
+        <td class="dt-mut">L'homme crée ses propres actes (Qadariyyah extrême). Dieu ne crée que le bien.</td>
+        <td class="dt-kha">Variable. Certains nient la prédestination comme les Mu'tazilah.</td>
+      </tr>
+      <tr>
+        <td class="dt-q">Statut du grand pécheur</td>
+        <td class="dt-ahl">Reste croyant (mou'min) grand pécheur, sans être mécréant. Peut entrer en Enfer puis en sortir. (Art. 41, 45, 47)</td>
+        <td class="dt-mut">Entre la Foi et la mécréance (manzila bayna l-manzilatayn). Ni croyant ni mécréant.</td>
+        <td class="dt-kha">Mécréant ipso facto. Doit être combattu (position extrême excommunicatrice).</td>
+      </tr>
+      <tr>
+        <td class="dt-q">Foi (Imân)</td>
+        <td class="dt-ahl">Confirmation + conviction. N'augmente/diminue pas dans ses sujets fondamentaux. (Art. 53–54)</td>
+        <td class="dt-mut">Inclut les actes obligatoires. Sans ceux-ci, pas de vraie Foi.</td>
+        <td class="dt-kha">Les actes sont constitutifs de la Foi. Pécher = perdre la Foi.</td>
+      </tr>
+      <tr>
+        <td class="dt-q">Vision de Dieu (Paradis)</td>
+        <td class="dt-ahl">Réelle, avec les yeux de la tête, sans comment ni comparaison. (Art. 52)</td>
+        <td class="dt-mut">Impossible et inadmissible. Dieu ne peut être «&nbsp;vu&nbsp;» — cela impliquerait corporéité et direction.</td>
+        <td class="dt-kha">Généralement admise.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ─── GLOSSAIRE ─── -->
+<section class="sec" id="glossaire">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 07</span>
+    <h2 class="sec-h2">Glossaire <em>Arabe</em></h2>
+    <span class="sec-arabichead">المعجم العربي</span>
+  </div>
+  <div class="glos-grid">
+    <div class="gi" data-g="عق">
+      <span class="gi-src">Art. 1 — Croyance fondamentale</span>
+      <span class="gi-arabic">عَقِيدَة</span>
+      <div class="gi-term">ʿAqîdah</div>
+      <div class="gi-def">Croyance ferme, nœud du cœur. Dérivé de 'aqd (nœud) : la croyance noue le cœur à la vérité. Désigne l'ensemble des positions dogmatiques d'une école ou d'un individu.</div>
+      <div class="gi-enjeu">Al-Fiqh Al-Akbar est le premier traité de 'Aqîdah systématisé de l'histoire islamique. Il fonde une tradition de catéchismes doctrinaux qui se prolonge jusqu'à nos jours.</div>
+    </div>
+    <div class="gi" data-g="صف">
+      <span class="gi-src">Art. 4–13 — Attributs divins</span>
+      <span class="gi-arabic">صِفَاتٌ أَزَلِيَّة</span>
+      <div class="gi-term">Sifât Azaliyyah</div>
+      <div class="gi-def">Attributs de toute éternité (azal = éternité a parte ante). Désigne les qualités réelles et permanentes de Dieu : Vie, Puissance, Omniscience, Parole, Ouïe, Vue, Vouloir — non créés et non survenus.</div>
+      <div class="gi-enjeu">Le débat sur les Sifât est l'un des plus importants de l'histoire de la pensée islamique — entre négation (ta'tîl), comparaison (tashbîh), et affirmation sans comment (bilâ kayf). La position hanafite inaugurée ici sera systématisée par al-Mâturîdî et al-Ash'arî.</div>
+    </div>
+    <div class="gi" data-g="كلا">
+      <span class="gi-src">Art. 10, 15–19 — Parole divine</span>
+      <span class="gi-arabic">كَلَامُ الله</span>
+      <div class="gi-term">Kalâm Allâh</div>
+      <div class="gi-def">La Parole de Dieu — Attribut éternel et incréé. Distinct des supports humains (récitation, écriture, mémorisation) qui sont créés. Art. 21 : Allâh parle sans organes ni lettres.</div>
+      <div class="gi-enjeu">La Mihna (813–848) — l'Inquisition islamique — imposa par la force la thèse mu'tazilite du Coran créé. Ahmad ibn Hanbal refusa et fut emprisonné. La doctrine de l'incréation du Coran est depuis lors le signe distinctif de la sunna classique.</div>
+    </div>
+    <div class="gi" data-g="قد">
+      <span class="gi-src">Art. 25–30 — Prédestination</span>
+      <span class="gi-arabic">قَدَر</span>
+      <div class="gi-term">Qadar</div>
+      <div class="gi-def">La Prédestination divine — Allâh a déterminé de toute éternité l'existence, la nature et la fin de toute chose. Comprend : al-'Ilm (Savoir éternel), al-Kitâba (inscription dans la Table préservée), al-Mashî'a (Vouloir), al-Khalq (Création).</div>
+      <div class="gi-enjeu">Le Qadar — avec ses implications sur le libre arbitre — demeure la question philosophique la plus difficile de la théologie islamique. La position d'Abou Hanifah (ni déterminisme total ni liberté totale) est la voie médiane défendue par la grande majorité des savants sunnites.</div>
+    </div>
+    <div class="gi" data-g="كسب">
+      <span class="gi-src">Art. 33–35 — Libre arbitre</span>
+      <span class="gi-arabic">كَسْب</span>
+      <div class="gi-term">Kasb</div>
+      <div class="gi-def">Acquisition — le fait pour l'homme d'acquérir un acte créé par Dieu, en en étant moralement responsable. Art. 35 : « Tous les actes des créatures sont leur acquisition réellement. Toutefois, c'est Allâh Qui en est le Créateur. »</div>
+      <div class="gi-enjeu">Le Kasb sera au centre de la théologie ash'arite (al-Ash'arî, m. 935). Sa critique la plus vigoureuse est que le concept est vide de sens : si Dieu crée tout, comment l'homme peut-il « acquérir » quelque chose ? Le débat nourrit encore la philosophie islamique contemporaine.</div>
+    </div>
+    <div class="gi" data-g="فط">
+      <span class="gi-src">Art. 31–32 — Nature originelle</span>
+      <span class="gi-arabic">فِطْرَة</span>
+      <div class="gi-term">Fitrah</div>
+      <div class="gi-def">Nature originelle pure — état dans lequel tout être humain naît, marqué par la reconnaissance instinctive de la Seigneurie divine, avant d'être altéré par l'environnement ou l'éducation.</div>
+      <div class="gi-enjeu">La Fitrah est l'analogue islamique de la « loi naturelle » du droit romain ou du « sens moral inné » de Rousseau. Elle fonde l'universalisme éthique islamique : toute âme humaine porte en elle une disposition à reconnaître Dieu et le bien moral.</div>
+    </div>
+    <div class="gi" data-g="ولي">
+      <span class="gi-src">Art. 49 — Saints et prodiges</span>
+      <span class="gi-arabic">كَرَامَة الأَوْلِيَاء</span>
+      <div class="gi-term">Karâmah al-Awliyâ'</div>
+      <div class="gi-def">Les prodiges des saints (awliyâ' : les « proches » de Dieu). Art. 49 : « Les Miracles (Âyât) sont sûrs pour les Prophètes, et les Karâmât sont vraies pour les saints. » Distinction entre le miracle prophétique (Mu'jizah) et le prodige du saint.</div>
+      <div class="gi-enjeu">La réalité des Karâmât est affirmée par la grande majorité des savants sunnites contre certains courants réformistes modernes qui les nient. La distinction Mu'jizah/Karâmah permet de maintenir la supériorité des Prophètes tout en reconnaissant l'élévation spirituelle des saints.</div>
+    </div>
+    <div class="gi" data-g="شف">
+      <span class="gi-src">Art. 63 — Intercession</span>
+      <span class="gi-arabic">شَفَاعَة</span>
+      <div class="gi-term">Shafâ'ah</div>
+      <div class="gi-def">L'Intercession — art. 63 : « L'intercession du Prophète ﷺ pour les croyants pécheurs, les grands pécheurs d'entre eux qui auront mérité le châtiment, est une vérité sûre. » Réalité eschatologique majeure niée par les Mu'tazilah.</div>
+      <div class="gi-enjeu">La Shafâ'ah est l'un des fondements de la spiritualité islamique et du rapport au Prophète ﷺ. Elle est au cœur des débats contemporains entre courants salafistes (qui la restreignent drastiquement) et courants soufis ou traditionalistes (qui l'affirment largement).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SCHÉMA CONCEPTUEL ─── -->
+<section class="sec parch-dark" id="schema">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 08</span>
+    <h2 class="sec-h2">Schéma <em>Conceptuel</em></h2>
+    <span class="sec-arabichead">الخريطة المفاهيمية</span>
+  </div>
+  <p style="color:rgba(255,255,255,.45);max-width:640px;margin-bottom:2rem;font-size:.9rem;line-height:1.8">Architecture de la pensée du Al-Fiqh Al-Akbar — du Tawhid comme fondation jusqu'aux questions eschatologiques finales.</p>
+  <div style="background:#060d20;border:1px solid rgba(200,155,60,.12);padding:2.5rem 2rem;">
+    <svg viewBox="0 0 900 580" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+      <defs>
+        <radialGradient id="gc" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(200,155,60,0.12)"/>
+          <stop offset="100%" stop-color="rgba(200,155,60,0)"/>
+        </radialGradient>
+        <marker id="aG" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="rgba(200,155,60,0.55)"/>
+        </marker>
+        <marker id="aW" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="rgba(255,255,255,0.2)"/>
+        </marker>
+        <!-- Étoile à 8 branches -->
+        <symbol id="s8" viewBox="0 0 20 20">
+          <polygon points="10,1 12.2,7 18.5,7 13.6,11 15.8,17.5 10,14 4.2,17.5 6.4,11 1.5,7 7.8,7" fill="currentColor"/>
+        </symbol>
+      </defs>
+
+      <!-- Glows -->
+      <ellipse cx="450" cy="80" rx="200" ry="60" fill="url(#gc)"/>
+      <ellipse cx="200" cy="320" rx="160" ry="120" fill="rgba(15,30,74,.3)"/>
+      <ellipse cx="700" cy="320" rx="160" ry="120" fill="rgba(139,26,46,.15)"/>
+
+      <!-- ════ COUCHE 1 : TAWHID — sommet ════ -->
+      <rect x="280" y="20" width="340" height="70" rx="2" fill="rgba(200,155,60,0.12)" stroke="rgba(200,155,60,0.6)" stroke-width="1.5"/>
+      <text x="450" y="47" font-family="'Amiri',serif" font-size="20" fill="#f0c860" text-anchor="middle">التوحيد</text>
+      <text x="450" y="72" font-family="'Cinzel',sans-serif" font-size="10" font-weight="700" fill="rgba(200,155,60,0.8)" text-anchor="middle" letter-spacing="3">AT-TAWHID — UNICITÉ DIVINE</text>
+      <!-- Étoiles ornementales -->
+      <use href="#s8" x="282" y="40" width="18" height="18" color="rgba(200,155,60,.3)"/>
+      <use href="#s8" x="600" y="40" width="18" height="18" color="rgba(200,155,60,.3)"/>
+
+      <!-- ════ COUCHE 2 : SIFÂT + KALAM ════ -->
+      <line x1="380" y1="92" x2="250" y2="158" stroke="rgba(200,155,60,.35)" stroke-width="1.2" marker-end="url(#aG)"/>
+      <line x1="450" y1="92" x2="450" y2="158" stroke="rgba(200,155,60,.35)" stroke-width="1.2" marker-end="url(#aG)"/>
+      <line x1="520" y1="92" x2="650" y2="158" stroke="rgba(200,155,60,.35)" stroke-width="1.2" marker-end="url(#aG)"/>
+
+      <rect x="100" y="160" width="200" height="60" rx="2" fill="rgba(15,30,74,.5)" stroke="rgba(90,140,200,.4)" stroke-width="1"/>
+      <text x="200" y="182" font-family="'Amiri',serif" font-size="14" fill="#a0c0f0" text-anchor="middle">الصفات الأزلية</text>
+      <text x="200" y="202" font-family="'Cinzel',sans-serif" font-size="8" fill="rgba(168,192,240,.6)" text-anchor="middle" letter-spacing="2">SIFÂT — ATTRIBUTS</text>
+
+      <rect x="350" y="160" width="200" height="60" rx="2" fill="rgba(200,155,60,.08)" stroke="rgba(200,155,60,.3)" stroke-width="1"/>
+      <text x="450" y="182" font-family="'Amiri',serif" font-size="14" fill="#f0c860" text-anchor="middle">بلا كيف</text>
+      <text x="450" y="202" font-family="'Cinzel',sans-serif" font-size="8" fill="rgba(200,155,60,.7)" text-anchor="middle" letter-spacing="2">BILÂ KAYF</text>
+
+      <rect x="600" y="160" width="200" height="60" rx="2" fill="rgba(15,30,74,.5)" stroke="rgba(90,140,200,.4)" stroke-width="1"/>
+      <text x="700" y="182" font-family="'Amiri',serif" font-size="14" fill="#a0c0f0" text-anchor="middle">كلام الله</text>
+      <text x="700" y="202" font-family="'Cinzel',sans-serif" font-size="8" fill="rgba(168,192,240,.6)" text-anchor="middle" letter-spacing="2">KALÂM — PAROLE</text>
+
+      <!-- ════ COUCHE 3 : QADAR + IMAN + FITRAH ════ -->
+      <line x1="180" y1="222" x2="160" y2="288" stroke="rgba(255,255,255,.15)" stroke-width="1" marker-end="url(#aW)"/>
+      <line x1="450" y1="222" x2="340" y2="288" stroke="rgba(255,255,255,.15)" stroke-width="1" marker-end="url(#aW)"/>
+      <line x1="450" y1="222" x2="450" y2="288" stroke="rgba(255,255,255,.15)" stroke-width="1" marker-end="url(#aW)"/>
+      <line x1="450" y1="222" x2="560" y2="288" stroke="rgba(255,255,255,.15)" stroke-width="1" marker-end="url(#aW)"/>
+      <line x1="700" y1="222" x2="720" y2="288" stroke="rgba(255,255,255,.15)" stroke-width="1" marker-end="url(#aW)"/>
+
+      <!-- 5 blocs couche 3 -->
+      <rect x="40" y="290" width="145" height="58" rx="2" fill="rgba(15,30,74,.6)" stroke="rgba(90,140,200,.3)" stroke-width="1"/>
+      <text x="112" y="312" font-family="'Amiri',serif" font-size="12" fill="#9ab8e0" text-anchor="middle">القدر والكسب</text>
+      <text x="112" y="330" font-family="'Cinzel',sans-serif" font-size="7" fill="rgba(90,140,200,.55)" text-anchor="middle" letter-spacing="1.5">QADAR &amp; KASB</text>
+
+      <rect x="200" y="290" width="145" height="58" rx="2" fill="rgba(139,26,46,.2)" stroke="rgba(139,26,46,.4)" stroke-width="1"/>
+      <text x="272" y="312" font-family="'Amiri',serif" font-size="12" fill="#f0a0b0" text-anchor="middle">الفطرة</text>
+      <text x="272" y="330" font-family="'Cinzel',sans-serif" font-size="7" fill="rgba(240,100,120,.55)" text-anchor="middle" letter-spacing="1.5">FITRAH</text>
+
+      <rect x="360" y="290" width="180" height="58" rx="2" fill="rgba(200,155,60,.12)" stroke="rgba(200,155,60,.4)" stroke-width="1.5"/>
+      <text x="450" y="312" font-family="'Amiri',serif" font-size="14" fill="#f0c860" text-anchor="middle">الإيمان</text>
+      <text x="450" y="332" font-family="'Cinzel',sans-serif" font-size="8" font-weight="700" fill="rgba(200,155,60,.8)" text-anchor="middle" letter-spacing="2">AL-IMÂN — LA FOI</text>
+
+      <rect x="555" y="290" width="145" height="58" rx="2" fill="rgba(15,30,74,.6)" stroke="rgba(90,140,200,.3)" stroke-width="1"/>
+      <text x="627" y="312" font-family="'Amiri',serif" font-size="12" fill="#9ab8e0" text-anchor="middle">عصمة الأنبياء</text>
+      <text x="627" y="330" font-family="'Cinzel',sans-serif" font-size="7" fill="rgba(90,140,200,.55)" text-anchor="middle" letter-spacing="1.5">ISMA — INFAILLIBILITÉ</text>
+
+      <rect x="715" y="290" width="145" height="58" rx="2" fill="rgba(139,26,46,.2)" stroke="rgba(139,26,46,.4)" stroke-width="1"/>
+      <text x="787" y="312" font-family="'Amiri',serif" font-size="12" fill="#f0a0b0" text-anchor="middle">الصحابة</text>
+      <text x="787" y="330" font-family="'Cinzel',sans-serif" font-size="7" fill="rgba(240,100,120,.55)" text-anchor="middle" letter-spacing="1.5">SAHÂBA</text>
+
+      <!-- Ligne vers couche 4 -->
+      <line x1="450" y1="350" x2="450" y2="398" stroke="rgba(200,155,60,.4)" stroke-width="1.5" marker-end="url(#aG)"/>
+
+      <!-- ════ COUCHE 4 : IMPLICATIONS ÉTHIQUES ════ -->
+      <rect x="150" y="400" width="600" height="68" rx="2" fill="rgba(10,21,53,.8)" stroke="rgba(200,155,60,.25)" stroke-width="1"/>
+      <!-- Grille décorative -->
+      <line x1="350" y1="400" x2="350" y2="468" stroke="rgba(200,155,60,.08)" stroke-width="1"/>
+      <line x1="550" y1="400" x2="550" y2="468" stroke="rgba(200,155,60,.08)" stroke-width="1"/>
+
+      <text x="250" y="425" font-family="'Amiri',serif" font-size="11" fill="rgba(200,155,60,.7)" text-anchor="middle">عدم التكفير</text>
+      <text x="250" y="443" font-family="'Cinzel',sans-serif" font-size="7" fill="rgba(200,155,60,.4)" text-anchor="middle" letter-spacing="1.5">PAS DE TAKFIR</text>
+      <text x="250" y="458" font-family="'Crimson Text',serif" font-size="8" font-style="italic" fill="rgba(255,255,255,.25)" text-anchor="middle">art. 41 — contre les Khawârij</text>
+
+      <text x="450" y="425" font-family="'Amiri',serif" font-size="11" fill="rgba(200,155,60,.7)" text-anchor="middle">الكبائر والمشيئة</text>
+      <text x="450" y="443" font-family="'Cinzel',sans-serif" font-size="7" fill="rgba(200,155,60,.4)" text-anchor="middle" letter-spacing="1.5">GRANDS PÉCHÉS &amp; VOULOIR</text>
+      <text x="450" y="458" font-family="'Crimson Text',serif" font-size="8" font-style="italic" fill="rgba(255,255,255,.25)" text-anchor="middle">art. 45-47 — contre les Murji'ah</text>
+
+      <text x="650" y="425" font-family="'Amiri',serif" font-size="11" fill="rgba(200,155,60,.7)" text-anchor="middle">الشفاعة والميزان</text>
+      <text x="650" y="443" font-family="'Cinzel',sans-serif" font-size="7" fill="rgba(200,155,60,.4)" text-anchor="middle" letter-spacing="1.5">INTERCESSION &amp; BALANCE</text>
+      <text x="650" y="458" font-family="'Crimson Text',serif" font-size="8" font-style="italic" fill="rgba(255,255,255,.25)" text-anchor="middle">art. 63-67 — eschatologie</text>
+
+      <!-- ════ COUCHE FINALE : GUIDÉE ════ -->
+      <line x1="450" y1="470" x2="450" y2="515" stroke="rgba(255,255,255,.12)" stroke-width="1" stroke-dasharray="3,3"/>
+      <rect x="230" y="516" width="440" height="50" rx="2" fill="rgba(139,26,46,.15)" stroke="rgba(200,155,60,.2)" stroke-width="1"/>
+      <text x="450" y="535" font-family="'Amiri',serif" font-size="12" fill="rgba(255,255,255,.5)" text-anchor="middle">وَاللهُ تَعَالَى يَهْدِي مَنْ يَشَاءُ إِلَى صِرَاطٍ مُسْتَقِيمٍ</text>
+      <text x="450" y="558" font-family="'Cinzel',sans-serif" font-size="8" fill="rgba(200,155,60,.35)" text-anchor="middle" letter-spacing="2">« Allâh guide qui Il veut dans le droit chemin » — Art. 88 — Conclusion du traité</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ─── QUIZ ─── -->
+<section class="sec dark" id="quiz">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 09</span>
+    <h2 class="sec-h2">Quiz <em>Interactif</em></h2>
+    <span class="sec-arabichead">اختبر نفسك</span>
+  </div>
+  <div class="quiz-wrap">
+    <div class="quiz-title">Testez votre compréhension du Al-Fiqh Al-Akbar</div>
+    <div class="quiz-meta">6 questions · niveaux progressifs · feedback détaillé</div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;position:relative;z-index:1">
+      <div class="quiz-counter">Question <span id="qNum">1</span>/6</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:.56rem;color:rgba(255,255,255,.3)">Score : <span id="scoreDisplay">0</span>/6</div>
+    </div>
+    <div class="quiz-question" id="qText"></div>
+    <div class="quiz-options" id="qOptions"></div>
+    <div class="quiz-feedback" id="qFeedback"></div>
+    <div class="quiz-nav">
+      <div class="quiz-status" id="qStatus">Sélectionnez une réponse</div>
+      <button class="quiz-btn" id="qNext" disabled onclick="nextQuestion()">Question suivante →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RÉFLEXION ─── -->
+<section class="sec lapis" id="reflexion">
+  <div class="sec-eyebrow">
+    <span class="sec-num">§ 10</span>
+    <h2 class="sec-h2">Questions <em>de Réflexion</em></h2>
+    <span class="sec-arabichead">تأمّل وتفكّر</span>
+  </div>
+  <p style="color:rgba(255,255,255,.42);max-width:620px;margin-bottom:2rem;font-size:.9rem;line-height:1.8">Pour approfondir la lecture, articuler avec d'autres traditions philosophiques et évaluer la portée contemporaine du traité.</p>
+  <div class="qstack">
+    <div class="qi">
+      <div class="qi-n">Q·01</div>
+      <div>
+        <div class="qi-t">Abou Hanifah affirme que les Attributs divins sont éternels et non créés, contre les Mu'tazilah qui les nient. En quoi ce débat ressemble-t-il à la querelle des Universaux dans la philosophie médiévale européenne (réalisme vs nominalisme) ?</div>
+        <div class="qi-hint">Piste : Les Mu'tazilah craignent que des Attributs distincts de l'Essence Divine impliquent une multiplicité au sein de l'Être divin — problème analogue à celui de la Trinité chrétienne. Guillaume d'Ockham et les nominalistes refusaient pareillement les réalités universelles distinctes. Comment Abou Hanifah échappe-t-il à ce dilemme avec la doctrine des Attributs éternels non séparés de l'Essence ?</div>
+        <div class="qi-tags"><span class="qi-tag">Sifât</span><span class="qi-tag">Universaux</span><span class="qi-tag">Philosophie médiévale</span></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-n">Q·02</div>
+      <div>
+        <div class="qi-t">La doctrine du Kasb (acquisition) d'Abou Hanifah prétend concilier toute-puissance divine et responsabilité humaine. Comment se compare-t-elle à la solution de Leibniz (libre arbitre compatible avec la prédestination) ou à celle de Thomas d'Aquin (prémolion physique) ?</div>
+        <div class="qi-hint">Piste : Leibniz distinguait la nécessité absolue (logique) et la nécessité morale (contingente). Dieu choisit le meilleur des mondes possibles, mais l'homme choisit librement dans ce monde. La critique que Voltaire fait de Leibniz dans Candide ressemble-t-elle à la critique que les philosophes islamiques font du Kasb ? Ce concept est-il une solution ou une reformulation du problème ?</div>
+        <div class="qi-tags"><span class="qi-tag">Kasb</span><span class="qi-tag">Leibniz</span><span class="qi-tag">Libre arbitre</span></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-n">Q·03</div>
+      <div>
+        <div class="qi-t">La position « bilâ kayf » (sans comment) d'Abou Hanifah sur les Mutashâbihât refuse aussi bien l'interprétation littérale (main physique) que l'interprétation métaphorique exclusive (simple puissance). En quoi cette position est-elle philosophiquement défendable face à la question du langage sur l'Absolu ?</div>
+        <div class="qi-hint">Piste : Ludwig Wittgenstein écrit dans le Tractatus : « De ce dont on ne peut parler, il faut se taire. » Maïmonide (Guide des Égarés) opte pour la voie négative (apophase) : dire ce que Dieu n'est pas. Pseudo-Denys l'Aréopagite distingue théologie apophatique et cataphatique. Le « bilâ kayf » est-il une forme d'apophase islamique, ou quelque chose de distinct ?</div>
+        <div class="qi-tags"><span class="qi-tag">Bilâ Kayf</span><span class="qi-tag">Apophase</span><span class="qi-tag">Wittgenstein</span></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-n">Q·04</div>
+      <div>
+        <div class="qi-t">Abou Hanifah distingue Al-Imân (articles de foi, stables) et l'intensité de la certitude (variable selon la pratique). Peut-on rapprocher cette distinction de la distinction de William James entre « croyance-que » (propositionnelle) et « croyance-en » (confiance existentielle) dans The Will to Believe ?</div>
+        <div class="qi-hint">Piste : William James distingue la croyance comme acte propositionnel (assent to a proposition) de la confiance existentielle (trust, faith). La foi comme tasdîq (conviction du cœur) chez Abou Hanifah semble plus proche de la croyance existentielle que propositionnelle. Est-ce que la distinction hanafite iqlâm/tasdîq correspond à cette dualité ? Et la notion de degrés dans la certitude (art. 54) rejoint-elle le « volontarisme épistémique » de James ?</div>
+        <div class="qi-tags"><span class="qi-tag">Imân</span><span class="qi-tag">William James</span><span class="qi-tag">Philosophie de la religion</span></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-n">Q·05</div>
+      <div>
+        <div class="qi-t">La notion de Fitrah chez Abou Hanifah (nature originelle pure, prédisposition innée à reconnaître Dieu) peut-elle être rapprochée des théories des « intuitions morales innées » en éthique contemporaine (John Rawls, Peter Singer, Marc Hauser) ou du concept jungien d'archétypes ?</div>
+        <div class="qi-hint">Piste : La psychologie expérimentale (Paul Bloom, Marc Hauser) montre que les nourrissons ont des intuitions morales précoces. Rawls postule des intuitions morales fondamentales à partir desquelles construire l'équilibre réfléchi. La Fitrah d'Abou Hanifah est-elle de la même nature, ou s'agit-il d'une prédisposition spécifiquement théiste irréductible à l'éthique naturelle ? Quelle est la portée du « Pacte originel » (art. 32) dans ce contexte ?</div>
+        <div class="qi-tags"><span class="qi-tag">Fitrah</span><span class="qi-tag">Innéisme</span><span class="qi-tag">Psychologie morale</span></div>
+      </div>
+    </div>
+    <div class="qi">
+      <div class="qi-n">Q·06</div>
+      <div>
+        <div class="qi-t">Le Al-Fiqh Al-Akbar est souvent qualifié de premier « catéchisme islamique ». En quoi sa structure et ses intentions ressemblent-elles — et diffèrent-elles — du Credo de Nicée (325), du Catéchisme de Trente (1566), ou des articles du Westminster Confession (1647) analysés par Max Weber ?</div>
+        <div class="qi-hint">Piste : Le Al-Fiqh Al-Akbar partage avec ces textes la fonction de délimiter l'orthodoxie et réfuter l'hérésie. Mais il n'est pas issu d'un concile — c'est l'opinion d'un théologien individuel adoptée progressivement par une école. La question de l'autorité doctrinale dans l'Islam sunnite (pas d'Église, pas de concile) est ici centrale. Comment cela affecte-t-il la réception et l'autorité du texte ?</div>
+        <div class="qi-tags"><span class="qi-tag">Catéchisme</span><span class="qi-tag">Comparaison religieuse</span><span class="qi-tag">Autorité doctrinale</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer style="background:var(--lapis3);color:rgba(255,255,255,.25);padding:3rem 6rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(200,155,60,.12)">
+  <div>
+    <div style="font-family:'Amiri',serif;font-size:1.1rem;direction:rtl;color:rgba(200,155,60,.5);margin-bottom:.4rem">الفقه الأكبر · الإمام أبو حنيفة · رضي الله عنه</div>
+    <div style="font-family:'Cinzel',serif;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.35)">Al-Fiqh Al-Akbar · Imam Abou Hanifah · Série « Grandes œuvres »</div>
+  </div>
+  <div style="text-align:right">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:.44rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.12)">À lire aussi dans la série</div>
+    <div style="font-family:'Crimson Text',serif;font-style:italic;font-size:.82rem;color:rgba(255,255,255,.18);margin-top:.3rem">Max Weber — L'Éthique protestante · Ibn Khaldoun — Les Prolégomènes · Bauman — L'Amour liquide · Foucault — L'Archéologie du savoir</div>
+  </div>
+</footer>
+
+</div><!-- end .main -->
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title">Résultats</div>
+    <div class="modal-score" id="modalScore">0/6</div>
+    <div class="modal-msg" id="modalMsg"></div>
+    <button class="modal-close" onclick="closeModal()">Recommencer →</button>
+  </div>
+</div>
+
+<script>
+/* ─── CURSOR ─── */
+const cur=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+document.addEventListener('mouseover',e=>{
+  if(e.target.closest('a,button,.concept-card,.qopt,.acc-head,.gi,.qi,.creed-item'))cur.classList.add('expand');
+  else cur.classList.remove('expand');
+});
+
+/* ─── PROGRESS ─── */
+window.addEventListener('scroll',()=>{
+  const max=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('prog').style.transform=`scaleX(${window.scrollY/max})`;
+});
+
+/* ─── TIMELINE ─── */
+const tlObs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('tl-visible'),i*120);});
+},{threshold:0.1});
+document.querySelectorAll('.tl-item').forEach(el=>tlObs.observe(el));
+
+/* ─── ACTIVE NAV ─── */
+const navo=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.snav-a').forEach(l=>l.classList.remove('on'));
+      const a=document.querySelector(`.snav-a[href="#${e.target.id}"]`);
+      if(a)a.classList.add('on');
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('section[id]').forEach(s=>navo.observe(s));
+
+/* ─── ACCORDION ─── */
+function toggleAcc(head){
+  const item=head.parentElement,wasOpen=item.classList.contains('open');
+  item.parentElement.querySelectorAll('.acc-item.open').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+/* ─── CONCEPT CARDS ─── */
+let openedConcepts=new Set();
+function toggleCard(card){
+  const expand=card.querySelector('.cc-expand'),toggle=card.querySelector('.cc-toggle');
+  const num=card.dataset.num,isOpen=expand.classList.contains('open');
+  expand.classList.toggle('open',!isOpen);
+  toggle.classList.toggle('open-arrow',!isOpen);
+  toggle.querySelector('span:last-child').textContent=isOpen?'Lire l\'analyse':'Réduire';
+  if(!isOpen){openedConcepts.add(num);updateConceptCount();}
+}
+function updateConceptCount(){
+  const c=openedConcepts.size;
+  document.getElementById('conceptCount').textContent=`${c}/7`;
+  document.getElementById('conceptFill').style.width=`${(c/7)*100}%`;
+}
+
+/* ─── QUIZ ─── */
+const quizData=[
+  {
+    q:"Que signifie l'expression « Al-Fiqh Al-Akbar » (الفقه الأكبر) dans la pensée d'Abou Hanifah, et pourquoi ce titre est-il lui-même une thèse théologique ?",
+    opts:[
+      "C'est le titre du plus grand livre de jurisprudence islamique, résumant toutes les règles du droit rituel et commercial",
+      "C'est la 'Grande Compréhension' — Abou Hanifah nomme ainsi la théologie dogmatique qu'il juge supérieure au fiqh juridique ordinaire. Connaître Dieu prime sur connaître les règles rituelles",
+      "C'est une référence à la plus grande école juridique du monde islamique, le rite hanafite, qu'Abou Hanifah aurait fondé",
+      "C'est un terme persan signifiant 'l'érudit le plus grand', utilisé par ses disciples pour désigner leur maître"
+    ],
+    correct:1,
+    feedback:"Exact. Le titre est en lui-même une déclaration philosophique : en nommant la théologie dogmatique 'le plus grand fiqh', Abou Hanifah établit une hiérarchie où la connaissance de Dieu (Ses Attributs, la prédestination, la foi) est supérieure à la connaissance des règles juridiques. Le 'petit fiqh' est le droit ; le 'grand fiqh' est la 'aqîdah. C'est une position épistémologique forte qui fonde l'ensemble du traité."
+  },
+  {
+    q:"Art. 2–3 : Abou Hanifah affirme qu'Allâh est « Un non pas tel le chiffre, mais au sens qu'Il n'a nul partenaire. » Quelle est la distinction philosophique que cette formulation introduit ?",
+    opts:[
+      "Cette formulation distingue l'Unicité divine du nombre un arithmétique — dire que Dieu est 'un comme le chiffre' impliquerait qu'il pourrait être deux, ce qui est une limitation. L'Unicité divine est qualitative, non quantitative",
+      "Cette formulation signifie simplement que Dieu est indivisible, contrairement aux nombres qui peuvent être divisés en fractions",
+      "Abou Hanifah veut dire que le Coran est plus important que les mathématiques dans la compréhension de Dieu",
+      "La formulation distingue Allâh du dieu unique du judaïsme, le Dieu d'Islam étant différent qualitativement"
+    ],
+    correct:0,
+    feedback:"Précisément. La distinction est capitale : si l'on dit 'Dieu est un comme le chiffre 1', on introduit un Dieu qui serait le premier d'une série possible (2, 3...), un Dieu numériquement isolé dans un ensemble potentiellement plus vaste. L'Unicité hanafite est tout autre : Allâh est Un au sens où Sa réalité exclut radicalement et absolument tout associé, rival, semblable ou contraire. L'article 3 confirme : 'Il ne ressemble à aucune existence de Sa création ; et rien de Sa création ne Lui ressemble.' C'est une transcendance qualitative, non quantitative."
+  },
+  {
+    q:"Art. 13–14 : Abou Hanifah condamne comme mécréant quiconque dit que les Attributs divins sont 'créés ou survenus'. Contre quel courant théologique cette position est-elle principalement dirigée ?",
+    opts:[
+      "Contre les Khawârij, qui affirmaient que les grands pécheurs ne méritaient pas d'être appelés croyants",
+      "Contre les Mu'tazilah, qui niaient les Attributs divins éternels pour éviter que l'Essence divine soit composée — ce qui, selon eux, porterait atteinte à l'Unicité",
+      "Contre les Murji'ah, qui prétendaient que la Foi était immuable et que les péchés n'affectaient pas le croyant",
+      "Contre les Jabriyyah, qui affirmaient que l'homme n'avait aucun libre arbitre"
+    ],
+    correct:1,
+    feedback:"Exactement. C'est la controverse centrale avec les Mu'tazilah. Leur raisonnement était : si Dieu a un Attribut de Vie distinct de Son Essence, alors il y a deux réalités en Dieu — ce qui compromet le Tawhid. Donc ils niaient les Attributs, disant : Dieu est Vivant mais sans Attribut de Vie. Abou Hanifah réfute : les Attributs sont réels, éternels, non créés, distincts de l'Essence sans en être séparés. Les articles 8–12 détaillent : 'Il a toujours été Omniscient ayant Son Savoir, et le Savoir est un Attribut de toute éternité.' Nier les Attributs est une forme de ta'tîl (désaveu) qui vide Dieu de toute réalité positive."
+  },
+  {
+    q:"Art. 35 : 'Tous les actes des créatures : mouvement ou immobilité, sont leur acquisition réellement. Toutefois, c'est Allâh qui en est le Créateur.' Que désigne ce concept de 'Kasb' (acquisition) ?",
+    opts:[
+      "Le Kasb signifie que l'homme est entièrement libre dans ses actes, et que Dieu n'interfère pas dans les choix humains — refus du déterminisme divin",
+      "Le Kasb est la doctrine selon laquelle Dieu crée les actes humains tandis que l'homme les acquiert, fondant ainsi sa responsabilité morale sans pour autant contester la toute-puissance divine",
+      "Le Kasb désigne la récompense que Dieu accorde aux croyants pour leurs bonnes actions — un concept économique de mérite spirituel",
+      "Le Kasb signifie que les mauvaises actions de l'homme ne lui sont pas imputées puisque Dieu en est l'auteur ultime"
+    ],
+    correct:1,
+    feedback:"Précis. Le Kasb est la solution hanafite au problème difficile de la compatibilité entre prédestination divine (Dieu crée tout) et responsabilité humaine (l'homme est puni ou récompensé). La distinction : Dieu est le Créateur (Khâliq) des actes, et l'homme en est l'Acquéreur (Kâsib). L'acte émane de la créature de façon réelle (d'où la responsabilité morale) mais n'est pas produit par elle de façon indépendante (d'où la souveraineté divine inviolée). Art. 36 précise : les actes d'obéissance sont par le Vouloir ET l'Agrément divin ; les péchés sont par le Vouloir divin mais NON par Son Agrément. Dieu permet le mal sans l'approuver."
+  },
+  {
+    q:"Art. 41 : 'Nous n'accusons aucun musulman de mécréance à cause d'un péché, ne fût-ce un grand, à moins qu'il ne le considère licite.' Quel équilibre doctrinal cette position cherche-t-elle à maintenir ?",
+    opts:[
+      "C'est une position tolérante qui dit que les péchés ne font aucun tort au croyant et ne méritent aucune sanction",
+      "C'est la position médiane entre les Khawârij (excommunient les grands pécheurs) et les Murji'ah (banalisent les péchés en disant qu'ils ne nuisent pas à la foi) — le grand pécheur reste croyant mais peut mériter l'enfer",
+      "C'est une position qui affirme que seul le shirk (associationnisme) peut mener à la damnation éternelle, tous les autres péchés étant pardonnés automatiquement",
+      "Abou Hanifah cherche à protéger l'autorité des califes musulmans en empêchant leur excommunication par les opposants religieux"
+    ],
+    correct:1,
+    feedback:"Remarquablement juste. C'est l'une des positions les plus importantes du traité, qui définit la théologie sunnite contre deux extrêmes : (1) les Khawârij, qui excommuniaient les grands pécheurs et les déclaraient légitimes à combattre — ce qui a conduit à des guerres civiles ; (2) les Murji'ah, qui prétendaient que tant qu'on est croyant, aucun péché n'est préjudiciable — ce qui banalisait la moralité. Art. 45 complète le tableau : le grand pécheur croyant 'peut entrer en Enfer' mais 'ne doit pas s'y eterniser' — son sort dépend du Vouloir divin (art. 47). C'est une théologie qui maintient la gravité des péchés sans l'excommunication."
+  },
+  {
+    q:"Art. 54 : 'La Foi des habitants des cieux et de la terre ni n'augmente ni ne diminue quant aux sujets de la croyance. Elle augmente et diminue quant à l'intensité de la certitude et de la conviction.' Quelle est la subtilité théologique de cette distinction ?",
+    opts:[
+      "Abou Hanifah veut dire que la Foi est identique chez tous les croyants — savants ou ignorants, fervents ou pécheurs — et qu'il n'y a aucune hiérarchie spirituelle possible",
+      "Les articles de foi (ce qui est cru : Dieu, Ses Attributs, les Prophètes, le Jugement...) sont immuables pour tous les croyants ; mais l'intensité de la certitude, la profondeur de la conviction, varient selon la pratique, la connaissance et la proximité spirituelle",
+      "Cela signifie que la foi diminue quand on pèche et augmente quand on prie — position identique à celle des Hanbali",
+      "Abou Hanifah veut dire que les anges ont exactement la même foi que les humains, ni plus ni moins"
+    ],
+    correct:1,
+    feedback:"Excellent. C'est une distinction d'une grande finesse philosophique. Les sujets de la foi (l'Unicité divine, les Attributs, les Prophètes, la Résurrection, le Paradis et l'Enfer...) sont identiques pour tous les croyants — un savant et un ignorant croient au même Dieu, aux mêmes Prophètes. En ce sens la foi est égale. Mais l'intensité de la certitude (yaqîn) et de la conviction (tasdîq) varie : plus un croyant approfondit sa connaissance et sa pratique, plus sa certitude est vive et profonde. Art. 55 : 'Les Croyants sont équivalents par rapport à la Croyance et au Tawhid, mais de niveaux distincts par rapport aux actions.' C'est ce qui fonde à la fois l'égalité spirituelle fondamentale et la légitimité des hiérarchies de connaissance et de pratique."
+  }
+];
+
+let currentQ=0,score=0,answered=false;
+function renderQuestion(){
+  const q=quizData[currentQ];
+  document.getElementById('qNum').textContent=currentQ+1;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qFeedback').className='quiz-feedback';
+  document.getElementById('qFeedback').textContent='';
+  document.getElementById('qNext').disabled=true;
+  document.getElementById('qStatus').textContent='Sélectionnez une réponse';
+  answered=false;
+  document.getElementById('quizProgressFill').style.width=((currentQ/quizData.length)*100)+'%';
+  const opts=document.getElementById('qOptions');
+  opts.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='qopt';
+    btn.innerHTML=`<span>${opt}</span>`;
+    btn.onclick=()=>selectAnswer(i);
+    opts.appendChild(btn);
+  });
+}
+function selectAnswer(idx){
+  if(answered)return;
+  answered=true;
+  const q=quizData[currentQ];
+  document.querySelectorAll('.qopt').forEach((o,i)=>{
+    if(i===q.correct)o.classList.add('correct');
+    else if(i===idx&&i!==q.correct)o.classList.add('wrong');
+    else o.classList.add('reveal');
+  });
+  const fb=document.getElementById('qFeedback');
+  fb.textContent=q.feedback;fb.classList.add('show');
+  if(idx===q.correct){
+    score++;
+    document.getElementById('scoreDisplay').textContent=score;
+    document.getElementById('qStatus').textContent='✓ Bonne réponse';
+  }else{
+    document.getElementById('qStatus').textContent='✗ Réponse incorrecte';
+  }
+  document.getElementById('qNext').disabled=false;
+  document.getElementById('sidebarScore').textContent=`${score}/${quizData.length}`;
+  document.getElementById('sidebarFill').style.width=`${Math.round((score/quizData.length)*100)}%`;
+  if(currentQ===quizData.length-1)document.getElementById('qNext').textContent='Voir mon score →';
+}
+function nextQuestion(){
+  currentQ++;
+  if(currentQ>=quizData.length){showModal();return;}
+  renderQuestion();
+}
+function showModal(){
+  const msgs=[
+    [0,1,"Relisez les articles 1–16 sur le Tawhid, les Sifât et la Parole divine. Les fondements théologiques méritent une deuxième lecture attentive."],
+    [2,3,"Bonne base. Approfondissez les distinctions bilâ kayf et le statut du grand pécheur (art. 41–47)."],
+    [4,4,"Solide compréhension. La distinction sur l'Imân (art. 54) et le Kasb méritent d'être approfondis."],
+    [5,5,"Très bon niveau. Vous maîtrisez les positions hanafites et leur contexte polémique contre les Mu'tazilah."],
+    [6,6,"Maîtrise excellente. Vous pouvez désormais articuler Al-Fiqh Al-Akbar avec l'histoire du kalam islamique et la philosophie comparative des religions."]
+  ];
+  const msg=msgs.find(m=>score>=m[0]&&score<=m[1]);
+  document.getElementById('modalScore').textContent=`${score}/6`;
+  document.getElementById('modalMsg').textContent=msg?msg[2]:'';
+  document.getElementById('modalOverlay').classList.add('show');
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('show');
+  currentQ=0;score=0;answered=false;
+  document.getElementById('scoreDisplay').textContent='0';
+  document.getElementById('quizProgressFill').style.width='0%';
+  document.getElementById('qNext').textContent='Question suivante →';
+  renderQuestion();
+}
+renderQuestion();
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('sidebarFill').style.width='0%';
+    document.getElementById('conceptFill').style.width='0%';
+  },500);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lettre au Disciple — Al-Ghazâlî</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM — Manuscrit islamique
+   Palette : parchemin / or / vert soufi / encre
+   ═══════════════════════════════════════════ */
+:root {
+  --concrete: #f2ece0;
+  --concrete2: #e8e0d0;
+  --concrete3: #d8cfbc;
+  --ink: #0e0b06;
+  --ink2: #1a1508;
+  --gold: #c8880a;
+  --gold2: #9a6606;
+  --gold-pale: #f5e8c8;
+  --green: #1e6a40;
+  --green2: #145030;
+  --green-pale: #d0ead8;
+  --steel: #3a4a58;
+  --steel2: #28363f;
+  --steel-pale: #d4dde4;
+  --rust: #7a3a10;
+  --dust: #7a7060;
+  --rule: #c4b898;
+  --sidebar: 270px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--concrete);
+  color:var(--ink);
+  font-family:'Libre Baskerville',serif;
+  font-size:17px;
+  line-height:1.75;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ─── CURSOR ─── */
+#cur{
+  width:14px;height:14px;
+  border:2px solid var(--gold);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .25s,height .25s,background .25s,border-color .25s;
+}
+#cur.expand{width:40px;height:40px;background:rgba(200,136,10,.08);border-color:var(--green);}
+
+/* ─── PROGRESS ─── */
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:1002;transition:transform .08s linear;}
+
+/* ═══ SIDEBAR ═══ */
+.snav{
+  position:fixed;left:0;top:0;bottom:0;
+  width:var(--sidebar);
+  background:var(--ink2);
+  z-index:100;
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--gold) transparent;
+}
+
+.snav-brand{
+  padding:2rem 1.8rem 1.8rem;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.snav-kicker{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.8rem;
+}
+
+.snav-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.45rem;font-weight:800;line-height:1;
+  color:#fff;letter-spacing:.02em;text-transform:uppercase;
+}
+
+.snav-authors{
+  font-family:'Libre Baskerville',serif;
+  font-style:italic;font-size:.78rem;
+  color:rgba(255,255,255,.35);margin-top:.4rem;
+}
+
+.snav-year{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.55rem;color:var(--gold);
+  letter-spacing:.1em;margin-top:.5rem;
+}
+
+.snav-lbl{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.48rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.18);
+  padding:.9rem 1.8rem .3rem;
+}
+
+.snav-a{
+  display:flex;align-items:center;gap:.7rem;
+  padding:.42rem 1.8rem;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.8rem;font-weight:500;letter-spacing:.04em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.38);
+  text-decoration:none;
+  border-left:2px solid transparent;
+  transition:all .2s;
+}
+.snav-a:hover{color:rgba(255,255,255,.85);border-left-color:var(--gold);padding-left:2.1rem;}
+.snav-a.on{color:#fff;border-left-color:var(--green);background:rgba(30,106,64,.1);}
+
+.snav-bullet{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.4;flex-shrink:0;}
+.snav-div{height:1px;background:rgba(255,255,255,.04);margin:.6rem 1.8rem;}
+
+.snav-score{margin-top:auto;padding:1.5rem 1.8rem;border-top:1px solid rgba(255,255,255,.05);}
+.snav-score-title{font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:.8rem;}
+.score-bar{height:4px;background:rgba(255,255,255,.06);border-radius:2px;margin:.5rem 0;overflow:hidden;}
+.score-fill{height:100%;border-radius:2px;transition:width 1.5s cubic-bezier(.16,1,.3,1);}
+.score-label{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.1em;color:rgba(255,255,255,.25);margin-bottom:.2rem;}
+
+/* ═══ MAIN ═══ */
+.main{margin-left:var(--sidebar);}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;
+  background:var(--ink);
+  color:#fff;
+  padding:5rem 6rem 4rem;
+  position:relative;overflow:hidden;
+  display:grid;grid-template-rows:1fr auto;
+}
+
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+
+/* Motif arabesque décoratif en arrière-plan */
+.hero-arabesque{
+  position:absolute;right:2rem;top:50%;transform:translateY(-50%);
+  opacity:.04;font-size:28rem;line-height:1;pointer-events:none;
+  color:#fff;font-family:'Libre Baskerville',serif;font-style:italic;
+  user-select:none;
+}
+
+.hero-strate{
+  position:absolute;bottom:0;left:0;right:0;
+  height:6px;
+  background:linear-gradient(90deg,var(--green),var(--gold),var(--green2),var(--gold));
+  opacity:.6;
+}
+
+.hero-tag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2.5rem;
+  opacity:0;animation:fadeUp .7s ease forwards .1s;
+}
+
+.hero-h1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(3.5rem,7.5vw,9.5rem);
+  font-weight:900;line-height:.88;
+  letter-spacing:-.01em;text-transform:uppercase;
+  opacity:0;animation:fadeUp .9s ease forwards .25s;
+}
+
+.hero-h1 .line1{display:block;color:rgba(255,255,255,.3);font-size:.42em;letter-spacing:.12em;font-weight:400;margin-bottom:.5rem;}
+.hero-h1 .line2{display:block;color:#fff;}
+.hero-h1 .line3{display:block;color:#fff;}
+.hero-h1 .line4{display:block;color:var(--gold);}
+
+.hero-rule{width:120px;height:3px;background:linear-gradient(90deg,var(--gold),var(--green));margin:2.5rem 0 2rem;opacity:0;animation:fadeUp .7s ease forwards .5s;}
+
+.hero-sub{
+  max-width:680px;
+  font-size:1.05rem;font-weight:400;font-style:italic;
+  color:rgba(255,255,255,.6);line-height:1.85;
+  opacity:0;animation:fadeUp .8s ease forwards .4s;
+}
+
+.hero-sub strong{color:#fff;font-style:normal;}
+
+.hero-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem;opacity:0;animation:fadeUp .7s ease forwards .7s;}
+
+.chip{font-family:'IBM Plex Mono',monospace;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;padding:.28rem .8rem;border-radius:2px;border:1px solid;}
+.chip-gold{color:var(--gold);border-color:rgba(200,136,10,.4);background:rgba(200,136,10,.08);}
+.chip-green{color:#5ecf95;border-color:rgba(30,106,64,.4);background:rgba(30,106,64,.08);}
+.chip-steel{color:#8aaccc;border-color:rgba(138,172,204,.3);background:rgba(138,172,204,.06);}
+
+.hero-bottom{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding-top:3rem;border-top:1px solid rgba(255,255,255,.07);
+  opacity:0;animation:fadeUp .7s ease forwards .9s;
+}
+
+.hb-label{font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:.4rem;}
+.hb-names{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;line-height:1.1;}
+.hb-names span{color:var(--gold);}
+
+.hero-thesis{text-align:right;max-width:420px;font-family:'Libre Baskerville',serif;font-style:italic;font-size:.92rem;color:rgba(255,255,255,.45);line-height:1.7;}
+.hero-thesis cite{display:block;margin-top:.5rem;font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);}
+
+/* ═══ GENERIC SECTION ═══ */
+.sec{padding:5.5rem 6rem;border-bottom:1px solid var(--rule);}
+.sec.alt{background:var(--concrete2);}
+.sec.dark{background:var(--ink2);color:#fff;}
+.sec.green-bg{background:#0a1f12;color:#fff;}
+.sec.gold-bg{background:#1a1204;color:#fff;}
+
+.sec-eyebrow{display:flex;align-items:center;gap:1.2rem;margin-bottom:3rem;}
+
+.sec-num{font-family:'IBM Plex Mono',monospace;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);background:var(--gold-pale);padding:.28rem .75rem;border-radius:2px;}
+.dark .sec-num,.green-bg .sec-num,.gold-bg .sec-num{background:rgba(200,136,10,.2);color:#e8c060;}
+
+.sec-h2{font-family:'Barlow Condensed',sans-serif;font-size:2.6rem;font-weight:800;letter-spacing:.01em;text-transform:uppercase;line-height:1;}
+.sec-h2 em{color:var(--green);font-style:normal;}
+.dark .sec-h2,.green-bg .sec-h2,.gold-bg .sec-h2{color:#fff;}
+.dark .sec-h2 em,.green-bg .sec-h2 em,.gold-bg .sec-h2 em{color:var(--gold);}
+
+/* ═══ CONCEPT CARDS ═══ */
+.concept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--ink);border:1px solid var(--ink);margin-top:1rem;}
+.concept-card{background:var(--concrete);padding:2.2rem;position:relative;overflow:hidden;cursor:pointer;transition:background .3s;}
+.alt .concept-card{background:var(--concrete2);}
+.concept-card::after{content:attr(data-num);position:absolute;right:.8rem;bottom:-1rem;font-family:'Barlow Condensed',sans-serif;font-size:7rem;font-weight:900;color:rgba(0,0,0,.04);line-height:1;pointer-events:none;}
+.cc-tag{font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);display:block;margin-bottom:.5rem;}
+.cc-title{font-family:'Barlow Condensed',sans-serif;font-size:1.45rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:1.1;margin-bottom:.8rem;}
+.cc-short{font-size:.88rem;color:var(--dust);line-height:1.7;}
+.cc-expand{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1),opacity .4s ease,padding .4s ease;opacity:0;}
+.cc-expand.open { max-height: 2000px; opacity: 1; padding-top: 1rem; }
+.cc-expand-body{font-size:.85rem;color:var(--ink);line-height:1.8;border-top:1px solid var(--rule);padding-top:1rem;}
+.cc-expand-body p{margin-bottom:.7rem;}
+.cc-expand-body p:last-child{margin-bottom:0;}
+.cc-expand-body strong{color:var(--green);font-weight:600;}
+.cc-today{margin-top:.8rem;padding:.8rem 1rem;background:var(--gold-pale);border-left:2px solid var(--gold);font-size:.8rem;font-style:italic;color:var(--rust);line-height:1.6;}
+.cc-today::before{content:'Résonance actuelle → ';font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);display:block;margin-bottom:.2rem;}
+.cc-toggle{display:flex;align-items:center;gap:.5rem;margin-top:1rem;font-family:'IBM Plex Mono',monospace;font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);cursor:pointer;transition:color .2s;}
+.cc-arrow{width:16px;height:16px;border:1px solid var(--gold2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;transition:transform .3s;}
+.open-arrow .cc-arrow{transform:rotate(180deg);}
+.concept-card:hover{background:var(--gold-pale);}
+
+/* ═══ ACCORDION ═══ */
+.accordion{margin-top:1.5rem;}
+.acc-item{border-bottom:1px solid var(--rule);overflow:hidden;}
+.dark .acc-item,.green-bg .acc-item,.gold-bg .acc-item{border-color:rgba(255,255,255,.08);}
+.acc-head{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 0;cursor:pointer;transition:color .2s;user-select:none;}
+.acc-head:hover .acc-title{color:var(--green2);}
+.dark .acc-head:hover .acc-title,.green-bg .acc-head:hover .acc-title,.gold-bg .acc-head:hover .acc-title{color:var(--gold);}
+.acc-title{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;transition:color .2s;}
+.dark .acc-title,.green-bg .acc-title,.gold-bg .acc-title{color:#fff;}
+.acc-icon{width:28px;height:28px;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;color:var(--gold2);}
+.dark .acc-icon,.green-bg .acc-icon,.gold-bg .acc-icon{border-color:rgba(255,255,255,.12);color:var(--gold);}
+.acc-item.open .acc-icon{transform:rotate(45deg);background:var(--green2);color:#fff;border-color:var(--green2);}
+.dark .acc-item.open .acc-icon,.green-bg .acc-item.open .acc-icon,.gold-bg .acc-item.open .acc-icon{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1);}
+.acc-item.open .acc-body{max-height:1400px;}
+.acc-inner{padding:0 0 2rem;font-size:.9rem;color:#3a3530;line-height:1.85;}
+.dark .acc-inner,.green-bg .acc-inner,.gold-bg .acc-inner{color:rgba(255,255,255,.65);}
+.acc-inner p{margin-bottom:.9rem;}
+.acc-inner p:last-child{margin-bottom:0;}
+.acc-inner strong{color:var(--ink);font-weight:600;}
+.dark .acc-inner strong,.green-bg .acc-inner strong,.gold-bg .acc-inner strong{color:#fff;}
+.acc-inner em{font-style:italic;color:var(--green2);}
+.dark .acc-inner em,.green-bg .acc-inner em,.gold-bg .acc-inner em{color:var(--gold);}
+
+/* ═══ PULL QUOTES ═══ */
+.pq{padding:3rem 4rem;margin:3rem 0;position:relative;overflow:hidden;}
+.pq.green{background:#0a1f12;color:#fff;border-left:4px solid var(--gold);}
+.pq.gold{background:#1a1204;color:#fff;}
+.pq.dark{background:var(--ink2);color:#fff;}
+.pq::before{content:'\201C';position:absolute;top:-2rem;left:2rem;font-family:'Libre Baskerville',serif;font-size:14rem;line-height:1;opacity:.08;pointer-events:none;color:#fff;}
+.pq p{font-family:'Libre Baskerville',serif;font-size:1.4rem;font-style:italic;font-weight:400;line-height:1.65;position:relative;z-index:1;}
+.pq cite{display:block;margin-top:1.2rem;font-family:'IBM Plex Mono',monospace;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;font-style:normal;color:rgba(255,255,255,.4);}
+.pq.green cite,.pq.gold cite{color:var(--gold);}
+
+/* ═══ CONSEILS CARDS (4+4) ═══ */
+.conseil-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--rule);border:1px solid var(--rule);margin-top:2rem;}
+.conseil-card{padding:2rem 2.5rem;position:relative;}
+.conseil-card.do{background:var(--green-pale);}
+.conseil-card.dont{background:var(--gold-pale);}
+.conseil-num{font-family:'IBM Plex Mono',monospace;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:.5rem;}
+.conseil-card.do .conseil-num{color:var(--green2);}
+.conseil-card.dont .conseil-num{color:var(--gold2);}
+.conseil-title{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.6rem;line-height:1.1;}
+.conseil-card.do .conseil-title{color:var(--green2);}
+.conseil-card.dont .conseil-title{color:var(--rust);}
+.conseil-body{font-size:.86rem;color:#3a3530;line-height:1.75;}
+
+/* ═══ TIMELINE ═══ */
+.timeline-container{position:relative;padding-left:3rem;margin-top:2rem;}
+.timeline-container::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),var(--green),var(--steel));}
+.tl-item{position:relative;margin-bottom:2.5rem;opacity:0;transform:translateX(-20px);transition:opacity .6s ease,transform .6s ease;}
+.tl-item.tl-visible{opacity:1;transform:none;}
+.tl-dot{position:absolute;left:-2.75rem;top:.35rem;width:16px;height:16px;border-radius:50%;border:2px solid;background:var(--concrete);transition:transform .3s,background .3s;}
+.alt .tl-dot{background:var(--concrete2);}
+.tl-item:hover .tl-dot{transform:scale(1.4);background:var(--gold2);}
+.tl-dot.gold{border-color:var(--gold);}
+.tl-dot.green{border-color:var(--green);}
+.tl-dot.steel{border-color:var(--steel);}
+.tl-year{font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dust);margin-bottom:.3rem;}
+.tl-title{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem;}
+.tl-body{font-size:.88rem;color:var(--dust);line-height:1.75;}
+.tl-body strong{color:var(--ink);font-weight:600;}
+
+/* ═══ STRATE INDICATOR ═══ */
+.strates-row{display:flex;gap:0;margin-top:1.5rem;border:1px solid var(--rule);overflow:hidden;}
+.strate{flex:1;padding:1.2rem 1.5rem;position:relative;border-right:1px solid var(--rule);transition:background .3s;}
+.strate:last-child{border-right:none;}
+.strate:hover{background:var(--gold-pale);}
+.strate-label{font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dust);margin-bottom:.4rem;}
+.strate-name{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);line-height:1.2;}
+.strate-color{position:absolute;bottom:0;left:0;right:0;height:3px;}
+
+/* ═══ GLOSSAIRE ═══ */
+.glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--rule);border:1px solid var(--rule);}
+.gi{background:var(--concrete);padding:2rem 2.5rem;position:relative;overflow:hidden;transition:background .3s;}
+.alt .gi{background:var(--concrete2);}
+.gi:hover{background:var(--gold-pale);}
+.gi::after{content:attr(data-g);position:absolute;right:1rem;bottom:-1rem;font-family:'Barlow Condensed',sans-serif;font-size:8rem;font-weight:900;color:rgba(0,0,0,.04);line-height:1;pointer-events:none;}
+.gi-src{font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);display:block;margin-bottom:.3rem;}
+.gi-term{font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;margin-bottom:.7rem;line-height:1.1;}
+.gi-def{font-size:.88rem;color:#3a3530;line-height:1.78;margin-bottom:.7rem;}
+.gi-now{padding:.65rem 1rem;background:rgba(200,136,10,.1);border-left:2px solid var(--gold);font-style:italic;font-size:.8rem;color:var(--rust);line-height:1.6;}
+.gi-now::before{content:'Enjeu → ';font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);display:block;margin-bottom:.2rem;}
+
+/* ═══ SCHÉMA ═══ */
+.schema-wrap{background:var(--ink);border:1px solid rgba(255,255,255,.06);padding:3rem 2rem 2rem;margin-top:2rem;position:relative;}
+.schema-wrap svg text{font-family:'IBM Plex Mono',monospace;}
+
+/* ═══ RÉFLEXION ═══ */
+.qstack{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05);margin-top:1.5rem;}
+.qi{background:rgba(255,255,255,.02);padding:2rem 2.5rem;display:grid;grid-template-columns:60px 1fr;gap:1.5rem;align-items:start;transition:background .3s;border-left:3px solid transparent;}
+.qi:hover{background:rgba(200,136,10,.06);border-left-color:var(--gold);}
+.qi-n{font-family:'IBM Plex Mono',monospace;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);padding-top:.2rem;}
+.qi-t{font-family:'Libre Baskerville',serif;font-size:1.05rem;font-style:italic;color:#fff;line-height:1.7;margin-bottom:.5rem;}
+.qi-hint{font-family:'IBM Plex Mono',monospace;font-size:.58rem;color:rgba(255,255,255,.28);line-height:1.65;}
+.qi-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem;}
+.qi-tag{font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(200,136,10,.3);color:var(--gold);padding:.18rem .55rem;border-radius:2px;}
+
+/* ═══ QUIZ ═══ */
+.quiz-wrap{background:var(--ink);color:#fff;padding:4rem 5rem;margin-top:2rem;position:relative;overflow:hidden;}
+.quiz-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--gold),var(--green));}
+.quiz-title{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
+.quiz-meta{font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:2rem;}
+.quiz-progress-bar{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-bottom:2.5rem;overflow:hidden;}
+.quiz-progress-fill{height:100%;background:var(--gold);transition:width .5s ease;}
+.quiz-question{font-family:'Libre Baskerville',serif;font-size:1.25rem;font-style:italic;color:#fff;line-height:1.6;margin-bottom:2rem;}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.qopt{padding:1.2rem 1.5rem;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02);cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:.92rem;font-weight:500;letter-spacing:.04em;color:rgba(255,255,255,.7);text-transform:uppercase;transition:all .2s;text-align:left;position:relative;overflow:hidden;}
+.qopt::before{content:'';position:absolute;inset:0;background:var(--green2);transform:scaleX(0);transform-origin:left;transition:transform .3s ease;z-index:0;}
+.qopt:hover{color:#fff;border-color:var(--gold);}
+.qopt:hover::before{transform:scaleX(1);}
+.qopt span{position:relative;z-index:1;}
+.qopt.correct{background:rgba(30,120,50,.3);border-color:#4a9a60;color:#7dd89a;}
+.qopt.wrong{background:rgba(180,40,30,.3);border-color:#b02018;color:#f08880;}
+.qopt.reveal{background:rgba(30,120,50,.15);border-color:#4a9a60;color:#7dd89a;}
+.quiz-feedback{margin-top:1.5rem;padding:1.2rem 1.5rem;background:rgba(255,255,255,.04);border-left:3px solid var(--gold);font-size:.9rem;color:rgba(255,255,255,.7);line-height:1.7;display:none;}
+.quiz-feedback.show{display:block;}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;}
+.quiz-btn{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.7rem 2rem;border:none;background:var(--green2);color:#fff;cursor:pointer;transition:background .2s;}
+.quiz-btn:hover{background:var(--green);}
+.quiz-btn:disabled{opacity:.3;cursor:not-allowed;}
+.quiz-counter{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.15em;color:rgba(255,255,255,.3);}
+.quiz-status{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.12em;color:rgba(255,255,255,.35);}
+
+/* ═══ MODAL ═══ */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.show{opacity:1;pointer-events:all;}
+.modal{background:var(--ink2);color:#fff;padding:4rem;max-width:560px;width:90%;position:relative;border-top:4px solid var(--gold);}
+.modal-title{font-family:'Barlow Condensed',sans-serif;font-size:2.5rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem;}
+.modal-score{font-family:'Barlow Condensed',sans-serif;font-size:5rem;font-weight:900;color:var(--gold);line-height:1;margin:1.5rem 0;}
+.modal-msg{font-style:italic;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:2rem;}
+.modal-close{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.7rem 2rem;border:none;background:var(--green2);color:#fff;cursor:pointer;}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  :root{--sidebar:0px}
+  .snav{display:none}
+  .main{margin-left:0}
+  .hero{padding:3rem 2rem 3rem}
+  .sec{padding:3.5rem 2rem}
+  .concept-grid{grid-template-columns:1fr}
+  .glos-grid{grid-template-columns:1fr}
+  .conseil-grid{grid-template-columns:1fr}
+  .quiz-options{grid-template-columns:1fr}
+  .pq{padding:2rem}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="prog"></div>
+
+<!-- ═══════════════════ SIDEBAR ═══════════════════ -->
+<nav class="snav">
+  <div class="snav-brand">
+    <div class="snav-kicker">Fiche de lecture</div>
+    <div class="snav-title">Lettre au<br>Disciple</div>
+    <div class="snav-authors">Al-Ghazâlî</div>
+    <div class="snav-year">Ayyuhal Walad · ~1106 E.C.</div>
+  </div>
+
+  <div class="snav-lbl">Navigation</div>
+  <a href="#contexte" class="snav-a"><span class="snav-bullet"></span>Contexte & genèse</a>
+  <a href="#these" class="snav-a"><span class="snav-bullet"></span>Thèse centrale</a>
+  <a href="#structure" class="snav-a"><span class="snav-bullet"></span>Structure du livre</a>
+  <a href="#concepts" class="snav-a"><span class="snav-bullet"></span>Concepts clés</a>
+  <a href="#conseils" class="snav-a"><span class="snav-bullet"></span>Les huit conseils</a>
+  <a href="#glossaire" class="snav-a"><span class="snav-bullet"></span>Glossaire complet</a>
+  <a href="#schema" class="snav-a"><span class="snav-bullet"></span>Schéma conceptuel</a>
+  <a href="#quiz" class="snav-a"><span class="snav-bullet"></span>Quiz interactif</a>
+  <a href="#reflexion" class="snav-a"><span class="snav-bullet"></span>Questions de réflexion</a>
+
+  <div class="snav-div"></div>
+  <div class="snav-lbl">Progression</div>
+
+  <div class="snav-score">
+    <div class="snav-score-title">Quiz — score actuel</div>
+    <div class="score-label"><span>Score</span><span id="sidebarScore">0/6</span></div>
+    <div class="score-bar"><div class="score-fill" id="sidebarFill" style="background:var(--gold);width:0%"></div></div>
+    <div class="score-label"><span>Concepts explorés</span><span id="conceptCount">0/7</span></div>
+    <div class="score-bar"><div class="score-fill" id="conceptFill" style="background:var(--green);width:0%"></div></div>
+  </div>
+</nav>
+
+<!-- ═══════════════════ MAIN ═══════════════════ -->
+<div class="main">
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="top">
+    <div class="hero-arabesque">ع</div>
+    <div class="hero-strate"></div>
+
+    <div>
+      <div class="hero-tag">Fiche pédagogique · Spiritualité islamique / Éthique soufie · Série « Grandes œuvres »</div>
+      <h1 class="hero-h1">
+        <span class="line1">Al-Ghazâlî · Ayyuhal Walad</span>
+        <span class="line2">Lettre</span>
+        <span class="line3">au Dis</span>
+        <span class="line4">ciple</span>
+      </h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">
+        <strong>La connaissance sans pratique est folie. La pratique sans connaissance, inutilité.</strong><br>
+        Vers 1106, à la fin de sa vie, l'Imâm Al-Ghazâlî répond à un ancien étudiant qui, après des années d'études, lui demande l'essentiel. En quelques feuillets fulgurants, il condense toute sa sagesse : la science ne vaut que si elle transforme l'âme, rapproche de Dieu et se traduit en actes. C'est le bréviaire du parfait disciple.
+      </p>
+      <div class="hero-chips">
+        <span class="chip chip-gold">Éthique islamique</span>
+        <span class="chip chip-green">Tasawwuf / Soufisme</span>
+        <span class="chip chip-steel">Science & action</span>
+        <span class="chip chip-gold">Direction spirituelle</span>
+        <span class="chip chip-green">Sincérité (Ikhlâs)</span>
+        <span class="chip chip-steel">Confiance en Dieu (Tawakkul)</span>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <div>
+        <div class="hb-label">Auteur</div>
+        <div class="hb-names">Al-<span>Ghazâlî</span></div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.12em;color:rgba(255,255,255,.3);margin-top:.4rem;">Épître · ~1106 E.C. · Tûs, Khorâsân · Éd. française : traduction de l'arabe</div>
+      </div>
+      <div class="hero-thesis">
+        « Mon fils, la science sans action est folie, et l'action sans science est inutilité. »
+        <cite>— Lettre au disciple</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTEXTE ─── -->
+  <section class="sec" id="contexte">
+    <div class="sec-eyebrow">
+      <span class="sec-num">§ 01</span>
+      <h2 class="sec-h2">Contexte <em>&amp;</em> Genèse</h2>
+    </div>
+
+    <div style="max-width:820px;">
+      <p style="margin-bottom:1.5rem;">
+        <em>Ayyuhal Walad</em> (« Ô mon fils ! ») est une épître brève mais d'une densité spirituelle exceptionnelle. Al-Ghazâlî (1058–1111) l'écrit à la fin de sa vie, lors de son retour à Tûs après des années de retraite mystique. Un ancien disciple lui a adressé une longue lettre lui demandant de résumer pour lui l'essentiel : que retenir de toute la science accumulée ? Comment orienter sa vie ?
+      </p>
+      <p style="margin-bottom:2.5rem;">
+        Ce n'est pas un traité systématique — c'est une <strong>lettre vivante</strong>, adressée à un homme réel, que Ghazâlî n'identifie pas mais qui incarne tous les étudiants en sciences religieuses tentés de rester dans la théorie sans passer à la pratique. Le texte fonctionne comme un miroir : chaque lecteur y trouve son propre portrait.
+      </p>
+
+      <div class="timeline-container">
+        <div class="tl-item">
+          <div class="tl-dot gold"></div>
+          <div class="tl-year">1058</div>
+          <div class="tl-title">Naissance à Tûs, Khorâsân (Iran)</div>
+          <div class="tl-body">Al-Ghazâlî naît dans une famille modeste. Très tôt orphelin, il est confié à un maître soufi avant de commencer des études formelles en jurisprudence et théologie.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-year">1084–1091</div>
+          <div class="tl-title">Professeur à la Nizâmiyyah de Bagdad</div>
+          <div class="tl-body">Au sommet de sa carrière, il enseigne à la plus prestigieuse université de son époque. Il jouit d'une immense renommée — et d'une <strong>profonde insatisfaction intérieure</strong>. La crise spirituelle qui suit va transformer sa vie.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot gold"></div>
+          <div class="tl-year">1091–1095</div>
+          <div class="tl-title">Crise mystique et retraite</div>
+          <div class="tl-body">Atteint d'une paralysie de la parole qu'il interprète comme un signe divin, il abandonne tout — chaire, fortune, réputation — et part en pèlerinage, puis en retraite de dix ans entre Damas, Jérusalem, la Mecque et l'Égypte. Il cherche la certitude que seule l'expérience intérieure peut donner.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-year">~1095–1097</div>
+          <div class="tl-title">Rédaction de l'Ihyâ' 'Ulûm Al-Dîn</div>
+          <div class="tl-body">Chef-d'œuvre de la pensée islamique : <em>La Revivification des Sciences de la Religion</em>, en quatre parties, réconcilie jurisprudence, théologie, éthique et mysticisme. <strong>La Lettre au disciple est un condensé de l'Ihyâ', pour un seul homme.</strong></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot gold"></div>
+          <div class="tl-year">~1106</div>
+          <div class="tl-title">Rédaction de la Lettre au disciple</div>
+          <div class="tl-body">De retour à Tûs, dans une petite maison de retraite pour soufis qu'il a fondée, Al-Ghazâlî répond à son ancien étudiant. C'est l'un de ses derniers écrits, le plus intime, le plus personnel. Il ne théorise plus : il transmet.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-year">1111</div>
+          <div class="tl-title">Mort à Tûs, à 53 ans</div>
+          <div class="tl-body">Les témoignages rapportent qu'à son décès, Al-Ghazâlî avait posé devant lui le Sahîh de Bukhâri et le <em>Seigneur des prophètes</em> — il mourut, disent ses proches, souriant, dans une paix profonde.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── THÈSE ─── -->
+  <section class="sec alt" id="these">
+    <div class="sec-eyebrow">
+      <span class="sec-num">§ 02</span>
+      <h2 class="sec-h2">Thèse <em>Centrale</em></h2>
+    </div>
+
+    <div style="max-width:820px;margin-bottom:2.5rem;">
+      <p style="margin-bottom:1.5rem;">
+        L'épître repose sur une conviction unique, formulée dès les premières lignes et martelée tout au long du texte : <strong>la science (´ilm) n'est utile que si elle engendre l'action (´amal)</strong>. Non pas n'importe quelle action — mais une pratique cohérente avec la Loi divine, accomplie dans la sincérité du cœur (<em>ikhlâs</em>), orientée vers Dieu et non vers la gloire humaine.
+      </p>
+      <p>
+        Al-Ghazâlî s'adresse à un type précis d'homme : le savant qui a accumulé une érudition considérable en jurisprudence, théologie, philosophie, logique — et qui croit que cette science suffit à son salut. C'est l'illusion des philosophes, dit-il. La science sans transformation intérieure n'est pas seulement inutile : elle sera invoquée <em>contre</em> le savant le Jour du Jugement.
+      </p>
+    </div>
+
+    <div class="pq green">
+      <p>« Connaissance sans pratique est folie ! Pratique sans connaissance, inutilité. Sache que si la science ne t'éloigne pas aujourd'hui des choses défendues et ne t'invite pas à la soumission, elle ne te gardera pas davantage demain du feu de l'Enfer. »</p>
+      <cite>— Lettre au disciple</cite>
+    </div>
+
+    <div style="max-width:820px;margin-top:2.5rem;">
+      <p style="margin-bottom:1rem;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green2);">Les trois conditions d'une science vraiment utile :</p>
+      <div class="strates-row">
+        <div class="strate">
+          <div class="strate-label">Condition 1</div>
+          <div class="strate-name">Science + Action</div>
+          <div style="font-size:.82rem;color:var(--dust);margin-top:.4rem;line-height:1.6;">Apprendre pour mettre en pratique. La science est une arme : elle ne protège que si on s'en sert. Cent mille problèmes théoriques appris par cœur sans mise en pratique ne valent rien.</div>
+          <div class="strate-color" style="background:var(--green);"></div>
+        </div>
+        <div class="strate">
+          <div class="strate-label">Condition 2</div>
+          <div class="strate-name">Sincérité (Ikhlâs)</div>
+          <div style="font-size:.82rem;color:var(--dust);margin-top:.4rem;line-height:1.6;">Toutes tes actions doivent être <em>pour Dieu</em>. Si tu étudies pour le prestige, la gloire ou l'argent, la science se retourne contre toi. L'intention compte autant que l'acte.</div>
+          <div class="strate-color" style="background:var(--gold);"></div>
+        </div>
+        <div class="strate">
+          <div class="strate-label">Condition 3</div>
+          <div class="strate-name">Conformité à la Loi</div>
+          <div style="font-size:.82rem;color:var(--dust);margin-top:.4rem;line-height:1.6;">Toute pratique doit être conforme à la Sharî'a. Science et action qui s'écartent des normes révélées sont des égarements, même si elles ont l'apparence de la dévotion.</div>
+          <div class="strate-color" style="background:var(--steel);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STRUCTURE ─── -->
+  <section class="sec dark" id="structure">
+    <div class="sec-eyebrow">
+      <span class="sec-num">§ 03</span>
+      <h2 class="sec-h2">Structure <em>du Texte</em></h2>
+    </div>
+
+    <p style="color:rgba(255,255,255,.55);max-width:640px;margin-bottom:2rem;font-size:.9rem;line-height:1.8;">
+      Le texte n'est pas divisé en chapitres formels — c'est une lettre, écrite à la première personne, entrecoupée de récits, de citations coraniques, de hadîths et d'exemples vivants. On peut distinguer cinq grandes séquences.
+    </p>
+
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">
+          <div class="acc-title">Séquence 1 — L'interpellation initiale</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <p>Ghazâlî commence par une question sèche : <em>« Qu'as-tu donc appris durant tant d'années ? »</em> C'est un coup de théâtre. Le disciple a passé des années à accumuler de la science — et son maître lui demande ce qu'il en a retiré de concret. Si les préceptes prophétiques ne lui ont rien apporté, à quoi bon sa propre lettre ?</p>
+            <p>Puis il rappelle une sentence du Prophète : celui qui perd une heure de son existence pour autre chose que l'adoration mérite un long regret. Celui qui dépasse la quarantaine sans que ses bonnes actions ne l'emportent sur ses mauvaises <strong>doit s'attendre au feu</strong>. L'urgence est posée d'emblée.</p>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">
+          <div class="acc-title">Séquence 2 — Science sans action : l'illusion des philosophes</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <p>C'est le cœur théorique de la lettre. Ghazâlî cible ceux qui croient que leur salut dépend de leur science abstraite, qu'ils peuvent se passer d'agir. Il appelle cela « l'opinion des philosophes ». Il oppose à cette illusion trois métaphores frappantes :</p>
+            <p><strong>Le guerrier aux dix sabres :</strong> porter dix sabres hindous ne protège pas si on ne les brandit pas face au lion. La science est une arme — elle doit être utilisée.</p>
+            <p><strong>Le malade et son remède :</strong> connaître le nom du médicament ne guérit pas. Il faut le prendre. Connaître la vérité religieuse sans la pratiquer, c'est savoir le nom du remède sans l'avaler.</p>
+            <p><strong>Junayd al-Baghdâdî :</strong> après sa mort, ce grand maître soufi apparut en songe et dit : « Les belles phrases ont été vaines et les formules mystérieuses stériles. Rien ne nous a été utile que les quelques prières rituelles accomplies au sein même de la nuit. »</p>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">
+          <div class="acc-title">Séquence 3 — Les quatre obligations du chercheur de vérité</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <p>Ghazâlî résume la voie spirituelle en quatre obligations fondamentales :</p>
+            <p><strong>1. Une foi saine (croyance correcte sans hérésie)</strong> — point de départ sans lequel rien n'est possible.</p>
+            <p><strong>2. Un repentir sincère (tawba nasûh)</strong> — un retour vers Dieu après lequel on ne retourne plus au péché.</p>
+            <p><strong>3. Réconciliation avec ses adversaires</strong> — s'assurer que personne ne peut te réclamer un droit lésé. La relation aux autres humains est inséparable de la relation à Dieu.</p>
+            <p><strong>4. L'acquisition du savoir nécessaire à l'action</strong> — apprendre ce qui permet d'accomplir les obligations divines, puis les sciences qui aident au salut de l'âme.</p>
+            <p>Il illustre ce programme par le récit du maître <strong>Hâtim al-Asamm</strong>, qui, après trente ans auprès de son maître Saqîq al-Balkhî, résuma tout son acquis en huit bénéfices pratiques — chacun ancré dans une méditation d'un verset coranique.</p>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">
+          <div class="acc-title">Séquence 4 — Les huit conseils pratiques (4 à pratiquer, 4 à éviter)</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <p>C'est la partie la plus concrète et la plus pratique de la lettre. Ghazâlî donne <strong>huit conseils précis</strong>, formant le cœur du bréviaire du disciple. Quatre choses à <em>éviter absolument</em> :</p>
+            <p><strong>1. La dispute stérile</strong> — source de tous les vices (hypocrisie, jalousie, orgueil). N'est permis que le débat sincère dans le seul but de faire apparaître la vérité, en privé de préférence.</p>
+            <p><strong>2. La prétention à prêcher</strong> — sans joindre l'exemple à la parole, le sermonneur est plus dangereux que Satan. Il faut d'abord s'instruire soi-même avant d'instruire les autres.</p>
+            <p><strong>3. La fréquentation des princes et sultans</strong> — leur société est une source de corruption de la religion. Si on y est contraint, ne jamais les flatter : Dieu se courrousse quand on loue les oppresseurs.</p>
+            <p><strong>4. L'acceptation des dons des sultans</strong> — même licites, ils entraînent l'amour de ceux qui les donnent, ce qui conduit à souhaiter leur longévité — et donc à désirer que l'injustice se perpétue.</p>
+            <p>Et quatre choses à <em>pratiquer</em> (développées dans la Séquence 5).</p>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head" onclick="toggleAcc(this)">
+          <div class="acc-title">Séquence 5 — Les quatre pratiques et la prière finale</div>
+          <div class="acc-icon">+</div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-inner">
+            <p>Les quatre conduites à adopter :</p>
+            <p><strong>1. Traiter Dieu comme on voudrait que son serviteur nous traite</strong> — ce qu'on n'accepterait pas d'un serviteur, ne pas le faire devant Dieu.</p>
+            <p><strong>2. Faire aux autres ce qu'on voudrait qu'ils nous fassent</strong> — la foi d'un homme n'est parfaite que lorsqu'il désire pour autrui ce qu'il aime pour lui-même.</p>
+            <p><strong>3. Orienter la science vers la purification du cœur et de l'âme</strong> — si tu savais qu'il ne te reste qu'une semaine à vivre, tu n'étudierais ni jurisprudence ni controverse, mais tu t'occuperais à surveiller ton cœur et à purifier ton âme.</p>
+            <p><strong>4. N'amasser que le nécessaire pour une année</strong> — ne pas thésauriser. Le Prophète lui-même ne réservait de provisions annuelles qu'aux épouses dont le cœur était faible ; aux autres, il suffisait d'un jour ou d'une demi-journée.</p>
+            <p>La lettre se conclut par une longue <strong>prière (du'â')</strong> que Ghazâlî recommande de réciter après chaque prière rituelle — condensant en supplications tout ce qui précède : demande de protection, de sincérité, de paix intérieure, d'une fin heureuse.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONCEPTS CLÉS ─── -->
+  <section class="sec alt" id="concepts">
+    <div class="sec-eyebrow">
+      <span class="sec-num">§ 04</span>
+      <h2 class="sec-h2">Concepts <em>Clés</em></h2>
+    </div>
+
+    <p style="max-width:680px;margin-bottom:2rem;color:var(--dust);font-size:.9rem;line-height:1.8;">
+      Cliquez sur chaque carte pour découvrir l'analyse complète et les résonances contemporaines du concept.
+    </p>
+
+    <div class="concept-grid">
+      <div class="concept-card" data-num="01" onclick="toggleCard(this)">
+        <span class="cc-tag">Concept fondamental · 01</span>
+        <div class="cc-title">'Ilm — La Science</div>
+        <div class="cc-short">Non l'accumulation de connaissances, mais le savoir qui oriente vers Dieu et se traduit en actes. Sans cela, elle se retourne contre celui qui la possède.</div>
+        <div class="cc-expand">
+          <div class="cc-expand-body">
+            <p>Chez Al-Ghazâlî, la science (<em>'ilm</em>) n'est pas neutre. Elle est une voie — ou un piège. La science qui conduit à l'action pieuse, à la purification du cœur et à l'obéissance divine est une science bénéfique. Celle qui conduit au prestige, à la vanité intellectuelle ou à l'accumulation encyclopédique sans effet sur le comportement est non seulement inutile : elle sera <strong>une preuve accablante le Jour du Jugement</strong>.</p>
+            <p>Ghazâlî distingue implicitement plusieurs types de sciences : les sciences obligatoires (<em>fard 'ayn</em>) pour chaque individu — notamment la science des états du cœur, de la purification intérieure — et les sciences collectives (<em>fard kifâya</em>) qui suffisent si une partie de la communauté les possède. Paradoxalement, les savants se concentrent souvent sur les secondes en négligeant les premières.</p>
+            <div class="cc-today">Dans un contexte de surinformation et de formation académique souvent déconnectée de la pratique, cette critique du savoir-vitrine reste d'une actualité saisissante : le diplôme sans transformation intérieure, le savoir-faire sans savoir-être.</div>
+          </div>
+        </div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))">
+          <div class="cc-arrow">↓</div>
+          <span>Lire l'analyse</span>
+        </div>
+      </div>
+
+      <div class="concept-card" data-num="02" onclick="toggleCard(this)">
+        <span class="cc-tag">Concept fondamental · 02</span>
+        <div class="cc-title">'Amal — L'Action</div>
+        <div class="cc-short">La mise en pratique de la science dans le respect de la Loi divine. Sans 'amal, le 'ilm est une arme qu'on porte sans jamais s'en servir.</div>
+        <div class="cc-expand">
+          <div class="cc-expand-body">
+            <p>L'<em>'amal</em> (l'action) est ce qui donne à la science sa valeur réelle. Mais Ghazâlî précise : toute action ne se vaut pas. L'action doit être <strong>conforme à la Loi</strong> (la Sharî'a) — c'est-à-dire fondée sur les ordres et interdictions divins, dans leurs formes prescrites. Une prière accomplie avec un vêtement volé a l'apparence de l'adoration mais constitue en fait un péché.</p>
+            <p>La formule centrale est celle du Prophète citée dans la lettre : <em>« Travaille pour la vie d'ici-bas dans la mesure où tu y séjourneras ; travaille pour l'au-delà dans la mesure où tu dois y demeurer. »</em> L'action est proportionnée à la durée des séjours — et si l'ici-bas est éphémère tandis que l'au-delà est éternel, la priorité est claire.</p>
+            <div class="cc-today">La dialectique 'ilm/'amal rappelle le débat contemporain entre formation théorique et compétences pratiques, mais aussi, dans un cadre plus large, la critique de l'intellectualisme qui produit des analyses sans transformation du réel.</div>
+          </div>
+        </div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))">
+          <div class="cc-arrow">↓</div>
+          <span>Lire l'analyse</span>
+        </div>
+      </div>
+
+      <div class="concept-card" data-num="03" onclick="toggleCard(this)">
+        <span class="cc-tag">Concept fondamental · 03</span>
+        <div class="cc-title">Ikhlâs — La Sincérité</div>
+        <div class="cc-short">Que toutes tes actions soient pour Allah ﷻ. Ne pas se réjouir des louanges ni se soucier des blâmes. L'antidote au riyâ' (l'hypocrisie).</div>
+        <div class="cc-expand">
+          <div class="cc-expand-body">
+            <p>L'<em>ikhlâs</em> (la sincérité, la pureté d'intention) est la condition qui fait qu'une action a une valeur spirituelle. Ghazâlî explique que le <em>riyâ'</em> (l'hypocrisie, le fait d'agir pour être vu) naît de la tendance à attribuer du pouvoir aux autres — à croire que leur regard, leur louange ou leur blâme ont une réelle importance.</p>
+            <p>Le remède qu'il propose est étonnamment pragmatique : traiter les autres comme des <em>objets sans pouvoir propre</em> d'accorder ou de refuser quelque chose. Si tu réalises que les autres ne contrôlent pas ton bonheur ou ton malheur, leur approbation perd de son emprise. <strong>On ne peut être sincère envers Dieu que si on cesse de dépendre du regard humain.</strong></p>
+            <div class="cc-today">La notion d'ikhlâs dialogue avec les analyses contemporaines sur l'économie de l'attention et les réseaux sociaux : le culte du like, la performance de la vertu en ligne, la valorisation du signal d'appartenance plutôt que de la pratique réelle.</div>
+          </div>
+        </div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))">
+          <div class="cc-arrow">↓</div>
+          <span>Lire l'analyse</span>
+        </div>
+      </div>
+
+      <div class="concept-card" data-num="04" onclick="toggleCard(this)">
+        <span class="cc-tag">Concept fondamental · 04</span>
+        <div class="cc-title">Tawakkul — Confiance en Dieu</div>
+        <div class="cc-short">La conviction inébranlable que ce qui est écrit pour toi t'atteindra et que ce qui ne l'est pas ne t'atteindra jamais, quoi qu'il arrive.</div>
+        <div class="cc-expand">
+          <div class="cc-expand-body">
+            <p>Le <em>tawakkul</em> n'est pas la passivité — c'est la confiance active, celle qui libère de l'anxiété existentielle sur l'avenir et les ressources. Ghazâlî le définit précisément : croire fermement que ce qui a été décrété pour toi t'atteindra inévitablement, même si l'univers entier conspirait à t'en priver ; et que ce qui n'est pas écrit pour toi ne t'atteindra pas, même si toute la création t'aidait.</p>
+            <p>Cette conviction libère l'énergie dépensée à thésauriser, à séduire les puissants, à accumuler des garanties matérielles. <strong>Ghazâlî en tire une conséquence radicale</strong> : ne jamais accepter les dons des sultans, car cela crée une dépendance à leur bonne grâce — ce qui est précisément l'opposé du tawakkul.</p>
+            <div class="cc-today">Le tawakkul résonne avec les débats contemporains sur l'anxiété de performance, la gestion du risque obsessionnelle et l'incapacité à accepter l'incertitude — pathologies typiques des sociétés de l'optimisation permanente.</div>
+          </div>
+        </div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))">
+          <div class="cc-arrow">↓</div>
+          <span>Lire l'analyse</span>
+        </div>
+      </div>
+
+      <div class="concept-card" data-num="05" onclick="toggleCard(this)">
+        <span class="cc-tag">Concept fondamental · 05</span>
+        <div class="cc-title">Le Maître spirituel (Cheikh)</div>
+        <div class="cc-short">Indispensable guide sur la voie : il extirpe les mauvais penchants comme le laboureur déracine les épines, et les remplace par de bonnes habitudes.</div>
+        <div class="cc-expand">
+          <div class="cc-expand-body">
+            <p>Al-Ghazâlî est très clair : on ne peut suivre la voie spirituelle sans un <strong>maître compétent et qualifié</strong>. Ce maître tient lieu du Prophète — qui lui-même a été envoyé pour guider. Mais tous les savants ne peuvent pas être des guides spirituels. Ghazâlî donne les critères d'un vrai maître : il s'est détourné de l'amour du monde et des honneurs, il a lui-même suivi un maître dont la chaîne remonte au Prophète, il pratique l'ascèse (peu manger, peu dormir, peu parler), et il incarne les vertus morales — patience, humilité, sincérité, calme.</p>
+            <p>Ce maître authentique est rare — <em>plus rare que le soufre rouge</em>. Mais celui qui a le bonheur d'en trouver un doit le respecter intérieurement et extérieurement, sans jamais le contredire ni simuler une adhésion que son cœur ne partage pas.</p>
+            <div class="cc-today">La relation maître-disciple structure toutes les traditions contemplatives (direction spirituelle chrétienne, guru dans l'hindouisme, rôshi dans le zen). Dans un monde de l'autodidaxie numérique, la question de la transmission incarnée et du guide réel est plus vivace que jamais.</div>
+          </div>
+        </div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))">
+          <div class="cc-arrow">↓</div>
+          <span>Lire l'analyse</span>
+        </div>
+      </div>
+
+      <div class="concept-card" data-num="06" onclick="toggleCard(this)">
+        <span class="cc-tag">Concept fondamental · 06</span>
+        <div class="cc-title">Nafs — L'âme avide</div>
+        <div class="cc-short">La partie de l'être qui penche vers les désirs, les passions et les caprices. La maîtriser, non l'annihiler : c'est le cœur du chemin spirituel.</div>
+        <div class="cc-expand">
+          <div class="cc-expand-body">
+            <p>Le concept de <em>nafs</em> (âme, self, ego dans certaines traductions) est central dans la psychologie spirituelle islamique. Ghazâlî parle de la <em>nafs ammâra bi-s-su'</em> — l'âme qui commande le mal, celle qui pousse vers les désirs immédiats, la paresse, la vanité et l'attachement au monde.</p>
+            <p>La voie soufie consiste à <strong>faire la guerre à cette nafs</strong> — non par des extravagances mystiques ou des formules ésotériques, mais par la lutte quotidienne, l'ascèse, la prière nocturne, le jeûne. Ghazâlî met en garde contre les soufis qui croient accéder à la vie intérieure sans cet effort : leur langue est déliée et leur cœur est plein de désirs — c'est un signe de malheur.</p>
+            <div class="cc-today">La notion de nafs dialogue avec le concept psychanalytique de ça (Freud le cite d'ailleurs dans la lettre par une citation implicite), avec la psychologie du self, et avec les recherches contemporaines sur le contrôle de soi et la régulation émotionnelle.</div>
+          </div>
+        </div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))">
+          <div class="cc-arrow">↓</div>
+          <span>Lire l'analyse</span>
+        </div>
+      </div>
+
+      <div class="concept-card" data-num="07" onclick="toggleCard(this)" style="grid-column:1/4">
+        <span class="cc-tag">Concept fondamental · 07</span>
+        <div class="cc-title">Les Huit Bénéfices de Hâtim al-Asamm</div>
+        <div class="cc-short" style="max-width:680px;">La section narrative la plus frappante de la lettre : après trente ans auprès de son maître, Hâtim résume tout ce qu'il a appris en huit leçons pratiques — chacune tirée d'une observation du comportement humain, illuminée par un verset coranique.</div>
+        <div class="cc-expand">
+          <div class="cc-expand-body">
+            <p>Hâtim al-Asamm, interrogé par son maître Saqîq al-Balkhî sur ce qu'il a retenu de trente ans d'apprentissage, liste huit bénéfices. Chacun suit le même schéma : <em>« J'ai observé… j'ai médité… j'ai agi en conséquence. »</em> C'est une <strong>méthode empirique de spiritualité</strong> — la connaissance née de l'observation du monde, éclairée par la révélation :</p>
+            <p><strong>1.</strong> Tous les êtres ont un bien-aimé qui finit par les quitter à la mort → seules les bonnes œuvres entrent dans la tombe. Elles sont les seules compagnes fidèles.</p>
+            <p><strong>2.</strong> Tous suivent leurs caprices → méditant le verset coranique sur ceux qui résistent à leurs passions, il choisit de combattre sa nafs jusqu'à la docilité.</p>
+            <p><strong>3.</strong> Tous courent après les biens périssables → il distribue ce qu'il possède, pour que son trésor soit auprès de Dieu plutôt que dans ses mains.</p>
+            <p><strong>4.</strong> Chacun cherche l'honneur dans le nombre, la fortune ou la force → il choisit la taqwâ (la crainte révérencielle) comme seule noblesse réelle.</p>
+            <p><strong>5.</strong> Les hommes se jalousent → comprenant que la distribution des biens vient de Dieu depuis l'éternité, il cesse d'envier quiconque.</p>
+            <p><strong>6.</strong> Les hommes se font des ennemis pour toutes sortes de raisons → il apprend que le seul ennemi légitime est Satan.</p>
+            <p><strong>7.</strong> Tous s'épuisent à chercher leur subsistance, parfois jusqu'à la faute → comprenant que Dieu garantit la subsistance de tout être vivant, il se tourne vers l'adoration.</p>
+            <p><strong>8.</strong> Tous se fient à une créature — argent, métier, autre humain → il place toute sa confiance en Dieu seul. Saqîq conclut : ces huit points contiennent l'essence des quatre livres révélés.</p>
+            <div class="cc-today">Cette structure — observation empirique du monde + ancrage scripturaire + transformation pratique — est une méthode de discernement spirituel applicable à n'importe quelle tradition ou culture. Elle annonce la phénoménologie : partir de l'expérience observée pour en tirer une loi intérieure.</div>
+          </div>
+        </div>
+        <div class="cc-toggle" onclick="event.stopPropagation();toggleCard(this.closest('.concept-card'))">
+          <div class="cc-arrow">↓</div>
+          <span>Lire l'analyse</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── LES HUIT CONSEILS ─── -->
+  <section class="sec" id="conseils">
+    <div class="sec-eyebrow">
+      <span class="sec-num">§ 05</span>
+      <h2 class="sec-h2">Les <em>Huit</em> Conseils</h2>
+    </div>
+    <p style="max-width:680px;margin-bottom:2.5rem;color:var(--dust);">
+      Al-Ghazâlî résume sa sagesse en huit préceptes concrets : quatre choses à pratiquer, quatre à éviter. C'est le code de vie du disciple éclairé.
+    </p>
+
+    <div style="margin-bottom:1.5rem;">
+      <p style="font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin-bottom:1rem;">— À ÉVITER —</p>
+    </div>
+
+    <div class="conseil-grid">
+      <div class="conseil-card dont">
+        <div class="conseil-num">Éviter · 01</div>
+        <div class="conseil-title">La Discussion Stérile</div>
+        <div class="conseil-body">Source de tous les vices (hypocrisie, jalousie, orgueil, rancune, inimitié). La discussion n'est permise que si l'intention est de faire apparaître la vérité — preuve : ne pas faire de différence entre que la vérité vienne de soi ou de l'autre, et préférer l'entretien privé au débat public.</div>
+      </div>
+      <div class="conseil-card dont">
+        <div class="conseil-num">Éviter · 02</div>
+        <div class="conseil-title">La Prétention à Prêcher</div>
+        <div class="conseil-body">Le prédicateur qui ne joint pas l'exemple à la parole est plus dangereux que Satan — il corrompt la foi de ses auditeurs de façon que Satan lui-même ne pourrait égaler. Prêcher d'abord sa propre nafs. Éviter l'affectation rhétorique : l'avertissement doit être direct, comme crier « fuyez ! » à quelqu'un dont la maison est inondée.</div>
+      </div>
+      <div class="conseil-card dont">
+        <div class="conseil-num">Éviter · 03</div>
+        <div class="conseil-title">La Fréquentation des Puissants</div>
+        <div class="conseil-body">Rencontrer les princes et sultans est une « grande calamité ». Même contraint à leur présence, ne jamais les flatter — Dieu est courroucé quand on loue les oppresseurs. Prier pour leur longévité, c'est désirer que l'injustice se perpétue sur terre.</div>
+      </div>
+      <div class="conseil-card dont">
+        <div class="conseil-num">Éviter · 04</div>
+        <div class="conseil-title">Les Dons des Sultans</div>
+        <div class="conseil-body">Même s'ils sont licites, accepter leurs dons crée de l'affection pour eux, ce qui pousse à désirer leur longévité et donc à cautionner leur injustice. L'argument « je prendrai leur argent pour le distribuer aux pauvres » est une ruse de Satan — il a « brisé la nuque de bien des gens » par cette tentation.</div>
+      </div>
+    </div>
+
+    <div style="margin:2.5rem 0 1.5rem;">
+      <p style="font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green2);">— À PRATIQUER —</p>
+    </div>
+
+    <div class="conseil-grid">
+      <div class="conseil-card do">
+        <div class="conseil-num">Pratiquer · 01</div>
+        <div class="conseil-title">Traiter Dieu comme un Maître Juste</div>
+        <div class="conseil-body">Ta conduite envers Dieu doit être telle que si ton serviteur agissait de même avec toi, tu en serais content. Ce que tu n'accepterais pas de ton serviteur, Dieu — qui est ton vrai Maître — ne l'acceptera pas non plus de ta part. Miroir de réciprocité entre les relations humaines et la relation au divin.</div>
+      </div>
+      <div class="conseil-card do">
+        <div class="conseil-num">Pratiquer · 02</div>
+        <div class="conseil-title">La Règle d'Or</div>
+        <div class="conseil-body">Fais aux autres ce que tu voudrais qu'ils te fassent — la foi d'un homme n'est parfaite que lorsqu'il désire pour autrui ce qu'il aime pour lui-même. Cette formule prophétique est universelle : elle est le fondement de toute éthique des vertus.</div>
+      </div>
+      <div class="conseil-card do">
+        <div class="conseil-num">Pratiquer · 03</div>
+        <div class="conseil-title">Science pour le Cœur</div>
+        <div class="conseil-body">Quand tu étudies, oriente ta science vers la purification de ton âme. Si tu savais qu'il ne te reste qu'une semaine à vivre, tu n'étudierais ni jurisprudence ni controverse, mais tu scruterais ton cœur, tu détacherais ton âme du monde et tu t'efforcerais d'aimer Dieu. Or : chaque jour peut être le dernier.</div>
+      </div>
+      <div class="conseil-card do">
+        <div class="conseil-num">Pratiquer · 04</div>
+        <div class="conseil-title">N'Amasser que le Nécessaire</div>
+        <div class="conseil-body">Ne pas accumuler de biens au-delà des besoins d'une année. Le Prophète lui-même ne réservait des provisions qu'aux épouses dont la foi était fragile — les autres se contentaient d'un jour ou d'une demi-journée. La thésaurisation trahit le manque de confiance en la Providence divine.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GLOSSAIRE ─── -->
+  <section class="sec alt" id="glossaire">
+    <div class="sec-eyebrow">
+      <span class="sec-num">§ 06</span>
+      <h2 class="sec-h2">Glossaire <em>Complet</em></h2>
+    </div>
+    <div class="glos-grid">
+      <div class="gi" data-g="'">
+        <span class="gi-src">Lettre au disciple · thème central</span>
+        <div class="gi-term">'Ilm — Science</div>
+        <div class="gi-def">La connaissance religieuse. Ghazâlî distingue la science-outil (qui oriente vers Dieu et la pratique, obligatoire pour chacun) de la science-ornement (accumulation érudite sans effet sur le comportement, inutile et dangereuse). La science des états du cœur est un devoir individuel ; les autres sciences sont des devoirs collectifs.</div>
+        <div class="gi-now">Dans le contexte contemporain : critique de la formation académique déconnectée de la pratique, de l'expertise qui ne transforme pas.</div>
+      </div>
+      <div class="gi" data-g="'">
+        <span class="gi-src">Lettre au disciple · thème central</span>
+        <div class="gi-term">'Amal — Action</div>
+        <div class="gi-def">La pratique conforme à la Sharî'a. C'est elle qui donne à la science sa valeur réelle. Ghazâlî insiste : toute action n'est pas bonne — elle doit être fondée sur la révélation, accomplie dans les formes prescrites. Une prière en vêtement volé est une faute, même si elle a l'apparence de la dévotion.</div>
+        <div class="gi-now">Dialectique théorie/pratique, formation/compétence, savoir/savoir-être dans les métiers contemporains.</div>
+      </div>
+      <div class="gi" data-g="I">
+        <span class="gi-src">Lettre au disciple</span>
+        <div class="gi-term">Ikhlâs — Sincérité</div>
+        <div class="gi-def">La pureté d'intention : que toutes les actions soient accomplie pour Dieu seul, sans recherche d'approbation humaine. Son contraire est le riyâ' (hypocrisie, ostentation). Le remède au riyâ' est de réaliser que les créatures ne contrôlent pas notre bonheur — elles sont, dans ce sens, comme des objets impuissants.</div>
+        <div class="gi-now">Critique contemporaine du virtue signaling, de la performance de la vertu sur les réseaux sociaux, du like comme monnaie de la sincérité factice.</div>
+      </div>
+      <div class="gi" data-g="T">
+        <span class="gi-src">Lettre au disciple</span>
+        <div class="gi-term">Tawakkul — Confiance</div>
+        <div class="gi-def">La confiance absolue en Dieu, fondée sur la certitude que tout ce qui est décrété s'accomplira et que rien de non-décrété n'arrivera. Ce n'est pas la passivité mais la libération de l'anxiété existentielle sur les ressources et l'avenir. Elle conditionne notamment le refus des dons des puissants.</div>
+        <div class="gi-now">Dialogue avec la psychologie de l'acceptation (ACT), la gestion de l'incertitude, la critique de l'optimisation anxieuse dans les sociétés de performance.</div>
+      </div>
+      <div class="gi" data-g="N">
+        <span class="gi-src">Lettre au disciple</span>
+        <div class="gi-term">Nafs — Âme avide</div>
+        <div class="gi-def">La nafs ammâra bi-s-su' : l'âme qui commande le mal, qui pousse vers les désirs, la paresse spirituelle, la vanité. Le chemin spirituel est une guerre permanente contre la nafs — menée par l'ascèse, la prière, le jeûne, et non par des formules mystiques sans effort réel.</div>
+        <div class="gi-now">Dialogue avec le concept psychanalytique de ça (Freud), la psychologie du self, la régulation émotionnelle et les neurosciences du contrôle inhibiteur.</div>
+      </div>
+      <div class="gi" data-g="T">
+        <span class="gi-src">Lettre au disciple</span>
+        <div class="gi-term">Tawba — Repentir</div>
+        <div class="gi-def">Retour sincère vers Dieu après la faute, avec la ferme résolution de ne plus y revenir. C'est la deuxième des quatre obligations du chercheur de vérité. Un repentir suivi d'un retour au péché n'est pas un vrai repentir — c'est une parodie qui aggrave la faute.</div>
+        <div class="gi-now">La tawba comme processus de transformation : analogie avec la thérapie, la résilience, les pratiques de réconciliation dans les traditions de paix.</div>
+      </div>
+      <div class="gi" data-g="S">
+        <span class="gi-src">Lettre au disciple</span>
+        <div class="gi-term">Sharî'a — Loi divine</div>
+        <div class="gi-def">L'ensemble des normes révélées régissant la vie du croyant. Pour Ghazâlî, toute science et toute pratique doivent s'y conformer. Il met en garde contre les soufis qui, sous prétexte d'illumination intérieure, s'affranchissent des normes extérieures — c'est pour lui une hérésie dangereuse.</div>
+        <div class="gi-now">La tension loi/esprit, norme/inspiration, règle/expérience traverse toutes les traditions religieuses. Ghazâlî propose un équilibre : intériorité sans libertinage, norme sans légalisme.</div>
+      </div>
+      <div class="gi" data-g="Q">
+        <span class="gi-src">Lettre au disciple</span>
+        <div class="gi-term">Qalb — Le Cœur</div>
+        <div class="gi-def">Le centre spirituel de l'être humain. C'est vers sa purification que doit tendre toute science. Ghazâlî rappelle la parole prophétique : « Dieu ne regarde pas vos visages ni vos actions, mais Il regarde vos cœurs et vos intentions. » La science du cœur est un devoir individuel — plus urgente que toute autre.</div>
+        <div class="gi-now">Le qalb comme centre décisionnel et moral annonce les recherches contemporaines sur le rôle des émotions dans la prise de décision (Damasio, intelligence émotionnelle).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SCHÉMA ─── -->
+  <section class="sec green-bg" id="schema">
+    <div class="sec-eyebrow">
+      <span class="sec-num">§ 07</span>
+      <h2 class="sec-h2">Schéma <em>Conceptuel</em></h2>
+    </div>
+    <p style="color:rgba(255,255,255,.5);max-width:640px;margin-bottom:2rem;font-size:.9rem;line-height:1.8;">
+      La structure de la Lettre au disciple : de la science à la transformation du cœur, en passant par les vertus et les pratiques essentielles.
+    </p>
+    <div class="schema-wrap">
+      <svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+        <defs>
+          <pattern id="grid3" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          </pattern>
+          <marker id="arrowG" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="rgba(200,136,10,0.7)"/>
+          </marker>
+          <marker id="arrowGr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="rgba(30,106,64,0.7)"/>
+          </marker>
+        </defs>
+        <rect width="900" height="540" fill="url(#grid3)"/>
+
+        <!-- SOURCE : 'ILM -->
+        <rect x="320" y="20" width="260" height="60" rx="2" fill="rgba(200,136,10,0.15)" stroke="rgba(200,136,10,0.5)" stroke-width="1.5"/>
+        <text x="450" y="45" font-family="'Barlow Condensed',sans-serif" font-size="16" font-weight="800" fill="#e8c060" text-anchor="middle" letter-spacing="2">'ILM — SCIENCE</text>
+        <text x="450" y="65" font-family="'IBM Plex Mono',monospace" font-size="9" fill="rgba(255,255,255,0.3)" text-anchor="middle">savoir · étude · transmission</text>
+
+        <!-- Flèche vers AMAL -->
+        <line x1="450" y1="82" x2="450" y2="118" stroke="rgba(200,136,10,0.5)" stroke-width="1.5" marker-end="url(#arrowG)"/>
+        <text x="460" y="104" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.2)">si appliquée</text>
+
+        <!-- CENTRE : AMAL -->
+        <rect x="250" y="120" width="400" height="70" rx="2" fill="rgba(30,106,64,0.2)" stroke="rgba(30,106,64,0.6)" stroke-width="2"/>
+        <text x="450" y="148" font-family="'Barlow Condensed',sans-serif" font-size="24" font-weight="900" fill="#5ecf95" text-anchor="middle" letter-spacing="3">'AMAL — ACTION</text>
+        <text x="450" y="168" font-family="'IBM Plex Mono',monospace" font-size="9" fill="rgba(255,255,255,0.3)" text-anchor="middle">conforme à la Sharî'a · dans l'ikhlâs · orientée vers Dieu</text>
+
+        <!-- Branche vers CONDITIONS -->
+        <line x1="450" y1="192" x2="450" y2="228" stroke="rgba(30,106,64,0.4)" stroke-width="1.5" marker-end="url(#arrowGr)"/>
+
+        <!-- VERTUS (rangée 3) -->
+        <rect x="80" y="230" width="165" height="60" rx="2" fill="rgba(200,136,10,0.1)" stroke="rgba(200,136,10,0.3)" stroke-width="1"/>
+        <text x="162" y="254" font-family="'Barlow Condensed',sans-serif" font-size="13" font-weight="700" fill="#e8c060" text-anchor="middle" letter-spacing="1">IKHLÂS</text>
+        <text x="162" y="272" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.25)" text-anchor="middle">sincérité · pureté d'intention</text>
+        <text x="162" y="284" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.2)" text-anchor="middle">contre le riyâ'</text>
+
+        <rect x="262" y="230" width="175" height="60" rx="2" fill="rgba(30,106,64,0.1)" stroke="rgba(30,106,64,0.3)" stroke-width="1"/>
+        <text x="349" y="254" font-family="'Barlow Condensed',sans-serif" font-size="13" font-weight="700" fill="#5ecf95" text-anchor="middle" letter-spacing="1">TAWAKKUL</text>
+        <text x="349" y="272" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.25)" text-anchor="middle">confiance en Dieu</text>
+        <text x="349" y="284" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.2)" text-anchor="middle">liberté de la créature</text>
+
+        <rect x="453" y="230" width="170" height="60" rx="2" fill="rgba(200,136,10,0.1)" stroke="rgba(200,136,10,0.3)" stroke-width="1"/>
+        <text x="538" y="254" font-family="'Barlow Condensed',sans-serif" font-size="13" font-weight="700" fill="#e8c060" text-anchor="middle" letter-spacing="1">TAWBA</text>
+        <text x="538" y="272" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.25)" text-anchor="middle">repentir sincère</text>
+        <text x="538" y="284" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.2)" text-anchor="middle">retour sans rechute</text>
+
+        <rect x="639" y="230" width="180" height="60" rx="2" fill="rgba(30,106,64,0.1)" stroke="rgba(30,106,64,0.3)" stroke-width="1"/>
+        <text x="729" y="254" font-family="'Barlow Condensed',sans-serif" font-size="13" font-weight="700" fill="#5ecf95" text-anchor="middle" letter-spacing="1">JIHÂD AL-NAFS</text>
+        <text x="729" y="272" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.25)" text-anchor="middle">lutte contre la nafs</text>
+        <text x="729" y="284" font-family="'IBM Plex Mono',monospace" font-size="8" fill="rgba(255,255,255,0.2)" text-anchor="middle">ascèse · veille · jeûne</text>
+
+        <!-- Flèches vers QALB -->
+        <line x1="162" y1="292" x2="330" y2="358" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrowG)"/>
+        <line x1="349" y1="292" x2="400" y2="358" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrowGr)"/>
+        <line x1="538" y1="292" x2="500" y2="358" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrowG)"/>
+        <line x1="729" y1="292" x2="570" y2="358" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrowGr)"/>
+
+        <!-- QALB -->
+        <rect x="220" y="360" width="460" height="65" rx="2" fill="rgba(200,136,10,0.12)" stroke="rgba(200,136,10,0.4)" stroke-width="1.5"/>
+        <text x="450" y="387" font-family="'Barlow Condensed',sans-serif" font-size="22" font-weight="900" fill="#e8c060" text-anchor="middle" letter-spacing="2">QALB — CŒUR PURIFIÉ</text>
+        <text x="450" y="413" font-family="'IBM Plex Mono',monospace" font-size="9" fill="rgba(255,255,255,0.25)" text-anchor="middle">centre spirituel · objet de regard divin · demeure de la foi</text>
+
+        <!-- Flèche vers FRUIT -->
+        <line x1="450" y1="427" x2="450" y2="455" stroke="rgba(30,106,64,0.4)" stroke-width="1.5" marker-end="url(#arrowGr)"/>
+
+        <!-- FRUIT FINAL -->
+        <rect x="270" y="457" width="360" height="55" rx="2" fill="rgba(30,106,64,0.15)" stroke="rgba(30,106,64,0.5)" stroke-width="1.5"/>
+        <text x="450" y="479" font-family="'Barlow Condensed',sans-serif" font-size="17" font-weight="800" fill="#5ecf95" text-anchor="middle" letter-spacing="2">RAPPROCHEMENT DE DIEU</text>
+        <text x="450" y="500" font-family="'IBM Plex Mono',monospace" font-size="9" fill="rgba(255,255,255,0.25)" text-anchor="middle">salut · paix intérieure · ma'rifa (connaissance directe)</text>
+
+        <!-- Label -->
+        <text x="450" y="532" font-family="'IBM Plex Mono',monospace" font-size="8.5" fill="rgba(255,255,255,.15)" text-anchor="middle" letter-spacing="1.5">STRUCTURE SPIRITUELLE DE LA LETTRE AU DISCIPLE — AL-GHAZÂLÎ (~1106)</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ─── QUIZ ─── -->
+  <section class="sec dark" id="quiz">
+    <div class="sec-eyebrow">
+      <span class="sec-num">§ 08</span>
+      <h2 class="sec-h2">Quiz <em>Interactif</em></h2>
+    </div>
+
+    <div class="quiz-wrap">
+      <div class="quiz-title">Testez votre compréhension</div>
+      <div class="quiz-meta">6 questions · niveaux progressifs · feedback détaillé</div>
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+        <div class="quiz-counter">Question <span id="qNum">1</span>/6</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:rgba(255,255,255,.3);">Score : <span id="scoreDisplay">0</span>/6</div>
+      </div>
+      <div class="quiz-question" id="qText"></div>
+      <div class="quiz-options" id="qOptions"></div>
+      <div class="quiz-feedback" id="qFeedback"></div>
+      <div class="quiz-nav">
+        <div class="quiz-status" id="qStatus">Sélectionnez une réponse</div>
+        <button class="quiz-btn" id="qNext" disabled onclick="nextQuestion()">Question suivante →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── RÉFLEXION ─── -->
+  <section class="sec gold-bg" id="reflexion">
+    <div class="sec-eyebrow">
+      <span class="sec-num">§ 09</span>
+      <h2 class="sec-h2">Questions <em>de Réflexion</em></h2>
+    </div>
+    <p style="color:rgba(255,255,255,.45);max-width:620px;margin-bottom:2rem;font-size:.9rem;line-height:1.8;">
+      Des questions ouvertes pour prolonger la lecture, préparer un exposé ou mettre les concepts à l'épreuve d'autres contextes.
+    </p>
+
+    <div class="qstack">
+      <div class="qi">
+        <div class="qi-n">Q·01</div>
+        <div>
+          <div class="qi-t">Al-Ghazâlî affirme que la science sans action est une « folie ». En quel sens peut-on parler de folie — et non simplement d'inutilité ? Qu'est-ce que cela implique sur la nature du savoir ?</div>
+          <div class="qi-hint">Piste : La folie suggère une dislocation interne — un savant qui sait sans agir est en contradiction avec lui-même. C'est une intégrité brisée. Comparer avec l'akrasia aristotélicienne (agir contre sa propre connaissance) et la notion de dissonance cognitive en psychologie.</div>
+          <div class="qi-tags">
+            <span class="qi-tag">'Ilm / 'Amal</span>
+            <span class="qi-tag">Akrasia</span>
+            <span class="qi-tag">Intégrité</span>
+          </div>
+        </div>
+      </div>
+      <div class="qi">
+        <div class="qi-n">Q·02</div>
+        <div>
+          <div class="qi-t">Le refus de fréquenter les puissants et d'accepter leurs dons est-il une posture réaliste ? Peut-on le concilier avec une éthique de l'engagement politique ou social ?</div>
+          <div class="qi-hint">Piste : Ghazâlî écrit depuis une position de retrait mystique. Weber distinguera plus tard le savant et le politique comme vocations incompatibles. Mais certains penseurs islamiques (Ibn Khaldoun, par exemple) ont proposé une analyse plus nuancée de l'engagement du savant dans la sphère politique.</div>
+          <div class="qi-tags">
+            <span class="qi-tag">Pouvoir</span>
+            <span class="qi-tag">Engagement</span>
+            <span class="qi-tag">Weber</span>
+          </div>
+        </div>
+      </div>
+      <div class="qi">
+        <div class="qi-n">Q·03</div>
+        <div>
+          <div class="qi-t">Les « huit bénéfices » de Hâtim al-Asamm suivent chacun le même schéma : observation du comportement humain → méditation d'un verset → transformation de la conduite. En quoi cette méthode est-elle empirique ? Et quelles sont ses limites ?</div>
+          <div class="qi-hint">Piste : Il y a une phénoménologie du comportement social ici — partir de ce qu'on observe pour en tirer une loi de vie. Mais cette observation est toujours déjà orientée par la foi : le verset coranique donne le sens. La question est : est-ce circulaire ou dialogique ?</div>
+          <div class="qi-tags">
+            <span class="qi-tag">Hâtim al-Asamm</span>
+            <span class="qi-tag">Méthode</span>
+            <span class="qi-tag">Empirisme spirituel</span>
+          </div>
+        </div>
+      </div>
+      <div class="qi">
+        <div class="qi-n">Q·04</div>
+        <div>
+          <div class="qi-t">La notion d'ikhlâs (sincérité) suppose qu'on peut agir sans rechercher l'approbation d'autrui. Est-ce psychologiquement réaliste ? Quelle est la part du regard des autres dans la construction de l'identité morale ?</div>
+          <div class="qi-hint">Piste : Philosophie morale : Kant exige une action accomplie par pur devoir, sans inclination. Mais les théories de la reconnaissance (Hegel, Honneth) soulignent que l'identité se construit dans le regard d'autrui. L'ikhlâs n'est-il pas une exigence inatteignable — ou plutôt un horizon régulateur ?</div>
+          <div class="qi-tags">
+            <span class="qi-tag">Ikhlâs</span>
+            <span class="qi-tag">Kant</span>
+            <span class="qi-tag">Reconnaissance</span>
+          </div>
+        </div>
+      </div>
+      <div class="qi">
+        <div class="qi-n">Q·05</div>
+        <div>
+          <div class="qi-t">Al-Ghazâlî insiste sur la nécessité d'un maître spirituel pour progresser sur la voie. Mais il reconnaît qu'un tel maître est « plus rare que le soufre rouge ». Comment gérer cette tension — la voie est nécessaire mais le guide indispensable est quasi-introuvable ?</div>
+          <div class="qi-hint">Piste : La réponse pragmatique de Ghazâlî est de lire ses propres livres (l'Ihyâ' en premier lieu). Ce qui soulève la question de la transmission par le texte vs la transmission vivante — débat qui traverse toutes les traditions spirituelles et résonne avec la pédagogie contemporaine.</div>
+          <div class="qi-tags">
+            <span class="qi-tag">Cheikh / Maître</span>
+            <span class="qi-tag">Transmission</span>
+            <span class="qi-tag">Pédagogie</span>
+          </div>
+        </div>
+      </div>
+      <div class="qi">
+        <div class="qi-n">Q·06</div>
+        <div>
+          <div class="qi-t">En comparant la Lettre au disciple avec la Nouvelle Raison du Monde (Dardot & Laval), on peut se demander : le « sujet néolibéral » (entrepreneur de lui-même, performeur permanent) est-il le contraire ou une version pervertie du disciple ghazâlien ?</div>
+          <div class="qi-hint">Piste : Les deux figures travaillent sur elles-mêmes, cultivent leurs capacités, visent l'excellence. Mais le disciple ghazâlien le fait pour Dieu et contre la nafs-ego, tandis que le sujet néolibéral le fait pour le marché et en nourrissant son ego. La forme ressemble ; le contenu diverge radicalement. Ou est-ce la même structure de gouvernement de soi ?</div>
+          <div class="qi-tags">
+            <span class="qi-tag">Néolibéralisme</span>
+            <span class="qi-tag">Subjectivité</span>
+            <span class="qi-tag">Dardot & Laval</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer style="background:var(--ink);color:rgba(255,255,255,.25);padding:3rem 6rem;display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.15);margin-bottom:.4rem;">Fiche pédagogique — Série « Grandes œuvres »</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);">Lettre au Disciple · Al-Ghazâlî · ~1106</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:.48rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.12);">À lire aussi dans la série</div>
+      <div style="font-family:'Libre Baskerville',serif;font-style:italic;font-size:.82rem;color:rgba(255,255,255,.2);margin-top:.3rem;">Ibn Khaldoun — Prolégomènes<br>Foucault — L'Archéologie du Savoir</div>
+    </div>
+  </footer>
+
+</div><!-- end .main -->
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title">Résultats</div>
+    <div class="modal-score" id="modalScore">0/6</div>
+    <div class="modal-msg" id="modalMsg"></div>
+    <button class="modal-close" onclick="closeModal()">Recommencer le quiz →</button>
+  </div>
+</div>
+
+<script>
+/* ─── CURSOR ─── */
+const cur = document.getElementById('cur');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top  = e.clientY + 'px';
+});
+document.addEventListener('mouseover', e => {
+  if (e.target.closest('a,button,.concept-card,.qopt,.acc-head,.gi,.qi')) cur.classList.add('expand');
+  else cur.classList.remove('expand');
+});
+
+/* ─── PROGRESS ─── */
+const prog = document.getElementById('prog');
+window.addEventListener('scroll', () => {
+  const max = document.body.scrollHeight - window.innerHeight;
+  prog.style.transform = `scaleX(${window.scrollY / max})`;
+});
+
+/* ─── TIMELINE REVEAL ─── */
+const tlObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('tl-visible'), i * 120);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.tl-item').forEach(el => tlObs.observe(el));
+
+/* ─── ACTIVE NAV ─── */
+const secs = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.snav-a');
+const navo = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('on'));
+      const a = document.querySelector(`.snav-a[href="#${e.target.id}"]`);
+      if (a) a.classList.add('on');
+    }
+  });
+}, { threshold: 0.3 });
+secs.forEach(s => navo.observe(s));
+
+/* ─── ACCORDION ─── */
+function toggleAcc(head) {
+  const item = head.parentElement;
+  const wasOpen = item.classList.contains('open');
+  item.parentElement.querySelectorAll('.acc-item.open').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+/* ─── CONCEPT CARDS ─── */
+let openedConcepts = new Set();
+function toggleCard(card) {
+  const expand = card.querySelector('.cc-expand');
+  const toggle = card.querySelector('.cc-toggle');
+  const num = card.dataset.num;
+  const isOpen = expand.classList.contains('open');
+  expand.classList.toggle('open', !isOpen);
+  toggle.classList.toggle('open-arrow', !isOpen);
+  toggle.querySelector('span:last-child').textContent = isOpen ? 'Lire l\'analyse' : 'Réduire';
+  if (!isOpen) { openedConcepts.add(num); updateConceptCount(); }
+}
+function updateConceptCount() {
+  const count = openedConcepts.size;
+  document.getElementById('conceptCount').textContent = `${count}/7`;
+  document.getElementById('conceptFill').style.width = `${(count/7)*100}%`;
+}
+
+/* ─── QUIZ ─── */
+const quizData = [
+  {
+    q: "Selon Al-Ghazâlî, quelle est la principale illusion du savant qui croit que sa science abstraite suffit à son salut ?",
+    opts: [
+      "Il se trompe sur le contenu de sa science : il a mal compris les textes",
+      "Il croit, comme les philosophes, que la connaissance théorique suffit sans qu'il soit nécessaire de la mettre en pratique",
+      "Il a négligé d'apprendre la science du hadîth, qui est la plus importante",
+      "Il a fréquenté de mauvais maîtres qui l'ont mal guidé"
+    ],
+    correct: 1,
+    feedback: "C'est l'illusion centrale que cible la lettre. Ghazâlî appelle cela « l'opinion des philosophes » : croire que connaître suffit, qu'on peut se passer d'agir. Il rappelle la parole du Prophète : « Le pire supplice, au jour de la résurrection, sera celui du savant à qui Dieu n'aura pas permis de profiter de sa science. » La science non pratiquée sera invoquée contre le savant, pas pour lui."
+  },
+  {
+    q: "Quelle métaphore Ghazâlî utilise-t-il pour illustrer la relation entre science et action ?",
+    opts: [
+      "La lampe et l'huile : la science est l'huile sans laquelle la lampe ne peut brûler",
+      "Le guerrier portant dix sabres sans les brandir face au lion : les armes ne protègent que si on s'en sert",
+      "La graine et la terre : la science est la graine, l'action est la terre dans laquelle elle pousse",
+      "Le livre fermé et le livre ouvert : la science doit être partagée pour avoir de la valeur"
+    ],
+    correct: 1,
+    feedback: "La métaphore du guerrier est l'une des plus frappantes de la lettre : porter dix sabres hindous ne protège pas du lion si on ne les brandit pas. De même, mémoriser cent mille questions scientifiques sans les mettre en pratique n'apporte aucun bénéfice. Ghazâlî ajoute une seconde métaphore : le malade qui connaît son remède mais ne le prend pas — la guérison ne s'obtient qu'en prenant le médicament, pas en sachant qu'il existe."
+  },
+  {
+    q: "En quoi consiste précisément la notion d'ikhlâs (sincérité) chez Al-Ghazâlî, et quel est son antidote au riyâ' (hypocrisie) ?",
+    opts: [
+      "L'ikhlâs consiste à agir en public pour témoigner sa foi. L'antidote est de multiplier les actes visibles de dévotion",
+      "L'ikhlâs consiste à ce que toutes les actions soient pour Dieu seul, sans se soucier des louanges ou des blâmes humains. L'antidote au riyâ' est de réaliser que les créatures sont impuissantes à donner ou refuser quoi que ce soit",
+      "L'ikhlâs est la pureté extérieure du corps dans l'accomplissement des rites. L'antidote au riyâ' est de prier seul",
+      "L'ikhlâs est la conformité de l'action à la Loi. L'antidote est d'étudier la jurisprudence"
+    ],
+    correct: 1,
+    feedback: "L'ikhlâs est la purification de l'intention : agir pour Dieu seul, sans que l'approbation ou la désapprobation des autres affecte notre cœur. Ghazâlî propose un remède pragmatique et subtil contre le riyâ' : traiter les autres comme des objets incapables de produire du bien ou du mal par eux-mêmes. Si on leur attribue un pouvoir réel sur notre bonheur, on sera fatalement poussé à l'hypocrisie. Si on réalise qu'ils n'ont pas ce pouvoir — tout revenant à Dieu — on se libère du regard humain."
+  },
+  {
+    q: "Pourquoi Al-Ghazâlî interdit-il fermement d'accepter les dons des sultans et des princes, même si ces dons sont licites ?",
+    opts: [
+      "Parce que les sultans sont toujours tyrans et que tout don de leur part est nécessairement illicite",
+      "Parce qu'accepter leurs dons génère de l'affection pour eux, ce qui conduit à désirer leur longévité, et donc à cautionner leur injustice",
+      "Parce que la richesse corrompt l'esprit et que le savant doit vivre dans la pauvreté absolue",
+      "Parce qu'un savant qui reçoit des dons perd sa crédibilité aux yeux de ses étudiants"
+    ],
+    correct: 1,
+    feedback: "Le raisonnement de Ghazâlî est d'une précision psychologique remarquable : accepter les dons des sultans → cela crée de l'affection pour eux → cela fait souhaiter leur longévité → cela revient à désirer que leur injustice se perpétue sur terre. Et « plaire à voir persister l'injustice, c'est vouloir que l'injustice opprime les créatures de Dieu ». Il ajoute : même l'argument « je prendrai leur argent pour le donner aux pauvres » est une ruse de Satan — une tentation qui a brisé la nuque de bien des gens."
+  },
+  {
+    q: "Le récit de Hâtim al-Asamm et ses huit bénéfices suit une méthode particulière. Quelle est-elle ?",
+    opts: [
+      "Hâtim cite des textes sacrés et en tire des conclusions logiques par déduction",
+      "Hâtim observe les comportements humains autour de lui, médite un verset coranique correspondant, puis en tire une règle de conduite personnelle",
+      "Hâtim suit les conseils de son maître Saqîq et les applique mécaniquement à sa vie",
+      "Hâtim récite mille hadîths et en extrait les huit plus importants"
+    ],
+    correct: 1,
+    feedback: "La méthode de Hâtim est empirico-spirituelle : partir de l'observation du monde réel (« j'ai vu que les gens… »), éclairer cette observation par la révélation (un verset coranique), puis en tirer une transformation de conduite personnelle (« j'ai donc… »). C'est une phénoménologie du comportement social orientée par la foi. Saqîq conclut que ces huit points résument l'essence des quatre livres révélés — Torah, Psaumes, Évangile, Coran."
+  },
+  {
+    q: "Quelle est la quatrième des obligations du chercheur de vérité que liste Al-Ghazâlî, et pourquoi occupe-t-elle une place particulière ?",
+    opts: [
+      "La récitation du Coran : c'est la pratique la plus méritoire dans l'islam",
+      "L'acquisition du savoir nécessaire à l'accomplissement des ordres divins, puis des sciences utiles au salut de l'âme. Elle est particulière car la science du cœur est un devoir individuel, non collectif",
+      "Le pèlerinage à La Mecque : c'est l'acte qui couronne toute vie spirituelle",
+      "L'ascèse totale : se défaire de tous les biens matériels pour suivre la voie soufie"
+    ],
+    correct: 1,
+    feedback: "C'est la quatrième obligation : acquérir la science de la Sharî'a dans la mesure nécessaire à l'accomplissement des ordres divins, puis les sciences qui aident au salut de l'âme. Ce qui est particulier ici, c'est que Ghazâlî précise ensuite que la science des états du cœur (purification intérieure, vertus spirituelles) est un fard 'ayn — un devoir individuel que chaque musulman doit accomplir personnellement. Les autres sciences (jurisprudence, théologie scolastique) sont des fard kifâya — il suffit qu'une partie de la communauté les maîtrise. C'est un renversement de priorité par rapport à l'enseignement académique classique."
+  }
+];
+
+let currentQ = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  const q = quizData[currentQ];
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qFeedback').className = 'quiz-feedback';
+  document.getElementById('qFeedback').textContent = '';
+  document.getElementById('qNext').disabled = true;
+  document.getElementById('qStatus').textContent = 'Sélectionnez une réponse';
+  answered = false;
+  document.getElementById('quizProgressFill').style.width = `${(currentQ / quizData.length) * 100}%`;
+  const opts = document.getElementById('qOptions');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'qopt';
+    btn.innerHTML = `<span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    opts.appendChild(btn);
+  });
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[currentQ];
+  const opts = document.querySelectorAll('.qopt');
+  opts.forEach((o, i) => {
+    if (i === q.correct) o.classList.add('correct');
+    else if (i === idx && i !== q.correct) o.classList.add('wrong');
+    else o.classList.add('reveal');
+  });
+  const fb = document.getElementById('qFeedback');
+  fb.textContent = q.feedback;
+  fb.classList.add('show');
+  if (idx === q.correct) {
+    score++;
+    document.getElementById('scoreDisplay').textContent = score;
+    document.getElementById('qStatus').textContent = '✓ Bonne réponse';
+  } else {
+    document.getElementById('qStatus').textContent = '✗ Réponse incorrecte';
+  }
+  document.getElementById('qNext').disabled = false;
+  document.getElementById('sidebarScore').textContent = `${score}/${quizData.length}`;
+  document.getElementById('sidebarFill').style.width = `${Math.round((score/quizData.length)*100)}%`;
+  if (currentQ === quizData.length - 1) document.getElementById('qNext').textContent = 'Voir mon score →';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= quizData.length) { showModal(); return; }
+  renderQuestion();
+}
+
+function showModal() {
+  const msgs = [
+    [0,1, "Reprenez la lecture des thèmes centraux : la dialectique 'ilm/'amal et la notion d'ikhlâs sont les fondements de tout le reste."],
+    [2,3, "Quelques notions restent floues. Revenez sur les huit bénéfices de Hâtim et la question des dons des sultans."],
+    [4,4, "Bonne compréhension. Approfondissez la distinction entre fard 'ayn et fard kifâya, et le sens du tawakkul."],
+    [5,5, "Très solide. Vous saisissez bien la cohérence interne de l'éthique ghazâlienne."],
+    [6,6, "Maîtrise remarquable. Vous pouvez mettre en dialogue cette œuvre avec d'autres traditions de la philosophie morale."]
+  ];
+  const msg = msgs.find(m => score >= m[0] && score <= m[1]);
+  document.getElementById('modalScore').textContent = `${score}/6`;
+  document.getElementById('modalMsg').textContent = msg ? msg[2] : '';
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('scoreDisplay').textContent = '0';
+  document.getElementById('quizProgressFill').style.width = '0%';
+  document.getElementById('qNext').textContent = 'Question suivante →';
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
